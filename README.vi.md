@@ -42,6 +42,14 @@ Một người nhỏ xíu giơ hai tay đón nắng giữa làn hơi nước. M�
 
 Cả ruộng cùng đón một làn gió, nhưng chẳng có hai thân nào lay động giống hệt nhau. Mỗi đường ở trên là một thân lúa từ đầu tới cuối phim. Hai dải núi chéo là hai cơn gió đang đi qua ruộng. [Xem chuyển động](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#rice).
 
+## Tràng An · Hai cánh cò, hai nhịp bay
+
+[![Phim Tràng An và sơ đồ chuyển động](docs/media/trang-an.webp)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#trang-an)
+
+Con cò đi trước vỗ cánh 13 lần. Con sau vỗ 17 lần rồi đáp muộn hơn 1,65 giây. Dưới sông, bàn tay người chèo bám theo cán. Thuyền đi tiếp, vòng sóng vẫn lan từ nơi mái chèo chạm nước.
+
+[Thử thanh kéo](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#trang-an) · [Phim có tiếng](docs/media/trang-an.mp4) · [Bài học V1–V5](skills/video-art/references/trang-an.md)
+
 ## Agent đã xử lý những gì?
 
 | Phim | Chi tiết trong cảnh | Số khung | Số vị trí phải tính, cả phim | Kết xuất ước tính |
@@ -50,6 +58,7 @@ Cả ruộng cùng đón một làn gió, nhưng chẳng có hai thân nào lay 
 | Hồ Gươm | 9.163 đoạn cành, 278 cụm lá, 18 lá rơi, 17 chim, 1 ghe chèo | 1.200 | 11 triệu (đoạn cành) | 6,5 phút |
 | Hang Sơn Đoòng | 1.250 hạt hơi nước, 24 con én, 6 giọt nước, 1 người | 1.200 | 1,5 triệu (hạt nước) | 3,1 phút |
 | Ruộng bậc thang | 4.200 thân lúa, 11 tán cây, 3 người, 2 đợt gió | 1.200 | 5 triệu (thân lúa) | 2,7 phút |
+| Tràng An V5 | 24 thuyền trên tuyến, 2 con cò, 12 chim xa | 450 | 10.800 (vị trí thuyền, gồm cả ngoài khung) | Chưa đo |
 
 Số vị trí là số chi tiết nhân số khung hình.
 
@@ -115,7 +124,9 @@ Trình cài sẽ hỏi bạn đang dùng trợ lý nào. Claude Code, Codex và 
 
 Với Codex, bạn gõ `$video-art`. Bạn cũng có thể [tải ZIP](docs/video-art.zip) rồi đặt thư mục `video-art` vào thư mục skill của trợ lý.
 
-## Thư viện 12 module chuyển động
+## 12 module Python và thư viện WebGL tùy chọn
+
+[Three.js và WebGL 2](skills/video-art/references/webgl.md) hỗ trợ chuyển động theo đường cong, tay chèo, bóng nước, cánh chim, mây và máy quay. [Cảnh mẫu](skills/video-art/assets/webgl/scene.mjs) chạy trong trình duyệt khi có Three.js.
 
 Mỗi module là một file Python lo một kiểu chuyển động. Trợ lý AI chọn module hợp với ảnh của bạn.
 
@@ -136,7 +147,7 @@ Mỗi module là một file Python lo một kiểu chuyển động. Trợ lý A
 
 Kèm hai công cụ: `render.py` vẽ nhiều khung cùng lúc, `check.py` dò khung thiếu, chỗ giật và tiếng lỗi.
 
-Skill còn có [khung viết prompt 12 tầng](skills/video-art/references/prompt-studio.md) và ghi chép qua từng lần sửa của bốn phim: thấy lỗi gì, vì sao, sửa thế nào.
+Skill còn có [khung viết prompt 12 tầng](skills/video-art/references/prompt-studio.md) và ghi chép qua từng lần sửa của năm phim: thấy lỗi gì, vì sao, sửa thế nào.
 
 ## Thử ngay, chưa cần ảnh
 

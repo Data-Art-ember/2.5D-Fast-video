@@ -34,3 +34,7 @@ Kiểm tra ảnh tĩnh trước khi viết B cuối cùng. Chồng các lớp �
 Đọc [hai ví dụ điền sẵn](prompt-examples.md) và [Mùa vàng](mua-vang.md). Khi giao cho công cụ, chỉ gửi phần cần thiết của A hoặc B cùng tài nguyên liên quan. Không gửi cả hồ sơ nội bộ cho công cụ tạo hình.
 
 Ở tầng 10–12, ghi phần tính trước, vùng được xử lý, khoảng đệm và cách đối chiếu theo [hướng dẫn dựng nhanh](efficiency.md).
+
+## WebGL · 6–12
+
+For each subject record motion, pause and contact times. Check near and far views at 1×, reverse seeking, spacing through turns and reflection alignment. Use the [Tràng An checklist](trang-an.md).

@@ -12,3 +12,6 @@ from .boat import Rowboat
 def __getattr__(name):                                               # Branches alone needs scipy and scikit-image
     if name=='Branches': from .branches import Branches; return Branches
     raise AttributeError(name)
+
+from pathlib import Path as _Path
+WEBGL_ENTRY = _Path(__file__).with_name("webgl") / "index.mjs"

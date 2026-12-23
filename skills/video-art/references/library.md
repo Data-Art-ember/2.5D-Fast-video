@@ -71,3 +71,7 @@ Paint in this order: background → far birds → `boat.reflect` → `water.draw
 **Render and check.** `render.py --workers N` draws frames in parallel. `--one-keyframe` avoids a small jump at codec keyframes. `check.py` decodes the file and prints a `rhythm` line that points at unusual steps between frames.
 
 See [rendering and safe local effects](efficiency.md) for active_region, smoke bounds and RGB output.
+
+## WebGL 2 · Three.js
+
+[API and example](webgl.md) · [Tràng An V1–V5](trang-an.md) · [ES modules](../scripts/videoart/webgl/index.mjs)

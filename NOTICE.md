@@ -6,6 +6,7 @@ The code, skill instructions and field notes in this repository are released und
 
 | Film | Source pictures |
 |---|---|
+| Tràng An V5 | Photo supplied by the project owner. Photographer unidentified. Boats, birds, water and camera motion are simulated. Audio synthesized in code. The main comparison uses the V5 timeline. Close-ups reframe the same simulation. |
 | The Golden Bridge | A painting made with AI from a photo supplied by the project owner. Its photographer has not been identified. |
 | Hoàn Kiếm Lake | One photo supplied by the project owner. Its photographer has not been identified. |
 | Sơn Đoòng Cave | The cave interior was supplied by the project owner. Its photographer has not been identified. The view outside adapts [Phong Nha en drone](https://commons.wikimedia.org/wiki/File:Phong_Nha_en_drone.jpg) by Preparetavalise.com, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The picture was cropped, recoloured and animated, and swallows were added. |
@@ -17,7 +18,7 @@ The films are simulations. The view outside Sơn Đoòng comes from the Phong Nh
 
 ## Drawings
 
-The drawings in `docs/drawings` and the right-hand halves of the paired films come from the code of the four films. Some are enlarged so the parts are visible, and wind lines are drawn to show the timing and strength used by the code. The page was inspired by the spirit of [Nest Explained](https://akella.github.io/codevember-2026/24/notes.html).
+The drawings in `docs/drawings` and the right-hand halves of the paired films come from the code of the five films. Some are enlarged so the parts are visible, and wind lines are drawn to show the timing and strength used by the code. The page was inspired by the spirit of [Nest Explained](https://akella.github.io/codevember-2026/24/notes.html).
 
 ## Sound
 
@@ -30,3 +31,5 @@ The sound in these web copies is synthesised with code. No recorded music is inc
 ## Tools
 
 Python, [NumPy](https://numpy.org), [OpenCV](https://opencv.org), [Pillow](https://python-pillow.org), [SciPy](https://scipy.org), [scikit-image](https://scikit-image.org) and [FFmpeg](https://ffmpeg.org) keep their own licences and are not bundled here. Blender is a trademark of the Blender Foundation, which has no connection with this project.
+
+The optional WebGL renderer uses [Three.js](https://threejs.org/) under the MIT licence. Three.js is not bundled in the skill.

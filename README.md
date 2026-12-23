@@ -42,6 +42,14 @@ Someone very small lifts both arms to the sun among specks of mist. The camera f
 
 Every stalk meets the same wind, but no two of them bow in quite the same way. Each line above is one stalk through the whole film. The slanted ridges are two gusts walking across the field. [See it move](https://data-art-ember.github.io/2.5D-Fast-video/#rice).
 
+## Tràng An · Two egrets, two rhythms
+
+[![Tràng An V5](docs/media/trang-an.webp)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#trang-an)
+
+The lead egret beats its wings 13 times. The second takes 17 beats and lands 1.65 seconds later. On the river, each hand follows the oar handle. The boat moves on while rings spread from the last dip.
+
+[Drag the slider](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#trang-an) · [Film with sound](docs/media/trang-an.mp4) · [V1–V5 notes](skills/video-art/references/trang-an.md)
+
 ## What the agent handled
 
 | Film | Details in the scene | Frames | Positions worked out, whole film | Estimated render time |
@@ -50,6 +58,7 @@ Every stalk meets the same wind, but no two of them bow in quite the same way. E
 | Hoàn Kiếm Lake | 9,163 pieces of branch, 278 clusters of leaves, 18 falling leaves, 17 birds, 1 boat | 1,200 | 11 million (branches) | 6.5 min |
 | Sơn Đoòng Cave | 1,250 specks of mist, 24 swallows, 6 drops of water, 1 explorer | 1,200 | 1.5 million (mist) | 3.1 min |
 | Rice terraces | 4,200 stalks, 11 tree crowns, 3 walkers, 2 gusts | 1,200 | 5 million (stalks) | 2.7 min |
+| Tràng An V5 | 24 boats along the route, 2 egrets, 12 distant birds | 450 | 10,800 (boat poses, including offscreen) | Not timed |
 
 Positions are details × frames.
 
@@ -115,7 +124,9 @@ The installer asks which agent you use. Claude Code, Codex and Antigravity all w
 
 In Codex, type `$video-art` instead. You can also [download the ZIP](docs/video-art.zip) and place the `video-art` folder in your agent’s skills folder.
 
-## A library of 12 motion modules
+## 12 Python motion modules and an optional WebGL library
+
+[Three.js and WebGL 2](skills/video-art/references/webgl.md) add curved paths, articulated rowing, water reflections, wing motion, clouds and a depth camera. Try the [browser example](skills/video-art/assets/webgl/scene.mjs) with a local copy of Three.js.
 
 Each module is one Python file for one kind of motion. The agent picks the ones a photo needs.
 
@@ -136,7 +147,7 @@ Each module is one Python file for one kind of motion. The agent picks the ones 
 
 Two tools come with it: `render.py` draws many frames at once, `check.py` looks for missing frames, jumps and broken sound.
 
-Read the [library guide](skills/video-art/references/library.md) for calls and examples. The skill also carries a [12-layer prompt framework](skills/video-art/references/prompt-studio.md) and field notes from every version of the four films. The notes are in Vietnamese, and your agent can read them.
+Read the [library guide](skills/video-art/references/library.md) for calls and examples. The skill also carries a [12-layer prompt framework](skills/video-art/references/prompt-studio.md) and field notes from every version of the five films. The notes are in Vietnamese, and your agent can read them.
 
 ## Try it without a photo
 
