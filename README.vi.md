@@ -124,11 +124,9 @@ Trình cài sẽ hỏi bạn đang dùng trợ lý nào. Claude Code, Codex và 
 
 Với Codex, bạn gõ `$video-art`. Bạn cũng có thể [tải ZIP](docs/video-art.zip) rồi đặt thư mục `video-art` vào thư mục skill của trợ lý.
 
-## 12 module Python và thư viện WebGL tùy chọn
+## 20 công cụ mô phỏng chuyển động
 
-[Three.js và WebGL 2](skills/video-art/references/webgl.md) hỗ trợ chuyển động theo đường cong, tay chèo, bóng nước, cánh chim, mây và máy quay. [Cảnh mẫu](skills/video-art/assets/webgl/scene.mjs) chạy trong trình duyệt khi có Three.js.
-
-Mỗi module là một file Python lo một kiểu chuyển động. Trợ lý AI chọn module hợp với ảnh của bạn.
+### Python · 12
 
 | Dùng cho | Tên trong mã |
 |---|---|
@@ -144,6 +142,21 @@ Mỗi module là một file Python lo một kiểu chuyển động. Trợ lý A
 | Máy quay đi vào trong ảnh phẳng | `camera` |
 | Tia nắng và độ sáng | `light` |
 | Bay qua cửa hang, ô cửa | `portal` |
+
+### WebGL / Three.js · 8
+
+[Hướng dẫn WebGL](skills/video-art/references/webgl.md) · [Cảnh mẫu trên trình duyệt](skills/video-art/assets/webgl/scene.mjs)
+
+| Chuyển động | Cách hoạt động | Mã nguồn |
+|---|---|---|
+| Đường sông | Thuyền đổi hướng theo từng khúc sông. | [`river.mjs`](skills/video-art/scripts/videoart/webgl/river.mjs) |
+| Người chèo | Tay người chèo chuyển động theo cán chèo. | [`rowboat.mjs`](skills/video-art/scripts/videoart/webgl/rowboat.mjs) |
+| Góc mái chèo | Mái chèo nghiêng khi nhúng, kéo và nhấc khỏi nước. | [`blade.mjs`](skills/video-art/scripts/videoart/webgl/blade.mjs) |
+| Sóng đuôi thuyền | Sóng lan từ điểm mái chèo chạm nước khi thuyền đã đi xa. | [`wake.mjs`](skills/video-art/scripts/videoart/webgl/wake.mjs) |
+| Bóng nước | Gợn nước làm bóng phản chiếu trên sông lay động. | [`surface.mjs`](skills/video-art/scripts/videoart/webgl/surface.mjs) |
+| Nhịp cánh | Đầu cánh chuyển động trễ hơn vai một nhịp nhỏ. | [`flight.mjs`](skills/video-art/scripts/videoart/webgl/flight.mjs) |
+| Cò đáp xuống | Cò giảm tốc rồi thu cánh khi đáp xuống. | [`egret.mjs`](skills/video-art/scripts/videoart/webgl/egret.mjs) |
+| Máy quay | Khi máy tiến lên, cảnh gần lướt nhanh hơn núi xa. | [`glide.mjs`](skills/video-art/scripts/videoart/webgl/glide.mjs) |
 
 Kèm hai công cụ: `render.py` vẽ nhiều khung cùng lúc, `check.py` dò khung thiếu, chỗ giật và tiếng lỗi.
 

@@ -124,11 +124,9 @@ The installer asks which agent you use. Claude Code, Codex and Antigravity all w
 
 In Codex, type `$video-art` instead. You can also [download the ZIP](docs/video-art.zip) and place the `video-art` folder in your agent’s skills folder.
 
-## 12 Python motion modules and an optional WebGL library
+## 20 motion simulation tools
 
-[Three.js and WebGL 2](skills/video-art/references/webgl.md) add curved paths, articulated rowing, water reflections, wing motion, clouds and a depth camera. Try the [browser example](skills/video-art/assets/webgl/scene.mjs) with a local copy of Three.js.
-
-Each module is one Python file for one kind of motion. The agent picks the ones a photo needs.
+### Python · 12
 
 | For | Module |
 |---|---|
@@ -144,6 +142,21 @@ Each module is one Python file for one kind of motion. The agent picks the ones 
 | A camera moving through a flat picture | `camera` |
 | Sunbeams and exposure | `light` |
 | Flying through an opening | `portal` |
+
+### WebGL / Three.js · 8
+
+[WebGL guide](skills/video-art/references/webgl.md) · [Browser example](skills/video-art/assets/webgl/scene.mjs)
+
+| Motion | What it does | Source |
+|---|---|---|
+| River path | Boats turn with the river bend. | [`river.mjs`](skills/video-art/scripts/videoart/webgl/river.mjs) |
+| Rowing | Arms and oars move together. | [`rowboat.mjs`](skills/video-art/scripts/videoart/webgl/rowboat.mjs) |
+| Oar angle | Each blade dips, pulls and lifts. | [`blade.mjs`](skills/video-art/scripts/videoart/webgl/blade.mjs) |
+| Boat wake | Ripples spread from each stroke as the boat moves on. | [`wake.mjs`](skills/video-art/scripts/videoart/webgl/wake.mjs) |
+| Reflections | Ripples break up the reflected scene. | [`surface.mjs`](skills/video-art/scripts/videoart/webgl/surface.mjs) |
+| Wingbeats | Wingtips follow the shoulder with a slight delay. | [`flight.mjs`](skills/video-art/scripts/videoart/webgl/flight.mjs) |
+| Landing | Egrets slow down and fold their wings. | [`egret.mjs`](skills/video-art/scripts/videoart/webgl/egret.mjs) |
+| Camera travel | Near objects pass faster than distant peaks. | [`glide.mjs`](skills/video-art/scripts/videoart/webgl/glide.mjs) |
 
 Two tools come with it: `render.py` draws many frames at once, `check.py` looks for missing frames, jumps and broken sound.
 
