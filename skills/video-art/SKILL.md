@@ -21,6 +21,8 @@ S is the folder that holds this file. P is the project folder the user chose, wi
 
 ## Efficient rendering
 
+For light on a fixed plate, depth-driven cameras or many repeated strokes, read the [optional GPU guide](references/gpu.md). Compare the most demanding interval with CPU before choosing. Keep CPU available.
+
 Before coding, apply the [rendering guide](references/efficiency.md) to Prompt.md steps 10–12. Precompute fixed inputs, share repeated work, restrict local effects to safe bounds and send RGB directly when compatible. Test representative motion before a full render. Keep only measured improvements that preserve the approved output. No external skill is required.
 
 ## Prevent repeat failures before a full render

@@ -8,9 +8,11 @@
 
 Bạn gửi ảnh và mô tả cảnh muốn xem. Video-art hướng dẫn trợ lý AI tự viết [kế hoạch 12 tầng](skills/video-art/references/prompt-studio.md) trong `Prompt.md`, chọn công cụ chuyển động rồi dựng phim 2.5D bằng Python. Bạn nhận cả MP4 và mã nguồn để có thể chỉnh tốc độ mây mà vẫn giữ nguyên bước chân trên cầu.
 
-| **23,4%** | **2.100/2.100** | **8,6×** |
+| **24,8%** | **6,6%** | **5,11×** |
 |---|---|---|
-| Giảm thời gian tạo một khung hình ruộng bậc thang | Khung hình khớp từng điểm ảnh qua hai phim | Mức tăng tốc riêng của bước vẽ khói ở 1080p |
+| Giảm thời gian mỗi khung ở Ruộng bậc thang | Giảm thời gian mỗi khung ở Sơn Đoòng | Tăng tốc riêng bước ghép ánh sáng |
+
+[Đo trên GPU Apple M2](#gpu) · 180 khung mỗi cảnh · Trước khi nén video
 
 [Xem số đo trước và sau tối ưu](#results) · [Khám phá từng lớp chuyển động](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#layers)
 
@@ -50,6 +52,23 @@ Cả ruộng cùng đón một làn gió, nhưng chẳng có hai thân nào lay 
 | Ruộng bậc thang | 4.200 thân lúa, 11 tán cây, 3 người, 2 đợt gió | 1.200 | 5 triệu (thân lúa) | 2,7 phút |
 
 Số vị trí là số chi tiết nhân số khung hình.
+
+<a id="gpu"></a>
+
+## Vẽ 4.200 thân lúa trong 6,12 mili giây
+
+Gió vẫn tác động lên từng thân lúa theo nhịp riêng. GPU vẽ nhiều đoạn thân và lá cùng lúc. Bước này giảm từ 23,77 xuống 6,12 ms. Khi tính cả người đi bộ, khói bếp và phần còn lại của cảnh, thời gian mỗi khung giảm **24,8%**.
+
+| Cảnh | CPU | CPU kết hợp GPU | Thời gian giảm |
+|---|---:|---:|---:|
+| Ruộng bậc thang V4 | 73,62 ms | 55,37 ms | **24,8%** |
+| Sơn Đoòng V6 | 277,79 ms | 259,46 ms | **6,6%** |
+
+Ở Sơn Đoòng, ghép ánh sáng nhanh gấp **5,11 lần** và chiếu ảnh qua lưới chiều sâu nhanh gấp **1,59 lần**. Cả hai chỉ chiếm một phần thời gian dựng phim.
+
+Mỗi đoạn dài 3 giây ở 1920 × 1280, 60 fps. Mép lúa hơi khác do cách làm mịn. Phép đo đánh giá tốc độ, chưa chứng minh chuyển động tự nhiên hơn. Kết quả GPU độc lập với phép đo CPU bên dưới.
+
+[Hướng dẫn GPU tùy chọn](skills/video-art/references/gpu.md) · [Số liệu từng khung và thời gian xuất MP4](benchmark/gpu/)
 
 <a id="results"></a>
 

@@ -8,9 +8,11 @@
 
 Share a photo and describe the moment you want to see. Video-art guides your AI agent through a [12-step plan](skills/video-art/references/prompt-studio.md) in `Prompt.md`, then helps it choose motion tools and animate the scene in Python. You get an MP4 and editable source code. Speed up the clouds without changing anyone’s stride.
 
-| **23.4%** | **2,100/2,100** | **8.6×** |
+| **24.8%** | **6.6%** | **5.11×** |
 |---|---|---|
-| Less time per frame on Rice Terraces | Pixel-identical frames across two films | Speedup for the smoke pass alone at 1080p |
+| Less time per frame on Rice Terraces | Less time per frame on Sơn Đoòng | Speedup for light compositing alone |
+
+[Apple M2 GPU benchmarks](#gpu) · 180 frames per scene · Before encoding
 
 [See the before-and-after results](#results) · [Explore the layers](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#layers)
 
@@ -50,6 +52,23 @@ Every stalk meets the same wind, but no two of them bow in quite the same way. E
 | Rice terraces | 4,200 stalks, 11 tree crowns, 3 walkers, 2 gusts | 1,200 | 5 million (stalks) | 2.7 min |
 
 Positions are details × frames.
+
+<a id="gpu"></a>
+
+## Drawing 4,200 rice stalks in 6.12 milliseconds
+
+Each stalk still responds to the wind in its own time. The GPU draws many stem and leaf segments at once, cutting that pass from 23.77 to 6.12 ms. Include the walkers, kitchen smoke and the rest of the scene, and time per frame falls **24.8%**.
+
+| Scene | CPU | CPU with GPU passes | Time saved |
+|---|---:|---:|---:|
+| Rice Terraces V4 | 73.62 ms | 55.37 ms | **24.8%** |
+| Sơn Đoòng V6 | 277.79 ms | 259.46 ms | **6.6%** |
+
+In the cave, light compositing ran **5.11×** faster and depth mesh sampling ran **1.59×** faster. These passes account for only part of each frame.
+
+Each sample spans three seconds at 1920 × 1280 and 60 fps. Rice edges differ slightly due to antialiasing. These timings do not establish an improvement in motion quality. The CPU experiment below has a separate baseline.
+
+[Optional GPU guide](skills/video-art/references/gpu.md) · [Frame data and MP4 timings](benchmark/gpu/)
 
 <a id="results"></a>
 
