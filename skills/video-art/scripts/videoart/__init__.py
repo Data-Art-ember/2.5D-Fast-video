@@ -1,0 +1,14 @@
+"""Image-space animation. RGB uint8, masks in [0,1], times in seconds."""
+from .camera import projection, sample
+from .light import illuminate, exposure
+from .portal import reveal
+from .flock import swallows
+from .grain import Grain
+from .smoke import smoke
+from .gait import Walk
+from .water import Water
+from .leaves import FallingLeaf
+from .boat import Rowboat
+def __getattr__(name):                                               # Branches alone needs scipy and scikit-image
+    if name=='Branches': from .branches import Branches; return Branches
+    raise AttributeError(name)

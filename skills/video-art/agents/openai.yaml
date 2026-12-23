@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video Art"
+  short_description: "Turn one photo into a 2.5D film with code"
+  default_prompt: "Use $video-art to bring this photo to life. Let the wind move what the wind would really move."

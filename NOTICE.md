@@ -1,0 +1,32 @@
+# Credits and scope
+
+The code, skill instructions and field notes in this repository are released under the [MIT License](LICENSE). That licence does not cover the films, posters and drawings in `docs/media` and `docs/drawings`, or any photograph they were made from.
+
+## Films
+
+| Film | Source pictures |
+|---|---|
+| The Golden Bridge | A painting made with AI from a photo supplied by the project owner. Its photographer has not been identified. |
+| Hoàn Kiếm Lake | One photo supplied by the project owner. Its photographer has not been identified. |
+| Sơn Đoòng Cave | The cave interior was supplied by the project owner. Its photographer has not been identified. The view outside adapts [Phong Nha en drone](https://commons.wikimedia.org/wiki/File:Phong_Nha_en_drone.jpg) by Preparetavalise.com, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The picture was cropped, recoloured and animated, and swallows were added. |
+| Rice Terraces | One photo supplied by the project owner, extended with AI. Its photographer has not been identified. |
+
+The adapted parts of the Sơn Đoòng film are shared under CC BY-SA 4.0. If you own one of the photographs, please open an issue. We will add credit or remove the film.
+
+The films are simulations. The view outside Sơn Đoòng comes from the Phong Nha area and is not confirmed to be directly above the cave.
+
+## Drawings
+
+The drawings in `docs/drawings` and the right-hand halves of the paired films come from the code of the four films. Some are enlarged so the parts are visible, and wind lines are drawn to show the timing and strength used by the code. The page was inspired by the spirit of [Nest Explained](https://akella.github.io/codevember-2026/24/notes.html).
+
+## Sound
+
+The sound in these web copies is synthesised with code. No recorded music is included.
+
+## Fonts
+
+[Phudu](https://github.com/duongtrtype/DTPhudu) and [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) are under the SIL Open Font License. Their licences are in `docs/fonts`.
+
+## Tools
+
+Python, [NumPy](https://numpy.org), [OpenCV](https://opencv.org), [Pillow](https://python-pillow.org), [SciPy](https://scipy.org), [scikit-image](https://scikit-image.org) and [FFmpeg](https://ffmpeg.org) keep their own licences and are not bundled here. Blender is a trademark of the Blender Foundation, which has no connection with this project.

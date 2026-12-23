@@ -1,0 +1,137 @@
+# 2.5D-Fast-video
+
+[Tiếng Việt](README.vi.md) · [**Read the illustrated story**](https://data-art-ember.github.io/2.5D-Fast-video/) · [Download the skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
+
+[![The Golden Bridge, half finished film, half working drawing](docs/media/cover.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/)
+
+**Why rebuild an entire 3D world when you already have the picture?**
+
+Share a photo and describe the moment you want to see. Video-art guides your AI agent through a [12-step plan](skills/video-art/references/prompt-studio.md) in `Prompt.md`, then helps it choose motion tools and animate the scene in Python. You get an MP4 and editable source code. Speed up the clouds without changing anyone’s stride.
+
+| **23.4%** | **2,100/2,100** | **8.6×** |
+|---|---|---|
+| Less time per frame on Rice Terraces | Pixel-identical frames across two films | Speedup for the smoke pass alone at 1080p |
+
+[See the before-and-after results](#results) · [Explore the layers](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#layers)
+
+The cover pairs the film with its motion diagram. White marks fixed areas, gold shows moving details and blue traces the wind.
+
+## The Golden Bridge
+
+![Eight moments of one stride, as a wire figure and as a finished woman in a red áo dài](docs/drawings/bridge-stride.webp)
+
+Four people in áo dài walk home through the sky. A foot that carries weight must not slide. The silk is a net of small patches, the hair moves strand by strand, and every cluster of leaves in the forest has its own root. Around the eighth second a single gust crosses all of it, and everything answers in turn. [See it move](https://data-art-ember.github.io/2.5D-Fast-video/#bridge).
+
+## Hoàn Kiếm Lake
+
+![One leaf swaying down to the water](docs/drawings/lake-leaf.webp)
+
+A tree is not a sheet of paper, so the code looks for its bones, joint by joint. A few leaves let go, and each opens a ring exactly where it lands. A small boat crosses behind them, measured against the tower. [See it move](https://data-art-ember.github.io/2.5D-Fast-video/#lake).
+
+## Sơn Đoòng Cave
+
+![Flight paths of 24 swallows, the leader in white](docs/drawings/cave-swallows.webp)
+
+Someone very small lifts both arms to the sun among specks of mist. The camera follows the light up through the roof, and outside the swallows are reading the turns of the one in front. [See it move](https://data-art-ember.github.io/2.5D-Fast-video/#cave).
+
+## Rice terraces
+
+![Sixty lines, each tracing how one stalk bends over twenty seconds](docs/drawings/rice-lines.webp)
+
+Every stalk meets the same wind, but no two of them bow in quite the same way. Each line above is one stalk through the whole film. The slanted ridges are two gusts walking across the field. [See it move](https://data-art-ember.github.io/2.5D-Fast-video/#rice).
+
+## What the agent handled
+
+| Film | Details in the scene | Frames | Positions worked out, whole film | Estimated render time |
+|---|---|---:|---:|---:|
+| Golden Bridge | 1,292 clusters of leaves, 1,792 patches of silk, 84 strands of hair, 39 petals, 15 birds | 900 | 1.2 million (leaves) | 2.6 min |
+| Hoàn Kiếm Lake | 9,163 pieces of branch, 278 clusters of leaves, 18 falling leaves, 17 birds, 1 boat | 1,200 | 11 million (branches) | 6.5 min |
+| Sơn Đoòng Cave | 1,250 specks of mist, 24 swallows, 6 drops of water, 1 explorer | 1,200 | 1.5 million (mist) | 3.1 min |
+| Rice terraces | 4,200 stalks, 11 tree crowns, 3 walkers, 2 gusts | 1,200 | 5 million (stalks) | 2.7 min |
+
+Positions are details × frames.
+
+<a id="results"></a>
+
+## How much work can we skip and keep every pixel?
+
+The 11 tree crowns in Rice Terraces sit close together. Restricting tree motion to that patch saved work while keeping all 4,200 rice stalks. The Golden Bridge canopy stretches across the shot. There we precomputed mist colors, limited the area used for water highlights and shared wind calculations among needles on each branch.
+
+| Film | Before → after (ms/frame) | Time saved | Mean peak RAM | Matching RGB frames |
+|---|---:|---:|---:|---:|
+| Rice Terraces V4 | 72.11 → 55.24 | **23.4%** | 277.9 → 251.8 MiB | 1,200/1,200 |
+| Golden Bridge V11 | 124.99 → 120.25 | **3.8%** | 273.5 → 283.6 MiB | 900/900 |
+
+We timed RGB generation after warm-up across three runs, with 70 frames per run for the terraces and 50 for the bridge. Peak RAM fell **9.4%** on the terraces and rose **10.1 MiB** on the bridge. A separate check of both complete films matched every uncompressed frame to its original.
+
+**The smoke pass alone ran 8.6× faster.** At 1920 × 1080, [smoke.py](skills/video-art/scripts/videoart/smoke.py) processes just the plume and its soft edges. Mean time fell from **39.90 to 4.64 ms** across two runs of 15 calls per version. All 36 checks across different image sizes, positions and timestamps matched.
+
+The [optimization guide](skills/video-art/references/efficiency.md) combines local processing with ideas from [NVlabs Nano-code2video](https://github.com/NVlabs/nanolize/tree/b184db3dbd47c0a0b7ee6bf2fb9164c314239319/nano-skill/nano-code2video). Agents precompute fixed inputs, share repeated calculations and can stream RGB arrays directly to FFmpeg in a single process. No Nanolize installation is needed. These results apply to the tested variants and vary with the scene.
+
+## Blender comparison
+
+This separate test includes writing each frame to PNG on an Apple M2 Mac with 16 GB of memory. Estimates for 20 seconds at 60 fps use 1,200 frames.
+
+| Scene at 1920 × 1280 | Per frame | Estimated 20 seconds |
+|---|---:|---:|
+| Video-art · Rice Terraces | 0.135 s | 2 min 42 s |
+| Blender EEVEE · 64 samples | 3.51 s | 1 h 10 min |
+| Blender Cycles · 128 samples | 35.26 s | 11 h 45 min |
+
+The Blender test field also has 4,200 stalks but differs in composition and complexity. Estimates exclude setup, coding, revisions and encoding. See [methods and limitations](benchmark/README.md).
+
+Choose Blender when the camera must circle an object or show a side the photo never saw.
+
+## Make your first film
+
+You need Node.js for this command, plus [uv](https://docs.astral.sh/uv/) and [FFmpeg](https://ffmpeg.org) to make films.
+
+```sh
+npx -y skills@1.11.0 add Data-Art-ember/2.5D-Fast-video -g
+```
+
+The installer asks which agent you use. Claude Code, Codex and Antigravity all work. Start a new session, attach a photo and try:
+
+> /video-art Make a 15-second film from this photo. A breeze comes off the river. The curtain lifts first, then the steam from Grandma’s tea leans over.
+
+In Codex, type `$video-art` instead. You can also [download the ZIP](docs/video-art.zip) and place the `video-art` folder in your agent’s skills folder.
+
+## A library of 12 motion modules
+
+Each module is one Python file for one kind of motion. The agent picks the ones a photo needs.
+
+| For | Module |
+|---|---|
+| A gust that crosses the picture | `airflow` |
+| Branches that swing from trunk to twig | `branches` |
+| Leaves that let go, sway and land flat | `leaves` |
+| Ripples and rings on water | `water` |
+| A rowing boat driven by its rower | `boat` |
+| Rice, grass and reeds | `grain` |
+| Smoke | `smoke` |
+| Footsteps along a path | `gait` |
+| Birds that follow a leader | `flock` |
+| A camera moving through a flat picture | `camera` |
+| Sunbeams and exposure | `light` |
+| Flying through an opening | `portal` |
+
+Two tools come with it: `render.py` draws many frames at once, `check.py` looks for missing frames, jumps and broken sound.
+
+Read the [library guide](skills/video-art/references/library.md) for calls and examples. The skill also carries a [12-layer prompt framework](skills/video-art/references/prompt-studio.md) and field notes from every version of the four films. The notes are in Vietnamese, and your agent can read them.
+
+## Try it without a photo
+
+This lake is painted entirely in code.
+
+```sh
+cd skills/video-art
+uv run --with numpy --with opencv-python-headless --with pillow --with scipy --with scikit-image python scripts/render.py assets/lake lake.mp4 --seconds 8 --fps 30 --workers 4
+```
+
+## Good to know
+
+The skill does not include an image model. Use photos and music you have the right to use. The films here are simulations made from still pictures. See [credits and scope](NOTICE.md). Code and instructions are under the [MIT License](LICENSE).
+
+If you make a film with it, open an issue and show it. I would love to see where the wind goes in yours.
+
+See also the [Đông Hồ folk art skill](https://github.com/Data-Art-ember/dong-ho-folk-art-generator).
