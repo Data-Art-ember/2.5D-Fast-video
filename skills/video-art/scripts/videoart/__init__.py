@@ -15,3 +15,7 @@ def __getattr__(name):                                               # Branches 
 
 from pathlib import Path as _Path
 WEBGL_ENTRY = _Path(__file__).with_name("webgl") / "index.mjs"
+from .mocap import reference
+from .weather import impacts
+from .sequence import through_mist
+from .acting import reach3d, sleeve_seam

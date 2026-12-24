@@ -8,6 +8,8 @@
 
 Share a photo and describe the moment you want to see. Video-art guides your AI agent through a [12-step plan](skills/video-art/references/prompt-studio.md) in `Prompt.md`, then helps it choose motion tools and animate the scene in Python. You get an MP4 and editable source code. Speed up the clouds without changing anyone’s stride.
 
+**Start with a picture or an idea.** Bring your own still, or ask for a set of paintings first. Choose a wide landscape, a winter night or a close view of an action. The agent maps each subject to a movement and checks it against the finished shot. [Art direction](skills/video-art/references/art-modes.md) · [Five motion references](skills/video-art/assets/motion/README.md) · [Lessons from six scenes](skills/video-art/references/poetry.md)
+
 | **24.8%** | **6.6%** | **5.11×** |
 |---|---|---|
 | Less time per frame on Rice Terraces | Less time per frame on Sơn Đoòng | Speedup for light compositing alone |

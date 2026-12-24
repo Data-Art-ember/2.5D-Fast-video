@@ -8,6 +8,8 @@
 
 Bạn gửi ảnh và mô tả cảnh muốn xem. Video-art hướng dẫn trợ lý AI tự viết [kế hoạch 12 tầng](skills/video-art/references/prompt-studio.md) trong `Prompt.md`, chọn công cụ chuyển động rồi dựng phim 2.5D bằng Python. Bạn nhận cả MP4 và mã nguồn để có thể chỉnh tốc độ mây mà vẫn giữ nguyên bước chân trên cầu.
 
+**Có ảnh, bạn có thể bắt đầu ngay. Chỉ có ý tưởng, bạn có thể xem tranh từng cảnh trước.** Chọn cảnh xa, đêm tuyết hoặc cận cảnh. Agent ghi rõ từng người và vật sẽ chuyển động thế nào rồi đối chiếu với phim đã xuất. [Ba hướng mỹ thuật](skills/video-art/references/art-modes.md) · [Năm mẫu tham chiếu](skills/video-art/assets/motion/README.md) · [Bài học từ sáu cảnh](skills/video-art/references/poetry.md)
+
 | **24,8%** | **6,6%** | **5,11×** |
 |---|---|---|
 | Giảm thời gian mỗi khung ở Ruộng bậc thang | Giảm thời gian mỗi khung ở Sơn Đoòng | Tăng tốc riêng bước ghép ánh sáng |

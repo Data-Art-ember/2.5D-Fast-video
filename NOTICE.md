@@ -33,3 +33,6 @@ The sound in these web copies is synthesised with code. No recorded music is inc
 Python, [NumPy](https://numpy.org), [OpenCV](https://opencv.org), [Pillow](https://python-pillow.org), [SciPy](https://scipy.org), [scikit-image](https://scikit-image.org) and [FFmpeg](https://ffmpeg.org) keep their own licences and are not bundled here. Blender is a trademark of the Blender Foundation, which has no connection with this project.
 
 The optional WebGL renderer uses [Three.js](https://threejs.org/) under the MIT licence. Three.js is not bundled in the skill.
+
+## Motion measurements
+The numerical reference files in [assets/motion](skills/video-art/assets/motion/README.md) include provenance and changes. The shoulder and wrist traces in row.json are adapted from [Man on rowboat by Editor](https://commons.wikimedia.org/wiki/File:Man_on_rowboat.webm), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The traces retain that license. No original footage or Google model weights are included.
