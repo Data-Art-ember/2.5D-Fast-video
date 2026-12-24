@@ -52,6 +52,14 @@ Con cò đi trước vỗ cánh 13 lần. Con sau vỗ 17 lần rồi đáp mu�
 
 [Thử thanh kéo](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#trang-an) · [Phim có tiếng](docs/media/trang-an.mp4) · [Bài học V1–V5](skills/video-art/references/trang-an.md)
 
+## Việt Nam trong thơ · V6
+
+[![Việt Nam trong thơ](docs/media/poetry.webp)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#poetry)
+
+Sáu tranh, 42 giây. Hai người cấy lúa cúi lệch nhịp, em bé nhún theo lưng trâu, người lái đò kéo mái chèo. Ba sơ đồ minh họa chuyển động từ 214 tư thế cấy lúa đã nhận diện, 94 khung hình cưỡi trâu và 85 mẫu chèo thuyền.
+
+[Xem phim và kéo thanh so sánh](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#poetry) · [MP4](docs/media/poetry.mp4) · [Dữ liệu và nguồn](skills/video-art/assets/motion/README.md)
+
 ## Agent đã xử lý những gì?
 
 | Phim | Chi tiết trong cảnh | Số khung | Số vị trí phải tính, cả phim | Kết xuất ước tính |

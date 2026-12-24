@@ -52,6 +52,14 @@ The lead egret beats its wings 13 times. The second takes 17 beats and lands 1.6
 
 [Drag the slider](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#trang-an) · [Film with sound](docs/media/trang-an.mp4) · [V1–V5 notes](skills/video-art/references/trang-an.md)
 
+## Vietnam in Verse · V6
+
+[![Vietnam in Verse](docs/media/poetry.webp)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#poetry)
+
+Six paintings in 42 seconds. Follow two rice planters, a child riding a buffalo and a boatman. Three animated diagrams interpret 214 detected planting poses, 94 frames of riding footage and 85 rowing samples.
+
+[Explore the film and motion slider](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#poetry) · [MP4](docs/media/poetry.mp4) · [Motion data and credits](skills/video-art/assets/motion/README.md)
+
 ## What the agent handled
 
 | Film | Details in the scene | Frames | Positions worked out, whole film | Estimated render time |
