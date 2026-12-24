@@ -106,6 +106,11 @@ def check(folder):
                         raise ValueError(
                             f"{a['id']} review cadence near {bad[0, 0]:.2f}s in {path}"
                         )
+    if "timeline" in d:
+        from videoart.events import validate
+        validate(d["timeline"], ids, folder)
+    elif d.get("workflow") == 2:
+        raise ValueError("Missing timeline for workflow 2")
     return True
 
 

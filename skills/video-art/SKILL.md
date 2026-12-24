@@ -5,6 +5,9 @@ description: "Turn one photo, painting or idea into a short 2.5D film with code.
 
 # Video Art
 
+For new films in both modes, use [workflow 2](references/timeline.md). Write the three sound and action sections per shot inside the 12-layer prompt. Set workflow to 2 and include timeline in MotionPlan.json. Reuse reference IDs across cuts. Render motion and art previews before final. Record observed timings from the encoded film and run sync_qc.py before delivery. Keep legacy plans readable.
+
+
 ## Before art direction and full render
 On every new film or change of style, open the [visual references](references/gallery.md) for each chosen style **before** writing the image prompt. Run `python S/scripts/preflight.py --show night` (or wide, close, custom). View each returned image, including local studies when present. Record a distinct observation per file and apply it to ArtDirection.md. Revisit the examples when reviewing generated stills. Respect a supplied picture.
 

@@ -28,7 +28,14 @@ def main():
     p.add_argument('--seconds',type=float,default=15)
     p.add_argument('--workers',type=int,default=1,help='frames drawn in parallel; each worker loads the scene once')
     p.add_argument('--one-keyframe',action='store_true',help='avoid a visible pulse at keyframes on still, detailed pictures; slower to scrub')
+    p.add_argument('--stage', choices=['motion','art','final'],default='final')
     args=p.parse_args()
+    limit={'motion':480,'art':720,'final':0}[args.stage]
+    if limit:
+        args.fps=24
+        os.environ['VIDEOART_PREVIEW_HEIGHT']=str(limit)
+    else:
+        os.environ.pop('VIDEOART_PREVIEW_HEIGHT',None)
     out=args.output.resolve()
     audio=args.audio.resolve() if args.audio else None
     count=round(args.fps*args.seconds)
@@ -40,6 +47,13 @@ def main():
         check(args.project)
     else:
         print('Standalone scene without a skill plan: no art or actor checks',file=sys.stderr)
+        import json
+        plan=json.loads((args.project/'MotionPlan.json').read_text())
+        if 'timeline' in plan:
+            if abs(plan['timeline']['duration']-args.seconds)>1e-6:
+                p.error('Match --seconds to timeline duration')
+            if not limit and plan.get('fps',args.fps)!=args.fps:
+                p.error('Match final --fps to plan')
     os.chdir(args.project)
     sys.path.insert(0,os.getcwd())
     from scene import frame
@@ -47,6 +61,10 @@ def main():
     if min(w,h)<2 or w%2 or h%2: raise ValueError("Even dimensions required")
     cmd=['ffmpeg','-nostdin','-v','error','-n','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r',str(args.fps),'-i','-']
     if audio: cmd+=['-i',str(audio),'-map','0:v','-map','1:a:0','-c:a','aac','-b:a','192k']
+    if limit and h>limit:
+        cmd+=['-vf',f'scale=-2:{limit}:flags=lanczos']
+    if audio:
+        cmd+=['-af','apad','-t',str(count/args.fps)]
     cmd+=['-c:v','libx264','-preset','veryfast','-crf','15','-pix_fmt','yuv420p',*(['-g',str(count),'-sc_threshold','0'] if args.one_keyframe else []),'-movflags','+faststart',str(out)]
     with subprocess.Popen(cmd,stdin=subprocess.PIPE) as proc:
         def write(shots):

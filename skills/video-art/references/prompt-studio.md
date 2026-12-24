@@ -1,5 +1,8 @@
 # Bộ khung tự viết prompt cho từng cảnh
 
+For new films in both modes, use [workflow 2](timeline.md). Write the three sound and action sections per shot inside the 12-layer prompt. Set workflow to 2 and include timeline in MotionPlan.json. Reuse reference IDs across cuts. Render motion and art previews before final. Record observed timings from the encoded film and run sync_qc.py before delivery. Keep legacy plans readable.
+
+
 [Chọn A hoặc B](art-modes.md). Mỗi tranh đã chọn phải có [bảng mã chuyển động](motion-inventory.md) trước tầng 6. Tầng 11–12 đối chiếu từng mã, kể cả mép ảnh, vùng nước và các đoạn hòa cảnh.
 
 Agent tự biên soạn trước khi tạo tài nguyên hoặc viết mã. Dùng cấu trúc hai lượt hình và chuyển động. Đây là mẫu tổng hợp cho video-art. Nếu người dùng chỉ muốn prompt, trả hai prompt hoàn chỉnh và chỉ dẫn kiểm tra, không dựng. Với dự án sản xuất, luôn tạo hoặc cập nhật Prompt.md trong thư mục dự án. Không đòi người dùng tự điền. Khi sửa phiên bản, cập nhật chỗ đổi, giữ các phần đã duyệt. Không tự thêm tiết mục để điền đủ mẫu.
