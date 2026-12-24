@@ -19,11 +19,11 @@ The films are simulations. The view outside Sơn Đoòng comes from the Phong Nh
 
 ## Drawings
 
-The drawings in `docs/drawings` and the right-hand halves of the paired films come from the code of the five films. Some are enlarged so the parts are visible, and wind lines are drawn to show the timing and strength used by the code. The page was inspired by the spirit of [Nest Explained](https://akella.github.io/codevember-2026/24/notes.html).
+The drawings in `docs/drawings` and the right-hand halves of the paired films for the first five films come from their animation code. Some are enlarged so the parts are visible, and wind lines are drawn to show the timing and strength used by the code. The page was inspired by the spirit of [Nest Explained](https://akella.github.io/codevember-2026/24/notes.html).
 
 ## Sound
 
-The sound in these web copies is synthesised with code. No recorded music is included.
+The first five films use sound synthesised with code. Vietnam in Verse uses the original music and rain generated for the project with Sound.
 
 ## Fonts
 
