@@ -1,5 +1,7 @@
 # Hai cách bắt đầu, ba cách đặt người trong cảnh
 
+Mở [thư mục ảnh mẫu](gallery.md) theo từng hướng trước tầng 1. Ghi nhận xét vào [hồ sơ dựng](hue.md).
+
 ## A · Đã có ảnh
 Mở từng ảnh ở cỡ gốc và khung xuất. Giữ chất liệu, khuôn mặt, địa hình và màu người dùng đã chọn. Lập hồ sơ ArtDirection.md ngắn từ những gì nhìn thấy. Kiểm kê trước khi viết chi tiết chuyển động. Không tự đổi phong cách. Nếu chỉ thiếu một cảnh, áp dụng B riêng cho cảnh thiếu.
 
@@ -7,15 +9,23 @@ Mở từng ảnh ở cỡ gốc và khung xuất. Giữ chất liệu, khuôn m
 Chia thời lượng thành cảnh, ghi hình mở, hành động, hình kết và chỗ nối trong Prompt.md. Chọn một hướng chính dựa vào điều người xem cần thấy. Ghi trong ArtDirection.md bảng màu, nguồn sáng, màu tối nhất, chất liệu, kiến trúc, y phục và tỉ lệ nhân vật xuyên suốt. Viết tầng 1–5 rồi tạo từng tranh hoàn chỉnh theo tỉ lệ xuất, mỗi cảnh một tệp riêng. Không dùng bảng ghép làm nguồn. Xem các tranh cạnh nhau ở cỡ nhỏ để kiểm nhịp và độ sáng, rồi soi bàn tay, chân, vật cầm, phản chiếu và phần bị che ở 100%. Sửa tranh chưa đạt trước khi dựng. Nếu người dùng yêu cầu duyệt tranh, dừng ở đây. Sau khi chọn tranh, chuyển sang A với đúng phiên bản ảnh.
 
 ## Ba hướng mỹ thuật
-Các tỉ lệ sau là điểm thử theo chiều cao khung hình. Đổi theo độ rõ khi xem trên điện thoại. Dùng các tên tác giả để truy nguồn tham khảo, mô tả hình bằng bố cục, chất liệu và ánh sáng cụ thể. Giữ bối cảnh văn hóa của câu chuyện. Với phim thơ Việt có thể dùng bố cục sơn thủy đời Tống, nét công bút mảnh trên lụa, các lớp màu nước trong và sắc khoáng. Dùng mái tranh, nón, bến và cây đúng vùng. Giữ bề mặt tranh liền mạch cả trên nhân vật.
+Các tỉ lệ sau là điểm thử theo chiều cao khung hình. Đổi theo độ rõ khi xem trên điện thoại. Dùng các tên tác giả để truy nguồn tham khảo, mô tả hình bằng bố cục, chất liệu và ánh sáng cụ thể. Giữ bối cảnh văn hóa của câu chuyện. Riêng hướng 1, với phim thơ Việt có thể dùng bố cục sơn thủy đời Tống, nét công bút mảnh trên lụa, các lớp màu nước trong và sắc khoáng. Dùng mái tranh, nón, bến và cây đúng vùng. Giữ bề mặt tranh liền mạch cả trên nhân vật.
 
 ### 1 · Viễn cảnh trải ngang — Hailey, SICTWen
 Khi cảnh quan dẫn chuyện, đặt mắt ngang bờ hoặc cao vừa đủ nhìn qua các lớp. Thử người cao 2–5%, để một phần ba đến nửa khung cho nước, mây hoặc đồng. Dồn nét đậm về một phía. Bờ đê dẫn mắt vào nhóm người lệch tâm. Ba đến năm lớp núi mất dần độ tương phản trong sương, giữ vài đỉnh rõ. Chỉ nhấn sáng ở nơi có hành động. Tách nón, tay và giỏ khỏi nền bằng chênh sáng. Máy tĩnh. Nếu người biến mất, làm dịu nền sau lưng trước khi tăng kích thước.
 Ví dụ · Sáng mưa ở bến chợ, tán đa chặn góc trái, sông bạc mở sang phải, hai nón trắng cách nhau một sải trên nền nâu ướt. Đèn dưới mái hắt thành những đoạn ngắn trên nước. Chừa toàn bộ đường đi tới quầy.
 
-### 2 · Đêm tuyết — nghiên cứu bốn tranh Doubleyeah
-Dùng khi cần cảm giác từ ngoài lạnh nhìn vào nơi trú ấm. Đặt mái hiên, cổng hoặc thân cây gần máy, một lối đi chữ S ở trung cảnh và mái xa chìm trong trời lam. Người có thể nhỏ 3–8% dù tiền cảnh rất gần. Tuyết trắng ngà phía sáng, bóng xanh xám, khe dưới mái tối nhất. Một nguồn hổ phách, có vật chắn và ánh dội yếu trên nền. Giữ chi tiết trong trắng, tránh phủ vàng toàn cảnh. Tuyết gần thưa và mềm, xa nhỏ và chìm. Đổi tuyết thành mưa hoặc sương nếu địa điểm yêu cầu.
-Bốn biến thể bố cục đề xuất · nhìn qua cổng tới đèn bếp → dọc lối mòn theo dấu chân → ngang mặt nước nhìn bóng cửa → dưới hiên nhìn người trở về. Chọn theo kịch bản. Kiểm tra ở ảnh xám xem điểm ấm có còn dẫn mắt và có đúng một nguồn chủ đạo.
+### 2 · Đêm tuyết — nghiên cứu bốn khung Doubleyeah
+
+**Đặt người trong một khoảng rộng.** Trước khi chọn màu, vẽ bố cục bằng ba mảng sáng tối. Một bóng người nhỏ có việc đang làm, một khối cây gần bất đối xứng và một khoảng tĩnh đủ lớn để nhìn ra cử chỉ. Lấy chất ảnh điện ảnh tự nhiên, cành ướt hiện từng nhánh, da và vải có độ nhám. Tách khỏi lối công bút, màu khoáng và vân lụa của hướng 1, trừ khi người dùng yêu cầu pha trộn.
+
+1. Thử đường chân trời thấp, trời hoặc mặt hồ lam chì ít chi tiết chiếm khoảng nửa hình. Cành lớn đi từ một mép, hoặc hai nhánh khác trọng lượng mở ra khoảng giữa. Tường dài, mái thấp nằm lệch tâm. Giữ đường ngang nếu hợp cảnh. Lối chữ S là tùy chọn.
+2. Phim kể chuyện có người phải có người ngay trong tranh. Thử một người hoặc một cặp cao 5–12% khung, chân ở phần dưới, có chênh sáng với nền. Ví dụ mẹ dắt tay con, người dừng dưới ô, người đưa ngựa về. Giữ khoảng đi phía trước. Gần hơn thì lùi máy tới khi thấy toàn thân dưới hiên, thử 15–25%. Chỉ chuyển sang chân dung khi có lý do. Nếu mặt giả, dựng lại góc nhìn xa hơn, chếch sau, có nền và điểm trụ. Không thu nhỏ ảnh rồi chèn viền.
+3. Xanh xám ít bão hòa, tối vẫn đọc được chi tiết. Một cụm sáng nhỏ từ cửa hoặc đèn cầm tay. Ánh ấm phải chạm lên da, vạt áo, cột và nền rồi yếu dần. Đỏ son chỉ là điểm nhấn. Tránh chiếu vàng toàn bộ công trình và viền sáng đều quanh mọi vật.
+4. Giữ đúng khí hậu và văn hóa. Tuyết thật chỉ khi phù hợp. Ở Huế thay nền trắng bằng sân đá ướt ánh bạc, mưa mảnh có hướng, sương ẩm và cây bản địa. Tránh hạt trắng lơ lửng. Đối chiếu ảnh thật trước khi gọi tên công trình. Giữ mái, chân đế, hình cửa và lối vào. Nếu cần bố cục đối xứng, đặt cụm kiến trúc thấp và dùng người, cây để cân bằng.
+5. Bốn cách thử theo ảnh mẫu — cây cổ thụ ôm một góc và người qua tường sáng · hai tán cây mở khung quanh áo đỏ dưới ô · bóng người và ngựa bên hồ nhìn về đình xa · người lớn dắt trẻ dưới đốm đèn cạnh tường son. Chuyển thành hành động phù hợp địa phương, không sao chép nguyên cảnh.
+
+**Kiểm trước khi dựng.** Đặt mọi tranh cạnh nhau ở chiều rộng 320 px mỗi tranh. Có đọc được cử chỉ qua bóng dáng? Khoảng trống còn liền khối? Ánh đèn có lấn át người? Mái có thành chủ thể quảng bá du lịch? Ở 100% kiểm tay, quai, dây, chân và vùng mưa bị mái che. Sửa tranh nếu sai. Sau đó lập mã từng người, tác động gió, điểm chạm và phản sáng theo thời gian.
 
 ### 3 · Cận hành động — Doubleyeah Giang Nam, Huran Heavenly Palace
 Dùng khi câu chuyện nằm ở ánh mắt hoặc bàn tay. Thử người cao 18–45%, có thể gần hơn khi cần. Đặt máy ngang tầm thao tác, chừa khoảng trống theo hướng nhìn và quỹ đạo khuỷu. Một vật mờ sát mép, chủ thể nét vừa, hậu cảnh tan trong khí sáng. Viền sáng mỏng lên tóc, chuyển sắc mềm trên má và cổ tay, bóng tiếp xúc ở ngón tay. Vải và da cùng độ hạt với nền. Kiểm tra tay cầm đủ chỗ nâng lên, khuỷu không đảo, mắt hướng về vật.

@@ -10,6 +10,8 @@ Share a photo and describe the moment you want to see. Video-art guides your AI 
 
 **Start with a picture or an idea.** Bring your own still, or ask for a set of paintings first. Choose a wide landscape, a winter night or a close view of an action. The agent maps each subject to a movement and checks it against the finished shot. [Art direction](skills/video-art/references/art-modes.md) · [Five motion references](skills/video-art/assets/motion/README.md) · [Lessons from six scenes](skills/video-art/references/poetry.md)
 
+**How does a hand lift a lantern without slowing the walk?** [Huế V1–V8](skills/video-art/references/hue.md) separates the two motions. The skill includes [13 example frames](skills/video-art/references/gallery.md), three reusable GNM Body motion profiles and a pre-render check for unexpected changes in walking pace. Only new captures need MediaPipe and GNM.
+
 | **24.8%** | **6.6%** | **5.11×** |
 |---|---|---|
 | Less time per frame on Rice Terraces | Less time per frame on Sơn Đoòng | Speedup for light compositing alone |

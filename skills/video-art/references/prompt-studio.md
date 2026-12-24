@@ -40,3 +40,6 @@ Kiểm tra ảnh tĩnh trước khi viết B cuối cùng. Chồng các lớp �
 ## WebGL · 6–12
 
 For each subject record motion, pause and contact times. Check near and far views at 1×, reverse seeking, spacing through turns and reflection alignment. Use the [Tràng An checklist](trang-an.md).
+
+## Huế V8 · Các bước cần ghi vào hồ sơ
+Tầng 1–5 mở [ảnh mẫu](gallery.md) trước khi mô tả tranh. Tầng 6–10 lập MotionPlan.json theo [mẫu](hue.md), chọn nguồn cho từng vai, điểm trụ, khớp và ánh phản chiếu. Tầng 11 xuất pha bước và chạy preflight trước bản đầy đủ. Tầng 12 xem lại MP4, đối chiếu nửa giây và một giây trên từng đoạn đi, ghi rõ chỗ ngoài khả năng kiểm tra.

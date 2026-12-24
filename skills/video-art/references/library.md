@@ -80,3 +80,6 @@ See [rendering and safe local effects](efficiency.md) for active_region, smoke b
 - [Mẫu chuyển động](../assets/motion/README.md) và [điều khiển nhân vật, vải, lửa](direction-tools.md). Với cận cảnh, dùng reach3d và sleeve_seam theo [hướng dẫn khớp](poetry.md).
 - Tạo một lần events = impacts(mask, duration=7, density=12, seed=42). Mặt nạ hai chiều chỉ chứa nước. Mật độ tính trên 1.000 pixel nước mỗi giây. events(t) trả x, y, tuổi tính bằng giây. Tuổi âm vẽ giọt tiến tới điểm này. Từ 0 đến 0,65 giây mở vòng dẹt, làm mờ theo tuổi và cắt theo mặt nạ từng khung để tránh thuyền. Tắt bằng mật độ 0.
 - through_mist(before, after, fog, mask, u) hòa hai khung RGB cùng cỡ qua ảnh sương trung tính tại vùng nhạy cảm. Mặt nạ mềm H×W từ 0 đến 1, u từ 0 đến 1. Ngoài vùng vẫn hòa bình thường. Kiểm từng hình ở giữa.
+
+## Huế V8
+See [the recipe](hue.md). `videoart.profile` supplies cached adult, child and lamp motion with NumPy. Only fresh capture uses MediaPipe and Google GNM Body. `beat`, `check_stride` and `sleeve_map` handle timing and projecting arm segments. `canopy` and `rain_contact` handle localized wind and wet contacts. Keep the artist references separate from project inputs.

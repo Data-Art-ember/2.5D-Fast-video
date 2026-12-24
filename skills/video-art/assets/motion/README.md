@@ -14,3 +14,14 @@ Gọi một lần sau khi thêm scripts vào đường dẫn Python. Dữ liệu
 | reference('load') | Độ nghiêng trung vị và khoảng biến thiên vai–hông từ ba ảnh mang bình và giỏ [Muybridge 460](https://commons.wikimedia.org/wiki/Category:Draped_woman_carrying_a_jar_on_her_shoulder_and_a_basket_in_her_hand_then_placing_them_on_the_ground). Chỉ chỉnh tư thế, không suy ra nhịp đòn gánh. |
 
 t tính bằng giây. Hai mẫu hữu hạn plant và row giữ giá trị biên khi vượt đoạn. Với cảnh dài, lập nhịp nghỉ và nối ở tư thế tương thích. Không dùng chu kỳ cưỡi để đặt chân trâu. Dùng quadruped.walk và khóa chân theo nền riêng.
+
+## Huế V8 · 14 motion signals per sample
+
+`hue.json` contains centered joint offsets from the Google GNM Body V4 solve. Only motion signals are supplied. No source footage, MediaPipe model, GNM weights or individual body scans. Shoulder tilt and rotation, elbow/wrist depth and hand offsets use partial joint rotations on a neutral body. The child profile preserves timing from the child clip, not child anatomy. The arm-only profile zeros the four leg channels. Fit the silhouette and lock contacts per shot. See [the working example](../../references/hue.md).
+
+Sources on Pexels, indexed by clip ID. Track the first 150 frames every two frames then trim by sample index. The body is solved after trimming.
+- [7958757 slow walk](https://www.pexels.com/video/man-walking-slowly-while-looking-at-camera-7958757/) · adult, crop 0–1, samples [3,67).
+- [8083081 children](https://www.pexels.com/video/little-girls-walking-together-outdoors-8083081/) · child, crop 0.25–0.615, samples [6,34).
+- [3916507 holding a lamp](https://www.pexels.com/video/a-woman-holding-a-night-lamp-outside-of-home-in-the-dark-3916507/) · lamp, crop 0–0.76, 75 samples, arms only.
+
+[Google GNM source](https://github.com/google/GNM/tree/69a73d4e70c0daacdb2af9e71cc8e52260868781) · [MediaPipe Pose](https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker).

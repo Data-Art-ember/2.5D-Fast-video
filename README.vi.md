@@ -10,6 +10,8 @@ Bạn gửi ảnh và mô tả cảnh muốn xem. Video-art hướng dẫn trợ
 
 **Có ảnh, bạn có thể bắt đầu ngay. Chỉ có ý tưởng, bạn có thể xem tranh từng cảnh trước.** Chọn cảnh xa, đêm tuyết hoặc cận cảnh. Agent ghi rõ từng người và vật sẽ chuyển động thế nào rồi đối chiếu với phim đã xuất. [Ba hướng mỹ thuật](skills/video-art/references/art-modes.md) · [Năm mẫu tham chiếu](skills/video-art/assets/motion/README.md) · [Bài học từ sáu cảnh](skills/video-art/references/poetry.md)
 
+**Làm sao để nâng đèn mà bước chân vẫn đều?** [Dưới mưa thành Huế V1–V8](skills/video-art/references/hue.md) tách nhịp tay khỏi nhịp chân. Skill có [13 khung hình minh họa](skills/video-art/references/gallery.md), ba mẫu chuyển động đã xử lý bằng GNM Body và bước kiểm tra nhịp đi trước khi dựng phim. Chỉ cần cài MediaPipe và GNM khi trích động tác mới.
+
 | **24,8%** | **6,6%** | **5,11×** |
 |---|---|---|
 | Giảm thời gian mỗi khung ở Ruộng bậc thang | Giảm thời gian mỗi khung ở Sơn Đoòng | Tăng tốc riêng bước ghép ánh sáng |

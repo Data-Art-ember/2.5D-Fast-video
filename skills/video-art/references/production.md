@@ -38,3 +38,6 @@ Xem khung đầu, giữa, cuối, trước và sau điểm nhấn, một chu k�
 **Sau khi xuất.** Kiểm tra trực tiếp MP4 cuối cùng. Nghe âm thanh qua điểm nối, kiểm tra lại các vùng đã sửa và các chi tiết phải giữ. Nếu chỉ hỏng một đoạn, ưu tiên dựng lại đoạn đó khi có thể giữ trạng thái mô phỏng, thông số mã hóa, mốc khung độc lập và đồng bộ tiếng. Kiểm tra không thiếu hoặc trùng hình tại mối nối. Nếu không bảo đảm được, xuất lại toàn bộ. Cập nhật clip so sánh và gói nguồn theo bản cuối.
 
 **Ghi nhận.** Trong hồ sơ cảnh ghi mốc --> lỗi --> thay đổi --> kết quả kiểm lại. Nêu rõ đã xem đoạn nào, đã nghe gì và phần nào chỉ kiểm bằng công cụ. Đếm đủ khung và giải mã thành công chỉ xác nhận kỹ thuật. Nếu chưa phát được ở tốc độ thật, ghi rõ giới hạn và dùng chuỗi khung liên tiếp để kiểm phần có thể xác minh.
+
+## Kiểm trước khi xuất
+Theo [Huế V8](hue.md), agent ghi MotionPlan.json và chạy `python "$S/scripts/preflight.py" "$P"` trước bản đầy đủ. Không xóa Prompt.md để tránh kiểm tra. Dự án cũ có Prompt.md cần bổ sung hồ sơ khi dựng lại.

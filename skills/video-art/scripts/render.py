@@ -35,6 +35,11 @@ def main():
     if args.fps<=0 or count<1 or args.workers<1 or out.exists() or out.suffix.lower()!='.mp4':
         p.error('Require positive duration and fps and a new .mp4 path')
     if audio and not audio.is_file(): p.error('Missing audio')
+    if (args.project/'Prompt.md').exists() or (args.project/'MotionPlan.json').exists():
+        from preflight import check
+        check(args.project)
+    else:
+        print('Standalone scene without a skill plan: no art or actor checks',file=sys.stderr)
     os.chdir(args.project)
     sys.path.insert(0,os.getcwd())
     from scene import frame

@@ -5,6 +5,12 @@ description: "Turn one photo, painting or idea into a short 2.5D film with code.
 
 # Video Art
 
+## Before art direction and full render
+On every new film or change of style, open the [visual references](references/gallery.md) for each chosen style **before** writing the image prompt. Run `python S/scripts/preflight.py --show night` (or wide, close, custom). View each returned image, including local studies when present. Record a distinct observation per file and apply it to ArtDirection.md. Revisit the examples when reviewing generated stills. Respect a supplied picture.
+
+For every film follow the [Huế V8 checklist and MotionPlan.json contract](references/hue.md). The agent prepares this file. Map each actor to a tested track before coding the full scene. For visible human motion first try the role-specific GNM Body and MoCap signals in `videoart.profile`. Solve new footage with capture_body.py for missing actions when possible. Check visibility, shoulders, grip, stride, planted feet and independent gesture timing. Record any fallback and test. Reuse wet_foliage for branch tips, intercepted rain and wet petals. Run `python S/scripts/preflight.py P` before a full render including custom engines. Fix flagged issues, then inspect the encoded motion. Never equate a successful check with human visual approval.
+
+
 ## Choose the input before writing code
 Read the [two workflows and three styles](references/art-modes.md) and [direction guide](references/direction.md). Follow the user's own style when specified.
 - **Picture supplied.** Inspect it, [inventory every visible actor and object](references/motion-inventory.md), map each ID to a timed action or a deliberate pause in the 12-layer Prompt.md, then select tools, animate and review every ID in the encoded film.

@@ -37,3 +37,5 @@ The optional WebGL renderer uses [Three.js](https://threejs.org/) under the MIT 
 
 ## Motion measurements
 The numerical reference files in [assets/motion](skills/video-art/assets/motion/README.md) include provenance and changes. The shoulder and wrist traces in row.json are adapted from [Man on rowboat by Editor](https://commons.wikimedia.org/wiki/File:Man_on_rowboat.webm), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The traces retain that license. No original footage or Google model weights are included.
+
+The 13 stills under skills/video-art/references/frames are visual examples extracted from the project films Huế V8 and Vietnam in Verse V6. They are excluded from the code licence. External artist studies are linked only. See skills/video-art/assets/motion/README.md for the sources of the derived joint signals.

@@ -6,3 +6,4 @@ __pycache__/
 *.wav
 *.npz
 /benchmark/*.png
+/skills/video-art/references/private/
