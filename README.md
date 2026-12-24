@@ -62,6 +62,12 @@ Six paintings in 42 seconds. Follow two rice planters, a child riding a buffalo 
 
 [Explore the film and motion slider](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#poetry) · [MP4](docs/media/poetry.mp4) · [Motion data and credits](skills/video-art/assets/motion/README.md)
 
+### [Huế in the Rain · V8](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#hue)
+
+[![Huế in the Rain](docs/media/hue.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#hue)
+
+Follow a mother and child across a rain-soaked courtyard. Explore the motion slider and four studies of GNM Body 3D, MoCap, rainfall and seven falling petals. [MP4 · 40 s](docs/media/hue.mp4)
+
 ## What the agent handled
 
 | Film | Details in the scene | Frames | Positions worked out, whole film | Estimated render time |

@@ -6,6 +6,7 @@ The code, skill instructions and field notes in this repository are released und
 
 | Film | Source pictures |
 |---|---|
+| Huế in the Rain V8 | AI-assisted scenes animated with code. Motion studies visualize selected signals at illustrative scales. Original instrumental inspired by Huế court music and rain ambience generated with Sound. |
 | Vietnam in Verse V6 | Six AI-assisted paintings, animated with code. The slider shows temporal changes. Joint diagrams illustrate selected signals, with proportions and amplitude adjusted for legibility. [Motion sources and licences](skills/video-art/assets/motion/README.md). Original music and rain generated for this film with Sound. |
 | Tràng An V5 | Photo supplied by the project owner. Photographer unidentified. Boats, birds, water and camera motion are simulated. Audio synthesized in code. The main comparison uses the V5 timeline. Close-ups reframe the same simulation. |
 | The Golden Bridge | A painting made with AI from a photo supplied by the project owner. Its photographer has not been identified. |

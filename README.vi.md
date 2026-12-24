@@ -62,6 +62,12 @@ Sáu tranh, 42 giây. Hai người cấy lúa cúi lệch nhịp, em bé nhún t
 
 [Xem phim và kéo thanh so sánh](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#poetry) · [MP4](docs/media/poetry.mp4) · [Dữ liệu và nguồn](skills/video-art/assets/motion/README.md)
 
+### [Dưới mưa thành Huế · V8](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#hue)
+
+[![Dưới mưa thành Huế](docs/media/hue.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#hue)
+
+Theo chân hai mẹ con qua sân mưa. Kéo thanh so sánh để xem GNM Body 3D, MoCap, giọt mưa trên cành và bảy cánh đào rơi. [MP4 · 40 s](docs/media/hue.mp4)
+
 ## Agent đã xử lý những gì?
 
 | Phim | Chi tiết trong cảnh | Số khung | Số vị trí phải tính, cả phim | Kết xuất ước tính |
