@@ -4,9 +4,11 @@ import numpy as np
 def reach(root, target, upper, lower, bend=1):
     a,b=np.asarray(root,float),np.asarray(target,float)
     d=np.linalg.norm(b-a)
-    if min(upper,lower)<=0 or not abs(upper-lower)<=d<=upper+lower or d==0:
+    tol=1e-12*max(upper,lower)
+    if min(upper,lower)<=0 or d<abs(upper-lower)-tol or d>upper+lower+tol or d==0:
         raise ValueError("Move shoulder or adjust grip before solving")
     u=(b-a)/d
+    if abs(d-upper-lower)<=tol: return a+upper*u
     x=(upper**2-lower**2+d*d)/(2*d)
     return a+x*u+np.sign(bend)*np.array([-u[1],u[0]])*np.sqrt(max(0,upper**2-x*x))
 
@@ -25,8 +27,10 @@ def reach3d(root, grip, upper, lower, pole):
     a = np.asarray(root, float)
     delta = np.asarray(grip, float) - a
     axis = _unit(delta)
-    side = _unit(np.cross(np.cross(axis, pole), axis))
     x, y = reach((0, 0), (np.linalg.norm(delta), 0), upper, lower)
+    if abs(y) <= 1e-7 * max(upper,lower):
+        return a + x * axis
+    side = _unit(np.cross(np.cross(axis, pole), axis))
     return a + x * axis + y * side
 
 

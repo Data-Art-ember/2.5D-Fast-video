@@ -1,6 +1,7 @@
 """Render a project-local scene.py frame(t) to a fresh MP4."""
 import argparse, sys, subprocess, os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from multiprocessing import get_context
 
 def rgb_frame(image, *, share=False):
@@ -42,18 +43,27 @@ def main():
     if args.fps<=0 or count<1 or args.workers<1 or out.exists() or out.suffix.lower()!='.mp4':
         p.error('Require positive duration and fps and a new .mp4 path')
     if audio and not audio.is_file(): p.error('Missing audio')
-    if (args.project/'Prompt.md').exists() or (args.project/'MotionPlan.json').exists():
-        from preflight import check
-        check(args.project)
+    plan_path=args.project/'MotionPlan.json'
+    if plan_path.exists() or plan_path.is_symlink():
+        subprocess.run([sys.executable,Path(__file__).resolve().with_name('preflight.py'),
+                        args.project.resolve()],check=True)
+        import json
+        plan=json.loads(plan_path.read_text())
+        if 'timeline' in plan and abs(plan['timeline']['duration']-args.seconds)>1e-6:
+            p.error('Match --seconds to timeline duration')
+        if not limit and plan.get('fps',args.fps)!=args.fps:
+            p.error('Match final --fps to plan')
+    elif (args.project/'Prompt.md').exists():
+        print('Warning: legacy project without MotionPlan.json, skipping plan checks',file=sys.stderr)
     else:
         print('Standalone scene without a skill plan: no art or actor checks',file=sys.stderr)
-        import json
-        plan=json.loads((args.project/'MotionPlan.json').read_text())
-        if 'timeline' in plan:
-            if abs(plan['timeline']['duration']-args.seconds)>1e-6:
-                p.error('Match --seconds to timeline duration')
-            if not limit and plan.get('fps',args.fps)!=args.fps:
-                p.error('Match final --fps to plan')
+    with TemporaryDirectory(dir=out.parent,prefix='.videoart-') as work:
+        temp=Path(work)/'render.mp4'
+        encode(args,audio,count,limit,temp)
+        # Publish only complete files. A concurrent output must never be replaced.
+        os.link(temp,out)
+
+def encode(args,audio,count,limit,out):
     os.chdir(args.project)
     sys.path.insert(0,os.getcwd())
     from scene import frame

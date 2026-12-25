@@ -10,7 +10,7 @@ Import from videoart after placing scripts on the Python path. Use image pixels 
 | rope.line(start, end, length) | Fixed-length sampled bowed line for mostly horizontal spans. Solve both attachments every frame. No dynamic tension or gravity solver. |
 | fire.intensity(t), fire.glow(rgb, mask, t), fire.embers(t, origin, height, wind) | Shared flicker, masked light and x,y,opacity samples. Wind in pixels/s. Paint flame contours and occlusion separately. |
 | weather.fall(t, size, count, kind, wind) | Width and height pair. Returns x,y,scale samples for rain, snow or dust. Clip to depth masks and handle wrapping before drawing trails. |
-| painterly.match(rgb, alpha, swatch, strength) | Transfer color statistics from a matching material patch. Fit once on the neutral pose to avoid pumping. Composite with the original alpha. Does not invent brush strokes. |
+| grade = painterly.fit(rgb, alpha, swatch, strength) | Transfer color statistics from a matching material patch. Fit once on the neutral pose. Call grade(frame, frame_alpha) per frame. Reserve match for stills. Composite with the original alpha. Does not invent brush strokes. |
 | sequence.tracks(frame, lengths, overlap) | Integer frame counts. Render each returned shot at its local frame and blend with returned weights in linear light. Align audio separately. Total frames equal sum of lengths minus overlap times number of joins. |
 
 Example for a side view, after measuring the shot. The hand moves with the body. Compute the lead after the animal's head has been posed.

@@ -60,6 +60,8 @@ if __name__ == "__main__":
         "--trim", type=int, nargs=2, help="sample range after tracking, end exclusive"
     )
     a = p.parse_args()
+    if a.output.exists() or a.output.is_symlink():
+        p.error("Output already exists: " + str(a.output))
     pts, t = capture(a.video, a.model, a.crop, a.start, a.end, a.stride)
     sl = slice(*a.trim) if a.trim else slice(None)
     xyz = body_track(pts[sl], legs=not a.arms_only)

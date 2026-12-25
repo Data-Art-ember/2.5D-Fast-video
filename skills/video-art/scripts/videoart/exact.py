@@ -30,7 +30,7 @@ class Rain:
     def visible(self,t,mask,threshold=.9):
         if mask.shape!=(self.h,self.w):
             raise ValueError("Wrong mask dimensions")
-        x=((self.x+t*self.vx)%self.w).astype(int)
-        y=((self.y+t*self.vy)%self.h).astype(int)
+        x=((self.x+t*self.vx)%self.w).astype(int)%self.w
+        y=((self.y+t*self.vy)%self.h).astype(int)%self.h
         for k in np.flatnonzero(mask[y,x]>threshold):
             yield int(x[k]),int(y[k]),int(self.length[k])
