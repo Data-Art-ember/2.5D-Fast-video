@@ -63,12 +63,18 @@ def check(folder):
         ids.add(a["id"])
         sources = a.get("sources", [])
         require(isinstance(sources, list), "Use a list of motion sources")
-        if not sources:
+        if d.get("workflow") == 3 and not sources and not a.get("sana_prompt"):
+            raise ValueError("Missing MoCap: prepare generic sana_prompt for SANA")
+        if not sources and d.get("workflow") != 3:
             require(
                 a.get("fallback") and a.get("test"),
                 "Record why no matching track and how tested",
             )
         for role in sources:
+            if d.get("workflow") == 3 and (
+                role == "visitor" or a.get("kind") == "animal"
+            ):
+                continue
             if role in ("adult", "child", "lamp"):
                 f, _ = profile(role)
                 require(np.isfinite(f(0.5)).all(), "Invalid profile")
@@ -108,9 +114,18 @@ def check(folder):
                         )
     if "timeline" in d:
         from videoart.events import validate
+
         validate(d["timeline"], ids, folder)
-    elif d.get("workflow") == 2:
+    elif d.get("workflow") in (2, 3):
         raise ValueError("Missing timeline for workflow 2")
+    if d.get("workflow") == 3:
+        from story import story
+
+        require(
+            "timeline" in d and type(d.get("fps")) is int and d["fps"] > 0,
+            "Need timeline and fps",
+        )
+        story(folder, d)
     return True
 
 

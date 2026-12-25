@@ -15,7 +15,7 @@ def frame(t):
 
 def render(folder, out, *opts):
     return subprocess.run([sys.executable, S/'render.py', folder, out,
-                           '--fps','4','--seconds','1',*opts],capture_output=True,text=True)
+                           '--fps','4','--seconds','1','--legacy',*opts],capture_output=True,text=True)
 
 
 def plan(folder):

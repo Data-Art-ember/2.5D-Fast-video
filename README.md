@@ -2,6 +2,8 @@
 
 [Tiếng Việt](README.vi.md) · [**Read the illustrated story**](https://data-art-ember.github.io/2.5D-Fast-video/) · [Download the skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
+**[Production workflow 3](skills/video-art/references/workflow3.md)** · Auto handles intermediate reviews. Director waits for your approval of stills and motion. New productions require an open-ended inventory, one action per ID, independent review and encoded-film checks. Missing motion uses a generic text prompt sent to the SANA Hugging Face Space. Use --legacy only for old scenes.
+
 [![The Golden Bridge, half finished film, half working drawing](docs/media/cover.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/)
 
 **Why rebuild an entire 3D world when you already have the picture?**

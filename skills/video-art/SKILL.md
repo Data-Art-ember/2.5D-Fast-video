@@ -1,16 +1,19 @@
 ---
 name: video-art
-description: "Turn one photo, painting or idea into a short 2.5D film with code. Use when the user calls /video-art or $video-art, wants a still picture to come alive with wind, water, light, birds, walking figures or a moving camera, wants layered prompts for such a film, or wants to improve the motion, light or sound of one. Do not use for plain video analysis or still-image retouching."
+description: "Turn one photo, painting or idea into a short 2.5D film with code. Use when the user calls /video-art or $video-art, wants a still picture to come alive with wind, water, light, birds, walking figures or a moving camera, wants layered prompts for such a film, or wants to improve the motion, light or sound of one. Also use on final user acceptance to consolidate reusable lessons. Do not use for plain video analysis or still-image retouching."
 ---
 
 # Video Art
+
+## Required production workflow · v3
+Read [the production gates](references/workflow3.md) first. Auto runs without intermediate user approvals. Director waits for user approval of stills and motion. Create Inventory.md for every film and map every ID in Prompt B layer 8. The inventory is open-ended. For missing human or animal motion use NVIDIA SANA on Hugging Face and inspect the result before extraction. Spawn a lower-tier independent visual reviewer for the plan and final, use Video Analysis and run review_gate.py before delivery. Do not skip stages or claim a review based on data entry alone. On final user acceptance follow [after approval](references/after-approval.md). These instructions supersede older workflow examples.
 
 For tours, crowds, stairs or dripping foliage, read [Seven tombs](references/seven-tombs.md) before planning. Assign a track to every visible walker, including distant extras. Try videoart.visitors.visitor_cycle for ordinary walking. Use action-specific captures for other gestures. Trace each wet leaf to its receiving surface with videoart.wet_foliage.leaf_drips. Review contact and scale in the encoded film.
 
 
 Khi nhân vật mặc áo dài hoặc trang phục có tà, đọc [trang phục và chuyển động](references/hybrid-cloth.md) trước khi chọn cách dựng. Giữ bản vẽ đã duyệt. Với góc sau và chân đủ rõ, thử mô phỏng tà sau theo xương trước khi dựng dài. Ghi lựa chọn và giới hạn vào Prompt.md.
 
-For new films in both modes, use [workflow 2](references/timeline.md). Write the three sound and action sections per shot inside the 12-layer prompt. Set workflow to 2 and include timeline in MotionPlan.json. Reuse reference IDs across cuts. Render motion and art previews before final. Record observed timings from the encoded film and run sync_qc.py before delivery. Keep legacy plans readable.
+For new films in both modes, use [workflow 3](references/workflow3.md). Write the three sound and action sections per shot inside the 12-layer prompt. Set workflow to 3 and include timeline in MotionPlan.json. Reuse reference IDs across cuts. Render motion and art previews before final. Record observed timings from the encoded film and run sync_qc.py before delivery. Keep legacy plans readable.
 
 
 ## Before art direction and full render

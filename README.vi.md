@@ -2,6 +2,8 @@
 
 [English](README.md) · [**Xem câu chuyện có hình minh hoạ**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi) · [Tải skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
+**[Quy trình sản xuất 3](skills/video-art/references/workflow3.md)** · Auto tự xử lý các vòng duyệt trung gian. Director chờ bạn duyệt ảnh và chuyển động. Mỗi vật thể có mã riêng, mô tả hành động và nhận xét độc lập. Khi thiếu mẫu chuyển động, agent gửi mô tả chung tới SANA trên Hugging Face. Chỉ dùng --legacy cho dự án cũ.
+
 [![Cầu Vàng, một nửa là phim, một nửa là bản nháp](docs/media/cover.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi)
 
 **Bạn đã có một bức ảnh đẹp. Tại sao phải dựng lại cả thế giới trong đó?**

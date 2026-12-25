@@ -1,6 +1,7 @@
 """Offline solve once. Keep decoder time and fail on gaps rather than compress time."""
 
 from pathlib import Path
+from sana import digest
 import argparse
 import numpy as np
 from videoart.body_motion import body_track, channels
@@ -67,5 +68,10 @@ if __name__ == "__main__":
     xyz = body_track(pts[sl], legs=not a.arms_only)
     with a.output.open("xb") as f:
         np.savez_compressed(
-            f, time=t[sl], xyz=xyz, signals=channels(xyz), legs=not a.arms_only
+            f,
+            source_sha256=digest(a.video),
+            time=t[sl],
+            xyz=xyz,
+            signals=channels(xyz),
+            legs=not a.arms_only,
         )
