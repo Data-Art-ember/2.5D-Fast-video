@@ -22,3 +22,5 @@ from .acting import reach3d, sleeve_seam
 from .body_motion import body_track, channels, profile, cycle, gesture
 from .stride import beat, check_stride, sleeve_map
 from .wet_foliage import canopy, rain_contact
+
+from .back_panel import back_panel, hem_offsets

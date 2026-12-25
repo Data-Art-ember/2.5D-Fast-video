@@ -62,6 +62,12 @@ Sáu tranh, 42 giây. Hai người cấy lúa cúi lệch nhịp, em bé nhún t
 
 [Xem phim và kéo thanh so sánh](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#poetry) · [MP4](docs/media/poetry.mp4) · [Dữ liệu và nguồn](skills/video-art/assets/motion/README.md)
 
+### [Một ngày qua bảy lăng Huế · V12](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#tombs)
+
+[![Một ngày qua bảy lăng Huế](docs/media/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#tombs)
+
+Theo chân một cô gái qua bảy lăng trong 60 giây. Kéo thanh chia để xem cô đưa máy lên chụp, du khách bước khác nhịp, nước rơi từ lá liễu và năm bước lên thềm. [MP4](docs/media/tombs.mp4) · [Hướng dẫn chuyển động](skills/video-art/references/seven-tombs.md)
+
 ### [Dưới mưa thành Huế · V8](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#hue)
 
 [![Dưới mưa thành Huế](docs/media/hue.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#hue)

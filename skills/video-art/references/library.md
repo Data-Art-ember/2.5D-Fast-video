@@ -83,3 +83,6 @@ See [rendering and safe local effects](efficiency.md) for active_region, smoke b
 
 ## Huế V8
 See [the recipe](hue.md). `videoart.profile` supplies cached adult, child and lamp motion with NumPy. Only fresh capture uses MediaPipe and Google GNM Body. `beat`, `check_stride` and `sleeve_map` handle timing and projecting arm segments. `canopy` and `rain_contact` handle localized wind and wet contacts. Keep the artist references separate from project inputs.
+
+## Tà áo nhìn từ sau
+Dùng `videoart.back_panel` để tính trước chuyển động và `videoart.hem_offsets` để lấy độ dịch theo từng điểm trên tranh. [Đầu vào, cách gọi và giới hạn](hybrid-cloth.md).

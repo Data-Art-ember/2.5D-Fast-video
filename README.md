@@ -62,6 +62,12 @@ Six paintings in 42 seconds. Follow two rice planters, a child riding a buffalo 
 
 [Explore the film and motion slider](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#poetry) · [MP4](docs/media/poetry.mp4) · [Motion data and credits](skills/video-art/assets/motion/README.md)
 
+### [Seven Royal Tombs of Huế · V12](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#tombs)
+
+[![Seven Royal Tombs of Huế](docs/media/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#tombs)
+
+Follow one photographer through seven sites in 60 seconds. Drag the divider to see how she frames a shot, how visitors walk at different speeds, how drops strike the lake and how she climbs five steps. [MP4](docs/media/tombs.mp4) · [Motion guide](skills/video-art/references/seven-tombs.md)
+
 ### [Huế in the Rain · V8](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#hue)
 
 [![Huế in the Rain](docs/media/hue.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#hue)

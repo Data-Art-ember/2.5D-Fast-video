@@ -27,6 +27,20 @@ Ví dụ · Sáng mưa ở bến chợ, tán đa chặn góc trái, sông bạc 
 
 **Kiểm trước khi dựng.** Đặt mọi tranh cạnh nhau ở chiều rộng 320 px mỗi tranh. Có đọc được cử chỉ qua bóng dáng? Khoảng trống còn liền khối? Ánh đèn có lấn át người? Mái có thành chủ thể quảng bá du lịch? Ở 100% kiểm tay, quai, dây, chân và vùng mưa bị mái che. Sửa tranh nếu sai. Sau đó lập mã từng người, tác động gió, điểm chạm và phản sáng theo thời gian.
 
+#### Kiểm tỷ lệ người trong toàn cảnh di sản
+
+Khi kiến trúc là chủ thể, mặc định thử người chính cao **8–11%** khung hình. Ở 1080p là khoảng 86–119 px. Đo từ đỉnh đầu đến đế giày hoặc mặt ghế khi ngồi, theo dáng thực tế. Không tính ô, bóng, phản chiếu. Không áp tỷ lệ đứng cho người ngồi. Với cảnh hồ, tính từ đầu tới mặt đá nơi nhân vật ngồi. Các số sau là ví dụ dàn cảnh Bảy lăng Huế V10, có thể thay theo bố cục.
+
+| Cảnh | Gia Long | Minh Mạng | Thiệu Trị | Tự Đức | Dục Đức | Đồng Khánh | Khải Định |
+|---|---|---|---|---|---|---|---|
+| Mục tiêu giữa cảnh | 8% | 11% | 9% | 10% | 8% | 11% | 9% |
+
+Trước khi dựng, xem lại bốn ảnh tham chiếu. Chọn điểm nhìn, hướng vai, ống kính và vị trí tiếp đất. Dựng chuyển động ở kích thước đủ lớn rồi thu đồng bộ người, trang phục và vật cầm khi ghép. Dùng nền sạch. Tính lại bóng, phản chiếu và điểm chân theo mặt sân hoặc từng bậc.
+
+Khi hợp câu chuyện, bố trí khách phụ ở vài cảnh có đường đi rõ. Chọn tỷ lệ theo phối cảnh, thay dáng, trang phục, nhịp chân và hướng. Tránh chắn cổng, trục nhìn hoặc người chính. Chừa cảnh tĩnh để nghỉ mắt.
+
+Kiểm tra bản xuất ở đầu, giữa, cuối và lúc máy gần nhất. Ghi tỷ lệ đo được sau zoom. Nếu toàn cảnh vượt 12%, xem lại khoảng máy và kích thước người trước khi duyệt. Xem ở tốc độ gốc và kích thước điện thoại. Nếu cử chỉ khó đọc, ưu tiên đổi hướng, độ tương phản hoặc thời điểm dừng. Chỉ dùng góc gần khi có chủ đích.
+
 ### 3 · Cận hành động — Doubleyeah Giang Nam, Huran Heavenly Palace
 Dùng khi câu chuyện nằm ở ánh mắt hoặc bàn tay. Thử người cao 18–45%, có thể gần hơn khi cần. Đặt máy ngang tầm thao tác, chừa khoảng trống theo hướng nhìn và quỹ đạo khuỷu. Một vật mờ sát mép, chủ thể nét vừa, hậu cảnh tan trong khí sáng. Viền sáng mỏng lên tóc, chuyển sắc mềm trên má và cổ tay, bóng tiếp xúc ở ngón tay. Vải và da cùng độ hạt với nền. Kiểm tra tay cầm đủ chỗ nâng lên, khuỷu không đảo, mắt hướng về vật.
 Ví dụ · Dưới mái bếp, ánh than từ thấp hắt lên tay bà đang nghiêng quạt, cháu ngồi lệch phía đối diện. Chừa khoảng sáng giữa bàn tay và nồi. Tranh đầu giữ quạt ở pha nghỉ. Tranh phụ kiểm tra tư thế xa nhất khi cần.

@@ -96,3 +96,37 @@ def rain_contact(at, origin, floor, *, seed=0, kind="petal", speed=420.0, drift=
         )
 
     return state
+
+
+def leaf_drips(tips, duration, seed=0):
+    """Each tip is (x,y,water_y). Return visible events in source pixels."""
+    if duration <= 0 or not np.isfinite(duration):
+        raise ValueError("Positive duration required")
+    rng = np.random.default_rng(seed)
+    events = []
+    for x, y, water in tips:
+        if not np.isfinite([x,y,water]).all() or water <= y:
+            raise ValueError("Map each leaf to water below it")
+        start = rng.uniform(.1, 3.6)
+        while start < duration:
+            fall = np.sqrt((water-y)/1120)
+            dx = rng.uniform(-13, 7)*fall
+            events.append((start, x, y, water, fall, dx))
+            start += rng.uniform(2.1, 5.4)
+
+    def sample(t):
+        for start, x, y, water, fall, dx in events:
+            age = t-start
+            if age < -2 or age >= fall+1.54:
+                continue
+            f = np.clip(age/fall, 0, 1)
+            hit = age-fall
+            rings = []
+            for delay, gain in [(0,1),(.19,.6)]:
+                u = (hit-delay)/1.35
+                if 0 <= u < 1:
+                    rings.append((2+42*u**.75, gain*(1-u)**1.6))
+            yield dict(x=x+dx*f,y=y+(water-y)*f*f,bead=max(0,1+age/2) if age<0 else 0,
+                       phase="grow" if age<0 else "fall" if hit<0 else "water",
+                       rings=rings)
+    return sample

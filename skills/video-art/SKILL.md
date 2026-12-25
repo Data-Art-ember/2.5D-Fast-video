@@ -5,10 +5,16 @@ description: "Turn one photo, painting or idea into a short 2.5D film with code.
 
 # Video Art
 
+For tours, crowds, stairs or dripping foliage, read [Seven tombs](references/seven-tombs.md) before planning. Assign a track to every visible walker, including distant extras. Try videoart.visitors.visitor_cycle for ordinary walking. Use action-specific captures for other gestures. Trace each wet leaf to its receiving surface with videoart.wet_foliage.leaf_drips. Review contact and scale in the encoded film.
+
+
+Khi nhân vật mặc áo dài hoặc trang phục có tà, đọc [trang phục và chuyển động](references/hybrid-cloth.md) trước khi chọn cách dựng. Giữ bản vẽ đã duyệt. Với góc sau và chân đủ rõ, thử mô phỏng tà sau theo xương trước khi dựng dài. Ghi lựa chọn và giới hạn vào Prompt.md.
+
 For new films in both modes, use [workflow 2](references/timeline.md). Write the three sound and action sections per shot inside the 12-layer prompt. Set workflow to 2 and include timeline in MotionPlan.json. Reuse reference IDs across cuts. Render motion and art previews before final. Record observed timings from the encoded film and run sync_qc.py before delivery. Keep legacy plans readable.
 
 
 ## Before art direction and full render
+For water, fog, lighting or rain use [Huế B](references/efficiency.md) and videoart.exact where masks are bounded. Prepare invariant fields once. Preserve every frame and check against the unoptimized renderer.
 On every new film or change of style, open the [visual references](references/gallery.md) for each chosen style **before** writing the image prompt. Run `python S/scripts/preflight.py --show night` (or wide, close, custom). View each returned image, including local studies when present. Record a distinct observation per file and apply it to ArtDirection.md. Revisit the examples when reviewing generated stills. Respect a supplied picture.
 
 For every film follow the [Huế V8 checklist and MotionPlan.json contract](references/hue.md). The agent prepares this file. Map each actor to a tested track before coding the full scene. For visible human motion first try the role-specific GNM Body and MoCap signals in `videoart.profile`. Solve new footage with capture_body.py for missing actions when possible. Check visibility, shoulders, grip, stride, planted feet and independent gesture timing. Record any fallback and test. Reuse wet_foliage for branch tips, intercepted rain and wet petals. Run `python S/scripts/preflight.py P` before a full render including custom engines. Fix flagged issues, then inspect the encoded motion. Never equate a successful check with human visual approval.

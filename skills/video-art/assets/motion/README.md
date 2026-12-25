@@ -25,3 +25,6 @@ Sources on Pexels, indexed by clip ID. Track the first 150 frames every two fram
 - [3916507 holding a lamp](https://www.pexels.com/video/a-woman-holding-a-night-lamp-outside-of-home-in-the-dark-3916507/) · lamp, crop 0–0.76, 75 samples, arms only.
 
 [Google GNM source](https://github.com/google/GNM/tree/69a73d4e70c0daacdb2af9e71cc8e52260868781) · [MediaPipe Pose](https://developers.google.com/edge/mediapipe/solutions/vision/pose_landmarker).
+
+## Seven tombs · V12
+visitor.json contains six paired differences from 64 samples of [Pexels video 7958757](https://www.pexels.com/video/7958757/) processed with MediaPipe and Google GNM Body V4. The depth pairs are 58/62, 57/61, 10/34, 11/35 and 9/33. Shoulder tilt uses vertical 9/33. Combine with walk.json for hip and lean. Only derived signals are included.

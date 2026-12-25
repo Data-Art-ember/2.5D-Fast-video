@@ -46,3 +46,6 @@ For each subject record motion, pause and contact times. Check near and far view
 
 ## Huế V8 · Các bước cần ghi vào hồ sơ
 Tầng 1–5 mở [ảnh mẫu](gallery.md) trước khi mô tả tranh. Tầng 6–10 lập MotionPlan.json theo [mẫu](hue.md), chọn nguồn cho từng vai, điểm trụ, khớp và ánh phản chiếu. Tầng 11 xuất pha bước và chạy preflight trước bản đầy đủ. Tầng 12 xem lại MP4, đối chiếu nửa giây và một giây trên từng đoạn đi, ghi rõ chỗ ngoài khả năng kiểm tra.
+
+## Trang phục có tà
+Tầng 4–5 ghi mẫu áo, họa tiết, viền, nếp và phần phải giữ. Tầng 6–10 chỉ rõ nguồn xương, góc máy, vị trí ghim, chân nào chạm vải, độ trễ, tỷ lệ và phần chuyển động độc lập. Tầng 11–12 thử cùng một bước có và không có vải, kiểm mép áo, bóng và bàn chân qua hai lần đổi trụ. Xem [quy trình](hybrid-cloth.md).
