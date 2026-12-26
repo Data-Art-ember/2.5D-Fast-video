@@ -226,3 +226,11 @@ footer p{font-size:.8em;color:var(--soft)}
 #library input:focus-visible+label{outline:2px solid currentColor;outline-offset:3px}
 #pytools:checked~.webtools,#gltools:checked~.brushes:not(.webtools){display:none}
 @media(min-width:960px){#library .webtools{grid-template-columns:repeat(4,minmax(0,1fr))}.webtools img{max-height:16vh;width:100%}}
+
+#fansipan .chapters{display:grid;margin:0 0 16px}
+#fansipan button{display:flex;align-items:center;text-align:left;color:var(--ink);background:none;cursor:pointer;border:none;padding:6px 0;font:inherit;font-size:15px;line-height:1.5}
+#fansipan time{color:var(--soft);font-variant-numeric:tabular-nums;width:4em;flex:none}
+#fansipan button:is(:hover,:focus-visible,[aria-current=true]) :is(span,time){color:var(--gold)}
+#fansipan .say>a{font-size:15px}
+#fansipan video{display:block;width:100%;height:auto}
+@media(max-width:900px){#fansipan button{min-height:44px}}

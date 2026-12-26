@@ -1,0 +1,98 @@
+1
+00:00:00,250 --> 00:00:02,920
+One photograph. A bridge above the clouds.
+
+2
+00:00:03,000 --> 00:00:05,920
+How can clouds roll and birds fly
+while the bridge stays still?
+
+3
+00:00:06,080 --> 00:00:10,460
+On the HTML storyboard, select each object
+and mark where it should move.
+
+4
+00:00:10,540 --> 00:00:14,920
+Hold the bridge still. Let clouds spill over it.
+Preview the motion and adjust it.
+
+5
+00:00:15,080 --> 00:00:19,880
+Apple Vision finds the person in each frame.
+The white area shows what we keep.
+
+6
+00:00:19,960 --> 00:00:24,920
+OpenCV softens the edges of her hair and dress
+so she blends into the new scene.
+
+7
+00:00:25,080 --> 00:00:29,790
+Motion capture tracks shoulders, arms and legs.
+We estimate depth and hidden joints.
+
+8
+00:00:29,880 --> 00:00:34,920
+GNM builds a 64-joint skeleton.
+We reuse her walk for a distant figure.
+
+9
+00:00:35,080 --> 00:00:40,170
+We separate the mountains, clouds and buildings
+into layers at different distances.
+
+10
+00:00:40,250 --> 00:00:45,920
+We model the bridge deck, pillars and temple roof
+in 3D. Turn the camera to see the bridge’s side.
+
+11
+00:00:46,080 --> 00:00:50,460
+Matsynth maps the stone’s color,
+surface relief and roughness.
+
+12
+00:00:50,540 --> 00:00:54,920
+As the light moves, wet stone catches it
+differently from the rough cracks.
+
+13
+00:00:55,080 --> 00:00:59,830
+Tiling one pattern makes it repeat.
+Synth-6K blends three regions of that pattern.
+
+14
+00:00:59,920 --> 00:01:04,920
+The clouds look less repetitive.
+Separate code controls how fast each band moves.
+
+15
+00:01:05,080 --> 00:01:09,290
+OpenGL sends shapes and materials
+to the graphics processor, or GPU.
+
+16
+00:01:09,380 --> 00:01:13,920
+GLSL code colors each pixel.
+We can adjust mist and sunlight separately.
+
+17
+00:01:14,080 --> 00:01:17,830
+Python sequences the shots
+and syncs motion frame by frame.
+
+18
+00:01:17,920 --> 00:01:21,920
+FFmpeg combines the frames and music
+into an MP4 file.
+
+19
+00:01:22,080 --> 00:01:26,540
+Change the camera angle or cloud speed
+and her stride stays the same.
+
+20
+00:01:26,670 --> 00:01:29,750
+Reuse the storyboard with new pictures.
+

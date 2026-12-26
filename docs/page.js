@@ -90,3 +90,14 @@ $('#copy').addEventListener('click',async()=>{
  catch{getSelection().selectAllChildren($('#cmd'));m=vi?'Đã chọn lệnh. Nhấn Ctrl+C hoặc ⌘C để sao chép.':'The command is selected. Press your copy shortcut.'}
  $('#copied').textContent=m
 })
+
+const feature=$('#fansipan video'),chapters=$$('#fansipan [data-time]')
+chapters.forEach(button=>button.addEventListener('click',()=>{
+ feature.currentTime=Number(button.dataset.time)
+ feature.play().catch(()=>feature.focus())
+ if(feature.getBoundingClientRect().top<64)feature.scrollIntoView({block:'center'})
+}))
+feature.addEventListener('timeupdate',()=>{
+ const active=feature.currentTime<82&&chapters.findLast(b=>feature.currentTime>=Number(b.dataset.time))
+ chapters.forEach(b=>b===active?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'))
+})
