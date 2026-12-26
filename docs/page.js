@@ -1,10 +1,18 @@
 const root=document.documentElement,$=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)]
 
 // ---- language
+const feature=$('#fansipan video')
 const langs=$$('[data-lang]')
 $$('[data-vi]').forEach(e=>{e.attr=e.tagName==='IMG'?'alt':'aria-label';e.en=e.getAttribute(e.attr)})
 function language(l){
  root.lang=l
+ const src='media/fansipan-'+l+'.mp4'
+ if(feature.getAttribute('src')!==src){
+  const time=feature.currentTime,playing=!feature.paused&&!feature.ended
+  feature.src=src
+  if(time>0&&time<90)feature.currentTime=time
+  if(playing)feature.play().catch(()=>{})
+ }
  langs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l))
  document.title='2.5D-Fast-video · '+(l==='vi'?'Làm phim từ ảnh bằng code':'Animate a photo with code')
  $$('[data-vi]').forEach(e=>e.setAttribute(e.attr,l==='vi'?e.dataset.vi:e.en))
@@ -91,7 +99,7 @@ $('#copy').addEventListener('click',async()=>{
  $('#copied').textContent=m
 })
 
-const feature=$('#fansipan video'),chapters=$$('#fansipan [data-time]')
+const chapters=$$('#fansipan [data-time]')
 chapters.forEach(button=>button.addEventListener('click',()=>{
  feature.currentTime=Number(button.dataset.time)
  feature.play().catch(()=>feature.focus())
