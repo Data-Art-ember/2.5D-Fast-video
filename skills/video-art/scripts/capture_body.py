@@ -8,15 +8,36 @@ from videoart.body_motion import channels
 from videoart.retarget import retarget, VERSION
 
 
-def capture(video, model, crop, start, end, stride):
+def local_body(path):
+    """Use an explicitly supplied, trusted Body V4 file. Never fall back to a download."""
+    if not path.is_file():
+        raise FileNotFoundError(path)
+    from gnm.shape import gnm_numpy
+
+    return gnm_numpy.GNM.from_custom_file(path)
+
+
+def crop_actor(frame, crop, vertical):
+    left, right = crop
+    top, bottom = vertical
+    if not 0 <= left < right <= 1 or not 0 <= top < bottom <= 1:
+        raise ValueError("Use normalized left right and top bottom bounds")
+    h, w = frame.shape[:2]
+    region = frame[int(top * h) : int(bottom * h), int(left * w) : int(right * w)]
+    if not region.size:
+        raise ValueError("Crop is smaller than one pixel")
+    return region
+
+
+def capture(video, model, crop, start, end, stride, vertical=(0, 1)):
     import cv2 as cv
     import mediapipe as mp
     from mediapipe.tasks.python import vision as v
 
     cap = cv.VideoCapture(str(video))
     fps = cap.get(cv.CAP_PROP_FPS)
-    l, r = crop
-    if not (fps > 0 and 0 <= l < r <= 1 and 0 <= start < end and stride > 0):
+    if not (fps > 0 and 0 <= start < end and stride > 0):
+        cap.release()
         raise ValueError("Invalid video, crop or frame range")
     opt = v.PoseLandmarkerOptions(
         running_mode=v.RunningMode.VIDEO,
@@ -34,9 +55,7 @@ def capture(video, model, crop, start, end, stride):
                     )
                 if j < start or ((j - start) % stride and j != end - 1):
                     continue
-                im = cv.cvtColor(
-                    f[:, int(l * f.shape[1]) : int(r * f.shape[1])], cv.COLOR_BGR2RGB
-                )
+                im = cv.cvtColor(crop_actor(f, crop, vertical), cv.COLOR_BGR2RGB)
                 res = pose.detect_for_video(
                     mp.Image(image_format=mp.ImageFormat.SRGB, data=im),
                     int(1000 * j / fps),
@@ -57,27 +76,39 @@ if __name__ == "__main__":
     for key in ("video", "model", "output"):
         p.add_argument(key, type=Path)
     p.add_argument("--crop", nargs=2, type=float, default=(0, 1))
+    p.add_argument(
+        "--vertical", nargs=2, type=float, default=(0, 1), metavar=("TOP", "BOTTOM")
+    )
     p.add_argument("--start", type=int, default=0)
     p.add_argument("--end", type=int, required=True)
     p.add_argument("--stride", type=int, default=2)
     p.add_argument("--arms-only", action="store_true")
+    p.add_argument(
+        "--gnm-model",
+        type=Path,
+        help="Trusted local GNM Body V4 NPZ for an offline solve",
+    )
     p.add_argument(
         "--trim", type=int, nargs=2, help="sample range after tracking, end exclusive"
     )
     a = p.parse_args()
     if a.output.exists() or a.output.is_symlink():
         p.error("Output already exists: " + str(a.output))
-    pts, t = capture(a.video, a.model, a.crop, a.start, a.end, a.stride)
+    body = local_body(a.gnm_model) if a.gnm_model else None
+    pts, t = capture(a.video, a.model, a.crop, a.start, a.end, a.stride, a.vertical)
     if a.trim and not 0 <= a.trim[0] < a.trim[1] <= len(t):
         p.error("Invalid --trim sample range")
     sl = slice(*a.trim) if a.trim else slice(None)
-    xyz = retarget(pts[sl], legs=not a.arms_only)
+    xyz = retarget(pts[sl], legs=not a.arms_only, model=body)
     with a.output.open("xb") as f:
         np.savez_compressed(
             f,
             source_sha256=digest(a.video),
+            pose_sha256=digest(a.model),
+            body_sha256=digest(a.gnm_model) if a.gnm_model else "",
             source_span=t[sl][[0, -1]],
             source_crop=a.crop,
+            source_vertical=a.vertical,
             time=t[sl],
             xyz=xyz,
             solver=VERSION,

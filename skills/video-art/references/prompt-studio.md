@@ -7,6 +7,8 @@ For new films in both modes, use [workflow 3](workflow3.md). Write the three sou
 
 Agent tự biên soạn trước khi tạo tài nguyên hoặc viết mã. Dùng cấu trúc hai lượt hình và chuyển động. Đây là mẫu tổng hợp cho video-art. Nếu người dùng chỉ muốn prompt, trả hai prompt hoàn chỉnh và chỉ dẫn kiểm tra, không dựng. Với dự án sản xuất, luôn tạo hoặc cập nhật Prompt.md trong thư mục dự án. Không đòi người dùng tự điền. Khi sửa phiên bản, cập nhật chỗ đổi, giữ các phần đã duyệt. Không tự thêm tiết mục để điền đủ mẫu.
 
+Trong tầng 8, liên kết mã cần gió, lau, mây, hơi, Matsynth hoặc Synth-6K với [bảng kỹ thuật](ta-xua.md). Ghi nguồn diễn hoặc lựa chọn MoCap và GNM theo từng vai. Ở tầng 11–12 chọn hai mốc bật, tắt từng lớp, vùng neo đã trừ chuyển động máy và kiểm chứng trên phim nén. Agent tự hoàn thành các bước này khi được giao dựng trọn phim.
+
 ## Tầng 1–3 · Chốt ý đồ
 
 1. **Yêu cầu.** Viết một câu nêu nơi chốn, chủ thể, hành động chính, điều mắt thấy lúc mở và lúc kết. Ghi thời lượng, tỷ lệ, tốc độ, đầu ra, điều cấm. Tách yêu cầu gốc, dữ kiện quan sát, giả định có thể thay đổi. Nếu mâu thuẫn, ưu tiên chỉ dẫn mới nhất cho đúng phần bị sửa.

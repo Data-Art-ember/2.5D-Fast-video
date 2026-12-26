@@ -38,7 +38,7 @@ The optional WebGL renderer uses [Three.js](https://threejs.org/) under the MIT 
 
 ## Optional cloud texture
 
-[cloud_b5.frag](skills/video-art/assets/materials/cloud_b5.frag) adapts the B5 triangular blend from [Synth-6K](https://github.com/IanCadle/synth-6k/blob/c3bd764e9b9a18cf568a855a601a5259a0316e6a/shaders/s6k/s6k_runtime_living.slang), © 2026 Ian Cadle, [MIT](skills/video-art/assets/materials/LICENSE). It renders a single-channel detail texture with GLSL 3.30.
+[cloud_b5.frag](skills/video-art/assets/materials/cloud_b5.frag) adapts the B5 triangular blend from [Synth-6K](https://github.com/IanCadle/synth-6k/blob/c3bd764e9b9a18cf568a855a601a5259a0316e6a/shaders/s6k/s6k_runtime_living.slang), © 2026 Ian Cadle, [MIT](skills/video-art/assets/materials/LICENSE). It renders a single-channel detail texture with GLSL 3.30. The [CPU port](skills/video-art/scripts/videoart/synth6k.py) uses the same MIT-licensed blend for grayscale patterns and aligned Matsynth channels. The package includes no additional third-party texture maps or footage from Tà Xùa.
 
 ## Motion measurements
 The numerical reference files in [assets/motion](skills/video-art/assets/motion/README.md) include provenance and changes. The shoulder and wrist traces in row.json are adapted from [Man on rowboat by Editor](https://commons.wikimedia.org/wiki/File:Man_on_rowboat.webm), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The traces retain that license. No original footage or Google model weights are included.

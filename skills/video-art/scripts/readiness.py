@@ -50,6 +50,9 @@ def ready(root, plan, stage):
         )
         if plan["silent"]:
             need(not cues(events(plan["timeline"])), "Silent final has sound cues")
+    from techniques import decisions
+
+    decisions(root, plan)
     check_page(root)
     for file in plan.get("dependencies", []):
         need((root / file).is_file(), "Missing dependency " + file)
@@ -66,6 +69,8 @@ def ready(root, plan, stage):
         "readiness",
         "layers",
         "airflow",
+        "techniques",
+        "effect_probe",
         "inspection",
         "motion_audit",
     ):

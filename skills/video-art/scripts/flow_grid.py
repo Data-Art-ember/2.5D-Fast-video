@@ -31,20 +31,12 @@ def main():
     a = parser.parse_args()
     if a.command == "route":
         import json
-        from videoart.casting import choice
+        from videoart.casting import route
         from flow_board import read
 
         plan = read(a.project / "MotionPlan.json")
         for actor in plan["actors"]:
-            spec = actor.get("flow", actor)
-            result = choice(
-                clear=spec.get("clear") is True and actor.get("clear", True) is True,
-                moving=spec.get("moving") is True and actor.get("moving", True) is True,
-                kind=actor["kind"],
-                offline=plan.get("offline", False),
-                code_only=plan.get("code_only", False),
-                has_take=bool(actor.get("motion_file") or actor.get("has_take")),
-            )
+            result = route(actor, plan)
             print(json.dumps({"id": actor["id"], "route": result}))
         return
     if a.command == "prepare":

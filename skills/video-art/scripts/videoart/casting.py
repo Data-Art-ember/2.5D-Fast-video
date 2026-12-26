@@ -19,6 +19,18 @@ def choice(
     return "gnm_or_code" if offline else "flow_cutout"
 
 
+def route(actor, plan):
+    spec = actor.get("flow", actor)
+    return choice(
+        clear=spec.get("clear") is True and actor.get("clear", True) is True,
+        moving=spec.get("moving") is True and actor.get("moving", True) is True,
+        kind=actor["kind"],
+        offline=plan.get("offline", False),
+        code_only=plan.get("code_only", False),
+        has_take=bool(actor.get("motion_file") or actor.get("has_take")),
+    )
+
+
 def eligible(actor):
     info = actor.get("flow", actor)
     return (

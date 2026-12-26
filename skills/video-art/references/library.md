@@ -98,3 +98,45 @@ Dùng `videoart.back_panel` để tính trước chuyển động và `videoart.
 flow_grid.py prepare --> Computer Use trên trang Flow --> split --> xem từng ô và đo khi cần --> bind. Khi dùng plate, mỗi poses[id] là ảnh của ô đã tách. Dùng blend_plate và mặt nạ theo cảnh. Khi dùng track hoặc hybrid, đo chuyển động trên từng ô trước khi đưa vào bộ dựng.
 
 [Ổn định viền và xử lý vật che](fansipan.md) · Dùng `videoart.steady_matte` trên ba khung cùng hệ tọa độ, rồi `videoart.clean_plate` với mặt nạ vật ở phía trước. Đọc ảnh qua OpenCV thì đổi BGR sang RGB một lần tại đầu vào. Kết quả đã nhân độ phủ, đọc bằng `videoart.casting.unpack`.
+
+<a id="chan-troi"></a>
+## Chân Trời V2 · gió, cỏ lau, mây, vật liệu và hơi nóng
+
+Đọc [chọn kỹ thuật và thử từng lớp](ta-xua.md). Tất cả thời gian dùng giây tuyệt đối, tọa độ ảnh tính bằng pixel. Chuẩn bị một lần ngoài vòng lặp.
+
+```python
+from videoart import Wind, WindField, Reeds, cloud_drift, rim_alpha, steam, gain
+from videoart import bake_b5, surface_light
+from videoart.matsynth import material, sample
+
+air = WindField((Wind(1.3, .55, .9), Wind(4.2, .7, 1.1)), speed=.68)
+tips = Reeds(roots, lengths, width, air, seconds=6, start=0, seed=19)
+maps = material(folder, name)
+atlas = bake_b5(maps, (1536, 1024), seed=19)
+```
+
+Gió hướng phải khi speed dương. Khi đổi chiều, đặt speed âm và direction=-1 cho các cơn tương ứng. Gọi `air.travel(t, x, start=t0, lag=.1)` với x chuẩn hóa 0–1. Dùng `air.edges(t, origin=t0)` cho GPU. Dịch theo khoảng cách, không cộng dồn theo số khung. Với cảnh dài, tính Reeds theo khoảng diễn liên tục, giữ thời điểm bắt đầu tuyệt đối.
+
+```python
+vertices = tips.bend(rest_xy, t)
+dx, dy = cloud_drift(air, t, bank, spill, origin=t0, rate=1.0, lift=.7, fall=.45)
+cloud_rgb = cv.remap(plate, xgrid-dx, ygrid-dy, cv.INTER_LINEAR,
+                     borderMode=cv.BORDER_REPLICATE)
+detail = sample(atlas, u_big, v_big) if gain("synth6k") else sample(maps, u, v)
+lit = surface_light(cloud_rgb, detail, surface_mask, light=(.5, .3, .4))
+```
+
+`rest_xy` có dạng N × K × 2. Dùng ảnh bông riêng, nền đã bù và các đỉnh thực tế. Với lưới GPU lấy `tips.angles(t)` cho thân và phần ngọn. `bank`, `spill` và `surface_mask` là ma trận trọng số, tổng hai vùng mây tại một điểm không quá 1. `xgrid` và `ygrid` là tọa độ float32. Giảm fall nếu đèo trông như nước đổ. Tránh kéo người, núi, đường hoặc thân cây theo vùng mây.
+
+B5 nhận ô vân xám uint8 ghép được hai mép hoặc bốn kênh float của material. Dùng cùng tỷ lệ chi tiết vật lý ở cả hai nhánh, ví dụ `u_big = u * maps.shape[1] / atlas.shape[1]` và tương tự cho v. Giữ vùng lấy mẫu trong biên vân lớn. Nếu chống lặp cho mây, trộn chi tiết với màu mây trước khi chiếu. Không tính lại B5 mỗi khung. Dùng `gain("synth6k")` để chọn giữa mảng chống lặp và mảng gốc khi vẽ, kể cả với bộ nhớ đệm. `surface_light` áp dụng pháp tuyến, độ nổi và độ nhám tại vị trí thẳng hàng với ảnh.
+
+```python
+from videoart import clean_plate
+alpha = rim_alpha(alpha, (cx, cy, rx, ry), depth=18, clearance=55, protect=fingers)
+packed = clean_plate(source_rgb, alpha, occluder=near_mask)
+# After projecting and compositing the cup, before foreground occlusion and text:
+for seed, track in enumerate(rim_tracks):
+    steam(frame_rgb, t, track, air, height=82, seed=seed, occluder=front_mask)
+```
+
+Chỉnh vành ở hệ tọa độ nguồn với màu gốc, protect là mặt nạ boolean bảo vệ ngón tay. Giới hạn clearance trong vùng hơi cũ đã kiểm. Mỗi track chứa các hàng `(giây, x, y, bán kính ngang)` sau chiếu ở khung xuất. steam ghi ngay trên RGB uint8, ngừng ngoài khoảng đã đo. Mặt nạ vật che dùng uint8, 255 che hết. Dùng track mới khi cắt góc. Với hơi nước sẵn có còn nguyên, giữ lớp gốc nếu đẹp hơn.

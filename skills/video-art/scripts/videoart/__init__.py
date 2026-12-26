@@ -26,3 +26,9 @@ from .wet_foliage import canopy, rain_contact
 from .back_panel import back_panel, hem_offsets
 from .footage import MotionPlate, footage, blend_plate
 from .matte import clean_plate, steady_matte
+from .effects import gain
+from .windfield import Wind, WindField, cloud_drift
+from .reeds import Reeds
+from .steam import rim_alpha, steam
+from .synth6k import bake_b5
+from .matsynth import surface_light

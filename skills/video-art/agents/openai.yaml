@@ -1,4 +1,4 @@
 interface:
   display_name: "Video Art"
-  short_description: "Code the scenery and isolate visible moving performers"
-  default_prompt: "Use $video-art with method B. Build scenery from the stills. Use isolated Flow performances only for clearly visible moving people, local GNM or code for the rest. Check motion and occlusion."
+  short_description: "Build and check multi-shot films from stills with code"
+  default_prompt: "Use $video-art in Auto with method B. Review each shot and choose the right wind, steam, cloud, material and actor tools. Check visible contributions, then review the encoded film."

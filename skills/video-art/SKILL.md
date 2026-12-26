@@ -1,9 +1,13 @@
 ---
 name: video-art
-description: "Turn one photo, painting or idea into a short 2.5D or 3D film with code and optional Matsynth materials. Use when the user calls /video-art or $video-art, wants to combine Google Flow multi-panel performances with code, wants a still picture to come alive with wind, water, light, birds, walking figures or a moving camera, wants layered prompts for such a film, or wants to improve the motion, light or sound of one. Also use on final user acceptance to consolidate reusable lessons. Do not use for plain video analysis or still-image retouching."
+description: "Turn one photo, painting or idea into a single-shot or multi-shot 2.5D or 3D film with code, Matsynth materials and Synth-6K textures. Use when the user calls /video-art or $video-art, wants to combine Google Flow multi-panel performances with code, wants a still picture to come alive with wind, water, light, birds, walking figures or a moving camera, wants layered prompts for such a film, or wants to improve the motion, light or sound of one. Also use on final user acceptance to consolidate reusable lessons. Do not use for plain video analysis or still-image retouching."
 ---
 
 # Video Art
+
+## Auto · một yêu cầu đến bản phim đã kiểm
+
+Khi được giao dựng trọn phim, mặc định tự điều phối đến bản cuối. Đọc [Chân Trời V2](references/ta-xua.md) trước kiểm kê. Agent tự tìm các kỹ thuật phù hợp từng cảnh dù người dùng không nêu tên. Sau Inventory.md và MotionPlan.json, chạy `python S/scripts/techniques.py P --init` một lần. Tự hoàn thiện Techniques.json, thử Matsynth, Synth-6K B5, gió chung, lau, mây và hơi nóng theo vùng nhìn thấy. Với từng người, xét nguồn sẵn có, MoCap và GNM theo phương án B và các giới hạn đã giao. Ghi lý do bỏ qua. Khi tiếp tục phiên dài chạy `python S/scripts/techniques.py P` để tìm bước tiếp theo. Tự kiểm, sửa và tiếp tục qua motion, art, final. Tôn trọng các mốc duyệt người dùng yêu cầu và giới hạn chia sẻ dữ liệu. Chỉ nhận đã dùng kỹ thuật khi có nguồn và thử nghiệm trên hình.
 
 ## Workflow 3 · thứ tự ưu tiên
 

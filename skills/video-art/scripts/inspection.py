@@ -12,6 +12,8 @@ def build(root):
     path = root / 'MotionPlan.json'
     plan = json.loads((path if path.exists() else root / 'Shots.json').read_text())
     shots = plan.get('timeline', plan)['shots']
+    from techniques import FILE
+    effects = json.loads((root/FILE).read_text()) if (root/FILE).is_file() else {}
     actors = {a['id']: a for a in plan.get('actors', [])}
     titles, grid, images = [], [], {}
     start=0
@@ -54,6 +56,10 @@ def build(root):
             note='Khớp + ràng buộc · '+actor['constraints']+' · '+note
         elif actor and not actor.get('sources') and 'flow' not in actor:
             note='Chờ nguồn · '+note
+        fx=[name for name,value in effects.get(shot,{}).items()
+            if name!='probe' and isinstance(value,list) and k in value]
+        if fx:
+            note=(' · '.join(fx)+(' · '+note if note else ''))
         route=actor.get('route',[])
         need(all(len(pt)==2 and all(0<=v<=1 for v in pt) for pt in route),'Invalid route')
         data.append([k,shot,kind,[x,y,r,b],label if label in anchor else label+' · '+anchor,

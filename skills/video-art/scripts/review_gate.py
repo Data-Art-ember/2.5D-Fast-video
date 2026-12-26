@@ -5,6 +5,8 @@ from pathlib import Path
 import cv2 as cv
 from story import need, complete, story
 from media_digest import digest
+from techniques import FILE, decisions
+from effect_probe import verify_effects
 from flow_link import inputs as flow_inputs
 from readiness import ready, size_arg, verify_probes
 
@@ -24,6 +26,8 @@ def fingerprint(root, d):
         ]
     }
     paths.update(root.glob("*.py"))
+    if (root / FILE).is_file():
+        paths.add(root / FILE)
     for actor in d["actors"]:
         if "flow" in actor:
             paths.update(flow_inputs(root, actor))
@@ -110,10 +114,38 @@ def verify(root, d, stage, key, objects):
         )
 
 
+def next_step(root, plan):
+    """Resume advice only. Never write approval or skip a regular render gate."""
+    key = fingerprint(root, plan)
+    print("Plan SHA256", key)
+    objects = story(root, plan)
+    data = decisions(root, plan)
+    for stage in ("plan", "motion", "art", "final"):
+        stamp = key
+        if stage != "plan":
+            try:
+                rec = read(root / (stage + ".render.json"))
+                need(
+                    rec["inputs"] == key and digest(Path(rec["file"])) == rec["sha256"],
+                    "stale file",
+                )
+                verify_probes(plan["actors"], rec.get("probes", {}))
+                verify_effects(data, rec.get("effects", {}))
+                stamp = rec["sha256"]
+            except (OSError, ValueError, KeyError, TypeError) as e:
+                return f"Next render or repair: {stage} ({e})"
+        try:
+            verify(root, plan, stage, stamp, objects)
+        except (OSError, ValueError, KeyError, TypeError) as e:
+            return f"Next review: {stage} ({e})"
+    return "Verify delivery with review_gate.py before handing over."
+
+
 def before(root, d, stage):
     need(d == read(root / "MotionPlan.json"), "Reload changed MotionPlan.json")
     objects = story(root, d)
     ready(root, d, stage)
+    effects = decisions(root, d)
     key = fingerprint(root, d)
     print("Plan SHA256", key, flush=True)
     verify(root, d, "plan", key, objects)
@@ -124,12 +156,14 @@ def before(root, d, stage):
         film = Path(rec["file"])
         need(rec["inputs"] == key and rec["sha256"] == digest(film), "Stale " + prev)
         verify_probes(d["actors"], rec.get("probes", {}))
+        verify_effects(effects, rec.get("effects", {}))
         verify(root, d, prev, rec["sha256"], objects)
     return key
 
 
-def record(root, stage, out, key, probes=None):
+def record(root, stage, out, key, probes=None, effects=None):
     data = dict(inputs=key, file=str(out), sha256=digest(out), probes=probes or {})
+    data["effects"] = effects or {}
     (root / (stage + ".render.json")).write_text(json.dumps(data, indent=2))
     print(stage, data["sha256"])
 

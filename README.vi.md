@@ -2,6 +2,10 @@
 
 **[Phương án B mặc định](skills/video-art/references/composite-b.md)** dựng cảnh lai bằng code từ ảnh. Nền xa dùng các lớp 2,5D. Chi tiết gần dùng khối 3D khi cần đổi góc, đổ bóng hoặc che khuất. Chỉ người nhìn rõ và có chuyển động mới dùng phần hình đã tách từ Flow. Ưu tiên clip đã có. Người xa dùng GNM hoặc code, người tĩnh giữ trong ảnh. [Vật liệu Matsynth và khối 3D](skills/video-art/references/matsynth.md).
 
+**[Auto · Chân Trời V2](skills/video-art/references/ta-xua.md)** cho phép giao một lần để agent tự dựng và kiểm tra phim. Mỗi góc được xét riêng về gió, cỏ lau, mây, hơi nóng, vật liệu Matsynth và chống lặp Synth-6K B5. Mỗi vai được xét nguồn diễn, mẫu có sẵn, MoCap và GNM. Trước khi nén, bộ dựng bật và tắt từng hiệu ứng đã chọn để kiểm tra vùng ảnh có thay đổi. Agent vẫn cần xem lại chuyển động và ghi lý do loại các kỹ thuật không phù hợp.
+
+Khi đã có bảng kiểm kê và MotionPlan.json, agent chạy `python skills/video-art/scripts/techniques.py PROJECT --init` một lần, tự điền Techniques.json rồi tạo lại trang đối chiếu. Bỏ `--init` khi muốn tìm bước cần làm tiếp. Muốn dựng lại dự án cũ dùng phương án B, nhiều góc hoặc từ 15 giây, tạo phiên bản mới có bảng kỹ thuật. Phim đã xuất vẫn giữ nguyên.
+
 [English](README.md) · [**Xem câu chuyện có hình minh hoạ**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi) · [Tải skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
 **[Quy trình sản xuất 3](skills/video-art/references/workflow3.md)** · Auto tự xử lý các vòng duyệt trung gian. Director chờ bạn duyệt ảnh và chuyển động. Mỗi vật thể có mã riêng, mô tả hành động và nhận xét độc lập. Chọn [nguồn chuyển động](skills/video-art/references/hoi-an-motion.md) cho từng vai. Bước kiểm tra chạy tại máy. Với người nổi bật có chuyển động và thiếu mẫu phù hợp, agent có thể thao tác [Google Flow bằng Computer Use](skills/video-art/references/google-flow.md). Thử một video có sáu ô diễn cùng lúc. Kiểm từng ô rồi ghép hình hoặc đo chuyển động để dựng lại. Bố cục chia ô còn cần thử nghiệm. Chỉ dùng --legacy cho dự án cũ.

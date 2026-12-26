@@ -1,5 +1,15 @@
 # Motion from a measured performance
 
+## Local solve for a small performer in a wide shot
+
+Use the pose environment for tracking. For offline jobs set `"offline": true` at the root of MotionPlan.json. Pass an existing trusted Body V4 file explicitly to avoid remote model lookup. The capture command reads the paths you give it, not the project flags.
+
+```sh
+python S/scripts/capture_body.py walk.mp4 pose.task walk.npz --gnm-model gnm_body.npz --crop 0.34 0.51 --vertical 0.45 0.93 --end 40 --stride 1
+```
+
+Measure left, right, top and bottom over the entire take. These normalized bounds are examples. Keep the whole moving chain and exclude the other actor. A horizontal strip alone can leave the person too small. If a pose is missing, inspect that frame and recrop in two dimensions before changing sources. Do not fill a gap by compressing time. If the original frames lack detail, switch sources and record the limitation. The output saves the original video digest, both crop ranges and model digests when explicitly supplied. Validate the identity of the performer and the detected phase in several frames. A visible joint response is insufficient to verify planted feet.
+
 Read before planning an articulated actor or a held prop. Apply to background walkers as well as principals. Keep a matching source video and its contact shadows if the shot already works. Name the source of visible pixels. A diagnostic solve alone does not count as GNM animation.
 
 ## 1. Fit both sides in three dimensions

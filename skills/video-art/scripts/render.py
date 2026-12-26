@@ -144,7 +144,7 @@ def main():
             )
     with TemporaryDirectory(dir=out.parent, prefix=".videoart-") as work:
         temp = Path(work) / "render.mp4"
-        probes = encode(args, audio, count, limit, temp)
+        probes, effects = encode(args, audio, count, limit, temp, plan)
         if key and fingerprint(args.project, json.loads(plan_path.read_text())) != key:
             raise ValueError("Inputs changed while rendering")
         # Publish only complete files. A concurrent output must never be replaced.
@@ -152,19 +152,23 @@ def main():
     if key:
         from review_gate import record
 
-        record(args.project, args.stage, out, key, probes)
+        record(args.project, args.stage, out, key, probes, effects)
 
 
-def encode(args, audio, count, limit, out):
+def encode(args, audio, count, limit, out, plan):
     os.chdir(args.project)
     sys.path.insert(0, os.getcwd())
     from scene import frame
 
     probes = {}
+    effects = {}
     if "VIDEOART_TRACKS" in os.environ:
         from pose_input import probe
+        from effect_probe import measure
+        from techniques import decisions
 
         probes = probe(frame, cast(os.environ["VIDEOART_TRACKS"]), production=True)
+        effects = measure(args.project, decisions(args.project, plan), scene_frame)
     (w, h), first = rgb_frame(scene_frame(0), share=True)
     if min(w, h) < 2 or w % 2 or h % 2:
         raise ValueError("Even dimensions required")
@@ -248,7 +252,7 @@ def encode(args, audio, count, limit, out):
         proc.stdin.close()
         if proc.wait():
             raise RuntimeError("Encoding failed")
-    return probes
+    return probes, effects
 
 
 if __name__ == "__main__":

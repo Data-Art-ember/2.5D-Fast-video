@@ -6,6 +6,14 @@ This is the required path for new productions, including custom effects. S is th
 
 Input A uses the supplied pictures. Input B creates pictures from the story. Either can use Auto or Director. State the mode before production. Default to Auto unless the user asks to direct or approve stages. In Director, present all numbered stills, proposed actions and any discrepancies, then wait for explicit approval before coding animation. After the motion preview, show difficult crops at 1× and wait again before art and final. A one-off request to approve only stills must also be respected. In both modes the user chooses the final version. Silence, tool success and compliments about one detail are never approval.
 
+## Auto coverage and recovery
+
+Follow the [Chân Trời V2 checklist](ta-xua.md) even when the request only names a landscape. After Inventory.md and MotionPlan.json run `python S/scripts/techniques.py P --init` once. The agent resolves every shot and every visible moving human without asking the user to name tools. Inspect at delivery scale. Set clear and moving on each moving human, compare isolated takes with matching local profiles or MoCap and GNM when applicable. Include the reason for selection in source_review. Check code-only, offline and other user constraints first.
+
+Review all six entries per shot in Techniques.json. Assign in-shot IDs or document a specific exclusion. Include two absolute probe times. Rebuild the inspection page after changes. The plan is required for method B, multi-shot projects or duration ≥15 seconds. Short older single-shot projects outside B can run without it. The renderer checks on/off contributions before encoding and the review gate rechecks the receipts. Verify motion at native size and speed as well. A difference alone does not prove correct art or library provenance.
+
+After interruption, run `python S/scripts/techniques.py P` without --init to locate the next unfinished stage. Resume from files, honor Director approvals, repair missing or stale inputs, and run the actual gate. Never mark completion from a status line alone.
+
 ## Open-ended inventory and visual review
 
 Create ArtDirection.md and Prompt.md at intake. Open the style examples and every actual plate. After selecting stills create Inventory.md before choosing motion libraries. Scan a 3×3 grid, edges, occlusions and the output crop. Inventory rows use literal pipes, no pipes inside fields. IDs must be unique across shots. Use a shared continuity key in timeline.bank for recurring characters. Only moving humans and animals use the reserved tags human and animal. Any other subject or intentionally fixed element uses a descriptive tag of your choice. Explain why fixed. Never hide individual people in a crowd label. Use normalised left,top,right,bottom enclosing the subject at the probe time.

@@ -137,6 +137,9 @@ def check(folder):
             "Need timeline and fps",
         )
         story(folder, d)
+        from techniques import decisions
+
+        decisions(folder, d)
         from motion_audit import audit
 
         report = audit(folder, actors)

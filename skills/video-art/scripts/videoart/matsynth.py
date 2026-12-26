@@ -43,3 +43,42 @@ def sample(surface, u, v):
         cv.INTER_LINEAR,
         borderMode=cv.BORDER_WRAP,
     )
+
+
+def surface_light(rgb, maps, mask, *, light, strength=0.6):
+    """Apply Matsynth tangent slopes, relief and roughness to an aligned RGB patch."""
+    from .effects import gain
+
+    if (
+        rgb.dtype != np.uint8
+        or rgb.ndim != 3
+        or rgb.shape[2] != 3
+        or maps.shape != rgb.shape[:2] + (4,)
+        or mask.shape != rgb.shape[:2]
+        or not np.all((0 <= mask) & (mask <= 1))
+        or not np.isfinite(maps).all()
+        or not 0 <= strength <= 1
+    ):
+        raise ValueError(
+            "Expected RGB, aligned material maps, mask and strength in [0,1]"
+        )
+    direction = np.asarray(light, "f")
+    if direction.shape != (3,) or not np.isfinite(direction).all() or direction[2] <= 0:
+        raise ValueError("Light needs a positive tangent-space Z")
+    lx, ly, lz = direction / np.linalg.norm(direction)
+    x, y, micro, rough = maps.transpose(2, 0, 1)
+    norm = np.sqrt(1 + x * x + y * y)
+    diffuse = (lx * x + ly * y + lz) / norm - lz
+    cosine = np.clip(
+        (lx * x + ly * y + lz + 1) / (norm * np.sqrt(2 + 2 * lz)), 0.0, 1.0
+    )
+    gloss = 1.0 - np.clip(rough, 0, 1)
+    specular = gloss * cosine ** (4 + 76 * gloss)
+    delta = (
+        rgb * (0.128 * diffuse + 0.033 * micro)[..., None] + (13 * specular)[..., None]
+    )
+    return np.uint8(
+        np.clip(
+            rgb + delta * (strength * gain("matsynth") * mask)[..., None] + 0.5, 0, 255
+        )
+    )

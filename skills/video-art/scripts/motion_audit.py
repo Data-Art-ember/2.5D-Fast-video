@@ -9,6 +9,42 @@ import numpy as np
 from videoart.retarget import VERSION
 
 
+def actor_review(root, a, plan):
+    """Separate the suggested route from the evidence for a bound source."""
+    from videoart.casting import route
+
+    advisory = route(a, plan)
+    source = (a.get("sources") or [None])[0]
+    if a.get("driver") == "plate" and a.get("motion_file"):
+        actual = (
+            "isolated performance"
+            if a.get("plate_layout") in ("packed", "matte")
+            else "video plate"
+        )
+    elif a["kind"] != "human":
+        actual = "animal track" if source else "needs local action"
+    elif source in ("visitor", "adult", "child", "lamp"):
+        actual = "stored profile " + source
+    elif source and source.endswith(".npz") and (root / source).is_file():
+        from pose_input import metadata
+
+        if metadata(root / source)[0] == VERSION:
+            with np.load(root / source, allow_pickle=False) as track:
+                origin = (
+                    "source hash present"
+                    if "source_sha256" in track and str(track["source_sha256"].item())
+                    else "origin unverified"
+                )
+            actual = "GNM solver tag, " + origin
+        else:
+            actual = "XYZ track, unverified solver"
+    elif a.get("walking"):
+        actual = "check visitor gait, otherwise measure and fit GNM"
+    else:
+        actual = "check matching action, otherwise MoCap and fit GNM"
+    return {"id": a["id"], "route": advisory, "source": actual}
+
+
 def _path(xyz, walking):
     # Compare the shape swept out by the chain, not a synchronous sequence of poses.
     joints = [56, 57, 58, 60, 61, 62] if walking else [3, 5, 9, 10, 11, 33, 34, 35]
