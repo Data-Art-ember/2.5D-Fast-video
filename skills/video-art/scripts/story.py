@@ -4,7 +4,8 @@ import re
 from pathlib import Path
 import numpy as np
 from PIL import Image
-from sana import resolve
+from flow_link import verify as verify_flow
+from videoart.events import number
 
 
 def need(value, msg):
@@ -36,7 +37,12 @@ def story(root, d):
     actors = {a["id"]: a for a in d["actors"]}
     slots = set()
     shots = d["timeline"]["shots"]
-    for key, shot in enumerate(shots):
+    start = 0
+    for shot in shots:
+        need(
+            shot.get("start", start) == start, "Shot start disagrees with previous cut"
+        )
+        start = shot["end"]
         need(shot["id"] not in slots, "Duplicate shot")
         slots.add(shot["id"])
         with Image.open(root / shot["image"]) as im:
@@ -102,17 +108,80 @@ def story(root, d):
             <= shots[idx]["end"],
             "Actor extent " + name,
         )
-        if a.get("sources"):
-            source = a["sources"][0]
-            need(
-                len(a["sources"]) == 1 and complete(a["source_review"]),
-                "Review one driving track per ID",
-            )
-            if kind == "animal" or a.get("sana_prompt"):
-                need(source.endswith(".npz"), "Use measured track")
-            if source.endswith(".npz"):
-                from pose_input import track
+        driver = a.get("driver", "track")
+        need(driver in ("track", "hybrid", "plate"), "Unknown driver " + name)
+        need(type(a.get("walking")) is bool, "Declare walking " + name)
+        times = a.get("probe", [])
+        rate = a.get("rate", 1)
+        need(
+            number(rate)
+            and rate > 0
+            and isinstance(times, list)
+            and len(times) == 2
+            and times[0] != times[1]
+            and all(number(t) and a["start"] <= t < a["end"] for t in times),
+            "Check rate and two distinct probe times: " + name,
+        )
+        verify_flow(root, a)
+        from videoart.casting import validate
 
-                track(root / source, kind == "animal")
-    resolve(root, d)
+        validate(root, d, a)
+        if driver == "plate":
+            from videoart.footage import footage
+
+            need(
+                a.get("sources") == []
+                and not a.get("joint_groups")
+                and complete(a.get("source_review"))
+                and a.get("motion_file")
+                and not Path(a["motion_file"]).is_absolute()
+                and (root / a["motion_file"]).is_file()
+                and number(a.get("start_frame", 0))
+                and a.get("start_frame", 0) >= 0,
+                "Plate requires motion_file, review and no driving track: " + name,
+            )
+            clip = footage(root / a["motion_file"])
+            last = (np.ceil(a["end"] * d["fps"] - 1e-8) - 1) / d["fps"]
+            clip.index_at(a, max(last, *times))
+            continue
+        if driver == "hybrid":
+            need(complete(a.get("constraints")), "Describe manual constraints " + name)
+        need(a.get("sources"), "Supply reviewed motion for " + name)
+        source = a["sources"][0]
+        if "offset" in a:
+            need(
+                source in ("adult", "child", "visitor") and number(a["offset"]),
+                "Offset requires a cyclic profile: " + name,
+            )
+        if "height_px" in a:
+            need(
+                source == "visitor" and number(a["height_px"]) and a["height_px"] > 0,
+                "height_px needs a visitor with positive height: " + name,
+            )
+        need(
+            len(a["sources"]) == 1 and complete(a["source_review"]),
+            "Review one driving track per ID",
+        )
+        if kind == "animal" or source not in ("visitor", "adult", "child", "lamp"):
+            need(
+                source.endswith(".npz") and not Path(source).is_absolute(),
+                "Use relative .npz track",
+            )
+        if source.endswith(".npz"):
+            from pose_input import track
+
+            t, _ = track(root / source, kind == "animal")
+            last = (np.ceil(a["end"] * d["fps"] - 1e-8) - 1) / d["fps"]
+            need(
+                (max(last, *times) - a["start"]) * rate <= t[-1] + 1e-9,
+                "No motion coverage through last frame/probe: " + name,
+            )
+    for shot in shots:
+        for event in shot["events"]:
+            if event.get("actor") is not None:
+                actor = actors[event["actor"]]
+                need(
+                    actor["start"] <= event["at"] < actor["end"],
+                    "Event outside actor interval: " + event["id"],
+                )
     return inventory

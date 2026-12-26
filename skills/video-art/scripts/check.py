@@ -15,6 +15,8 @@ actual=[f"{v['width']}x{v['height']}",str(Fraction(v['avg_frame_rate'])),int(v['
 print(actual,'video',v['duration'],'audio',sound and sound.get('duration'))
 if actual!=[a.size,str(a.fps),round(a.seconds*a.fps)] or abs(float(v['duration'])-a.seconds)>1/a.fps:
     raise SystemExit('Video contract mismatch')
+if sound and a.silent:
+    raise SystemExit('Unexpected audio in silent film')
 if (not sound and not a.silent) or (sound and abs(float(sound['duration'])-a.seconds)>max(.05,1/a.fps)):
     raise SystemExit('Audio missing or duration mismatch')
 subprocess.run(['ffmpeg','-v','error','-xerror','-i',a.file,'-f','null','-'],check=True)

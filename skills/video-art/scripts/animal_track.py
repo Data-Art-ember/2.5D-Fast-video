@@ -4,7 +4,7 @@ import argparse
 from pathlib import Path
 import cv2 as cv
 import numpy as np
-from sana import digest
+from media_digest import digest
 
 
 def extract(path, output, points, start, end):
@@ -15,13 +15,14 @@ def extract(path, output, points, start, end):
     fps = cap.get(cv.CAP_PROP_FPS)
     xy = np.asarray(points, np.float32).reshape(-1, 1, 2)
     frames = []
+    prev = None
     try:
         for n in range(start, end):
             ok, b = cap.read()
             if not ok:
                 raise ValueError("Missing frame " + str(n))
             gray = cv.cvtColor(b, cv.COLOR_BGR2GRAY)
-            if frames:
+            if prev is not None:
                 nxt, ok, _ = cv.calcOpticalFlowPyrLK(prev, gray, xy, None)
                 back, status, _ = cv.calcOpticalFlowPyrLK(gray, prev, nxt, None)
                 if (

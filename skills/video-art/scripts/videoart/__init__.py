@@ -24,3 +24,5 @@ from .stride import beat, check_stride, sleeve_map
 from .wet_foliage import canopy, rain_contact
 
 from .back_panel import back_panel, hem_offsets
+from .footage import MotionPlate, footage, blend_plate
+from .matte import clean_plate, steady_matte

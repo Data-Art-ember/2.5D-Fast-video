@@ -1,8 +1,12 @@
 # 2.5D-Fast-video
 
+**[Default method B](skills/video-art/references/composite-b.md)** builds hybrid scenes from stills in code. Keep distant scenery in 2.5D layers and use 3D geometry for nearby objects that need perspective changes, shadows or occlusion. Only clearly visible moving people use isolated Flow footage. Reuse approved takes first. Local GNM or code handles background actions. Fixed people remain in the still. [Optional Matsynth materials and 3D geometry](skills/video-art/references/matsynth.md).
+
 [Tiếng Việt](README.vi.md) · [**Read the illustrated story**](https://data-art-ember.github.io/2.5D-Fast-video/) · [Download the skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
-**[Production workflow 3](skills/video-art/references/workflow3.md)** · Auto handles intermediate reviews. Director waits for your approval of stills and motion. New productions require an open-ended inventory, one action per ID, independent review and encoded-film checks. Missing motion uses a generic text prompt sent to the SANA Hugging Face Space. Use --legacy only for old scenes.
+**[Production workflow 3](skills/video-art/references/workflow3.md)** · Auto handles intermediate reviews. Director waits for your approval of stills and motion. New productions require an open-ended inventory, one action per ID, independent review and encoded-film checks. Choose a [motion source](skills/video-art/references/hoi-an-motion.md) for each performer. Preflight is offline. For prominent moving people without a suitable local take, the agent can use [Google Flow through Computer Use](skills/video-art/references/google-flow.md). Try one video with six simultaneous panels. Review and reuse each good crop as footage or extract its motion for a rig. The grid is experimental and needs visual review. Use --legacy only for old scenes.
+
+**[A closer look at moving subjects](skills/video-art/references/fansipan.md)** · Lock the approved camera and environment. Stabilize the matte against adjacent frames, remove stray edge color and restore foreground occlusion. The optional macOS Vision helper extracts foreground masks locally. The Python tools also work with masks you supply.
 
 [![The Golden Bridge, half finished film, half working drawing](docs/media/cover.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/)
 

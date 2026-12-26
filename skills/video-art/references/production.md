@@ -8,7 +8,7 @@ Xem [mười một mô-đun từ Sơn Đoòng, Mùa vàng và Hồ Gươm](libra
 
 - `scripts/layers.py` nhận ảnh và danh sách lớp theo thứ tự xa đến gần. Mỗi lớp gồm mặt nạ xám và hàm vẽ. Trắng cho phép thay đổi, đen bảo vệ, xám hòa biên. Đưa lớp che phía trước lên cuối. Vẽ lại phần bị che trong ảnh gốc nếu có vật rời đi.
 - `scripts/airflow.py` dùng khi có gió. Wind nhận mốc đỉnh tính bằng giây, thời gian lan qua khung, hướng ±1, vị trí tâm theo tỷ lệ 0–1. Tùy cảnh đặt lại các giá trị. Dùng pulse để điều khiển lực ở điểm bám, nhân với hướng nếu cần lệch ngang. Dùng shift cho vật bay từ điểm phát cố định. Không nhân vận tốc tức thời với thời gian vì vật có thể giật lùi. Dùng tham số riêng cho từng chất liệu.
-- `scripts/render.py` lấy mẫu hàm frame(t) trong scene.py do agent chuẩn bị. Trả ảnh Pillow RGB hoặc mảng NumPy RGB uint8 (cao, rộng, 3) kích thước chẵn, t tính bằng giây. Tính trạng thái theo mốc tuyệt đối, giữ hạt ngẫu nhiên cố định hoặc lưu trạng thái vật lý theo bước thời gian. Với cảnh cần công cụ 3D khác, chỉ dùng phần kiểm tra nếu phù hợp.
+- `scripts/render.py` lấy mẫu hàm frame(t, poses) của Workflow 3 trong scene.py do agent chuẩn bị. Trả ảnh Pillow RGB hoặc mảng NumPy RGB uint8 (cao, rộng, 3) kích thước chẵn, t tính bằng giây. Tính trạng thái theo mốc tuyệt đối, giữ hạt ngẫu nhiên cố định hoặc lưu trạng thái vật lý theo bước thời gian. Với cảnh cần công cụ 3D khác, chỉ dùng phần kiểm tra nếu phù hợp.
 - `scripts/check.py` dùng ffprobe và FFmpeg để đếm hình, kiểm tra thời lượng, âm thanh và lỗi giải mã. Không đánh giá được chất lượng mỹ thuật, độ trượt chân hay nhạc có hợp cảnh.
 
 ## Chạy
@@ -40,4 +40,4 @@ Xem khung đầu, giữa, cuối, trước và sau điểm nhấn, một chu k�
 **Ghi nhận.** Trong hồ sơ cảnh ghi mốc --> lỗi --> thay đổi --> kết quả kiểm lại. Nêu rõ đã xem đoạn nào, đã nghe gì và phần nào chỉ kiểm bằng công cụ. Đếm đủ khung và giải mã thành công chỉ xác nhận kỹ thuật. Nếu chưa phát được ở tốc độ thật, ghi rõ giới hạn và dùng chuỗi khung liên tiếp để kiểm phần có thể xác minh.
 
 ## Kiểm trước khi xuất
-Theo [Huế V8](hue.md), agent ghi MotionPlan.json và chạy `python "$S/scripts/preflight.py" "$P"` trước bản đầy đủ. Không xóa Prompt.md để tránh kiểm tra. Dự án cũ có Prompt.md cần bổ sung hồ sơ khi dựng lại.
+Theo [Huế V8](hue.md), agent ghi MotionPlan.json và chạy `python "$S/scripts/preflight.py" "$P"` trước bản đầy đủ. Không xóa Prompt.md để tránh kiểm tra. Chỉ dùng --legacy với dự án trước Workflow 3. Ở Workflow 3 làm đủ [các bước trước xuất](workflow3.md), gồm cả kiểm trang đối chiếu.

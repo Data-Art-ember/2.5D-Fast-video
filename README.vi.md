@@ -1,8 +1,12 @@
 # 2.5D-Fast-video
 
+**[Phương án B mặc định](skills/video-art/references/composite-b.md)** dựng cảnh lai bằng code từ ảnh. Nền xa dùng các lớp 2,5D. Chi tiết gần dùng khối 3D khi cần đổi góc, đổ bóng hoặc che khuất. Chỉ người nhìn rõ và có chuyển động mới dùng phần hình đã tách từ Flow. Ưu tiên clip đã có. Người xa dùng GNM hoặc code, người tĩnh giữ trong ảnh. [Vật liệu Matsynth và khối 3D](skills/video-art/references/matsynth.md).
+
 [English](README.md) · [**Xem câu chuyện có hình minh hoạ**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi) · [Tải skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
-**[Quy trình sản xuất 3](skills/video-art/references/workflow3.md)** · Auto tự xử lý các vòng duyệt trung gian. Director chờ bạn duyệt ảnh và chuyển động. Mỗi vật thể có mã riêng, mô tả hành động và nhận xét độc lập. Khi thiếu mẫu chuyển động, agent gửi mô tả chung tới SANA trên Hugging Face. Chỉ dùng --legacy cho dự án cũ.
+**[Quy trình sản xuất 3](skills/video-art/references/workflow3.md)** · Auto tự xử lý các vòng duyệt trung gian. Director chờ bạn duyệt ảnh và chuyển động. Mỗi vật thể có mã riêng, mô tả hành động và nhận xét độc lập. Chọn [nguồn chuyển động](skills/video-art/references/hoi-an-motion.md) cho từng vai. Bước kiểm tra chạy tại máy. Với người nổi bật có chuyển động và thiếu mẫu phù hợp, agent có thể thao tác [Google Flow bằng Computer Use](skills/video-art/references/google-flow.md). Thử một video có sáu ô diễn cùng lúc. Kiểm từng ô rồi ghép hình hoặc đo chuyển động để dựng lại. Bố cục chia ô còn cần thử nghiệm. Chỉ dùng --legacy cho dự án cũ.
+
+**[Giữ cảnh và thay chuyển động nhân vật](skills/video-art/references/fansipan.md)** · Khóa máy và nền đã duyệt, ổn định mặt nạ theo chuyển động, khử màu viền và đặt lại vật che phía trước. Có công cụ lấy mặt nạ bằng Apple Vision trên macOS. Bạn cũng có thể dùng mặt nạ sẵn có.
 
 [![Cầu Vàng, một nửa là phim, một nửa là bản nháp](docs/media/cover.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi)
 

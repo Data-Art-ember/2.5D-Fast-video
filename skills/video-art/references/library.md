@@ -1,5 +1,7 @@
 # The videoart library
 
+[Phương án B và cách tách người](composite-b.md) · [Vật liệu Matsynth và khối 3D](matsynth.md)
+
 Read before coding and pick only what the scene needs. Everything runs on the CPU with numpy and OpenCV. `Branches` also needs scipy and scikit-image. Pictures are RGB `uint8` arrays (height, width, 3), masks are `float32` from 0 to 1, coordinates start at the top left, time is in seconds. The functions simulate motion on a picture with estimated depth. They do not invent geometry hidden behind objects.
 
 ## Try it
@@ -11,7 +13,7 @@ uv run --with numpy --with opencv-python-headless --with pillow --with scipy --w
 uv run --with numpy --with opencv-python-headless --with pillow python scripts/check.py lake.mp4 --seconds 8 --fps 30 --size 1280x720 --silent
 ```
 
-`assets/lake/scene.py` paints a lake entirely in code and combines branches, leaves, water, a boat and birds. `assets/demo/scene.py` combines camera, light, an opening and a flock. Use a new output name each time. Copy `scripts/airflow.py` and `scripts/videoart/` next to your own `scene.py` when you package a project.
+`assets/lake/scene.py` paints a lake entirely in code and combines branches, leaves, water, a boat and birds. `assets/demo/scene.py` combines camera, light, an opening and a flock. Use a new output name each time. Package the skill next to the project and point PYTHONPATH to its scripts folder.
 
 ## Modules
 
@@ -86,3 +88,13 @@ See [the recipe](hue.md). `videoart.profile` supplies cached adult, child and la
 
 ## Tà áo nhìn từ sau
 Dùng `videoart.back_panel` để tính trước chuyển động và `videoart.hem_offsets` để lấy độ dịch theo từng điểm trên tranh. [Đầu vào, cách gọi và giới hạn](hybrid-cloth.md).
+
+## MotionPlate · [Hội An](hoi-an-motion.md)
+
+`videoart.footage(path)` returns a cached MotionPlate for constant-fps footage. Use clip.read(i) for a source frame or clip.sample(index) for fractional time. RGB samples are read-only. Copy before painting. In Workflow 3 obtain the same sample directly from poses[id] for a plate actor. Use blend_plate(background, source, mask, affine=M) to align and composite the performance with a soft mask, or camera.sample for a nonlinear map. Measure camera drift and masks per shot. Never apply a walking profile on top.
+
+## [Google Flow](google-flow.md)
+
+flow_grid.py prepare --> Computer Use trên trang Flow --> split --> xem từng ô và đo khi cần --> bind. Khi dùng plate, mỗi poses[id] là ảnh của ô đã tách. Dùng blend_plate và mặt nạ theo cảnh. Khi dùng track hoặc hybrid, đo chuyển động trên từng ô trước khi đưa vào bộ dựng.
+
+[Ổn định viền và xử lý vật che](fansipan.md) · Dùng `videoart.steady_matte` trên ba khung cùng hệ tọa độ, rồi `videoart.clean_plate` với mặt nạ vật ở phía trước. Đọc ảnh qua OpenCV thì đổi BGR sang RGB một lần tại đầu vào. Kết quả đã nhân độ phủ, đọc bằng `videoart.casting.unpack`.

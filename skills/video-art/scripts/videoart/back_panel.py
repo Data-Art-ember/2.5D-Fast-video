@@ -4,7 +4,7 @@ import cv2 as cv
 
 def back_panel(bones, *, fps=24, legs=(56,57,58,60,61,62), scale=1.,
                pixels_per_m=66., length_m=.79, widths=(.29,.67),
-               projection=((1,0,.17),(0,-1,-.24)), enabled=True):
+               projection=((1,0,.17),(0,-1,-.24)), enabled=True, z_toward_camera=False):
     """Return T x 14 x 15 x 2 pixel offsets relative to hip motion.
     Standing rear view. Metres, Y up, Z away. legs = hip/knee/ankle twice.
     scale is actor height relative to a 1.7 m adult. Length and widths
@@ -15,6 +15,8 @@ def back_panel(bones, *, fps=24, legs=(56,57,58,60,61,62), scale=1.,
     if bones.ndim!=3 or bones.shape[2]!=3 or not len(bones) or len(legs)!=6 or min(legs)<0 or max(legs)>=bones.shape[1]:
         raise ValueError("Expected frames, joints, xyz and two leg triples")
     bones=bones[:,legs]/scale if scale>0 else bones
+    if z_toward_camera:
+        bones = bones * [1, 1, -1]
     params=np.array([fps,scale,pixels_per_m,length_m,*widths])
     if len(widths)!=2 or not np.isfinite(params).all() or min(params)<=0 or cam.shape!=(2,3) or not np.isfinite(cam).all():
         raise ValueError("Invalid camera or garment")

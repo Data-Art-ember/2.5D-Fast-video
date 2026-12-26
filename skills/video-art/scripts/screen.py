@@ -1,9 +1,9 @@
 """Real-time decoding receipt. No semantic verdict is inferred from decoding."""
 
-import hashlib, json, sys, subprocess, time
+import hashlib, json, sys, time
 from pathlib import Path
 import cv2 as cv
-from sana import digest
+from media_digest import digest
 
 
 def proof(cap, at, fps):

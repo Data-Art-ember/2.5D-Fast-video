@@ -1,7 +1,7 @@
 """Skill-local review before rendering. No global hooks, downloads or project execution."""
 
 from pathlib import Path
-import json, sys
+import json
 import numpy as np
 from videoart import profile, check_stride
 
@@ -29,7 +29,7 @@ def check(folder):
     plan = folder / "MotionPlan.json"
     require(
         plan.is_file(),
-        "Create MotionPlan.json using references/hue.md before rendering",
+        "Create MotionPlan.json using references/workflow3.md before rendering",
     )
     d = json.loads(plan.read_text())
     require(
@@ -63,8 +63,12 @@ def check(folder):
         ids.add(a["id"])
         sources = a.get("sources", [])
         require(isinstance(sources, list), "Use a list of motion sources")
-        if d.get("workflow") == 3 and not sources and not a.get("sana_prompt"):
-            raise ValueError("Missing MoCap: prepare generic sana_prompt for SANA")
+        if d.get("workflow") == 3 and a.get("driver") == "plate":
+            continue  # Baked motion is checked in story, not a second walking rig.
+        if d.get("workflow") == 3 and not sources:
+            raise ValueError(
+                f"Missing motion for {a['id']}. Assign a local source or bind a reviewed Flow cell for a clearly visible moving person."
+            )
         if not sources and d.get("workflow") != 3:
             require(
                 a.get("fallback") and a.get("test"),
@@ -89,6 +93,13 @@ def check(folder):
                         and np.ptp(xyz, axis=0).max() > 0,
                         "Invalid custom GNM track",
                     )
+                    if d.get("workflow") == 3 or (
+                        "solver" in data
+                        and str(data["solver"].item()) == "gnm-directions-v1"
+                    ):
+                        from videoart.kinematics import check_coverage
+
+                        check_coverage(data, a, d["fps"])
         require(type(a.get("walking")) is bool, "Declare walking true or false")
         if a["walking"]:
             require(
@@ -117,7 +128,7 @@ def check(folder):
 
         validate(d["timeline"], ids, folder)
     elif d.get("workflow") in (2, 3):
-        raise ValueError("Missing timeline for workflow 2")
+        raise ValueError("Missing timeline for workflow 2/3")
     if d.get("workflow") == 3:
         from story import story
 
@@ -126,12 +137,43 @@ def check(folder):
             "Need timeline and fps",
         )
         story(folder, d)
+        from motion_audit import audit
+
+        report = audit(folder, actors)
+        print(
+            "Plan only (no visual verdict):",
+            report["inputs"],
+            "unverified origin:",
+            len(report["unverified"]),
+            "pairs for review:",
+            sum(not p["explained"] for p in report["pairs"]),
+            "see motion_audit.py PROJECT",
+        )
+        if d.get("render_ready") is False or d.get("blockers"):
+            print("PREVIEW ONLY:", d.get("blockers", []))
     return True
 
 
 if __name__ == "__main__":
-    if sys.argv[1:2] == ["--show"]:
-        for p in references(sys.argv[2]):
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("project", type=Path, nargs="?")
+    parser.add_argument("--show")
+    parser.add_argument("--stage", choices=["motion", "art", "final"])
+    args = parser.parse_args()
+    if args.show:
+        for p in references(args.show):
             print(p)
+    elif args.project:
+        check(args.project)
+        if args.stage:
+            from readiness import ready
+
+            ready(
+                args.project,
+                json.loads((args.project / "MotionPlan.json").read_text()),
+                args.stage,
+            )
     else:
-        check(sys.argv[1])
+        parser.error("Specify project or --show STYLE")

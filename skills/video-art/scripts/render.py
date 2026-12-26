@@ -1,6 +1,7 @@
-"""Render a project-local scene.py frame(t) to a fresh MP4."""
+"""Render workflow 3 frame(t, poses), or legacy frame(t), to a fresh MP4."""
 
 import json
+from functools import lru_cache
 import argparse, sys, subprocess, os
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -28,19 +29,22 @@ def rgb_frame(image, *, share=False):
     ) if share else image.tobytes()
 
 
+@lru_cache(maxsize=1)
+def cast(data):
+    return json.loads(data)
+
+
 def scene_frame(t):
     from scene import frame
 
     if "VIDEOART_TRACKS" in os.environ:
         from pose_input import draw
 
-        return draw(frame, t, json.loads(os.environ["VIDEOART_TRACKS"]))
+        return draw(frame, t, cast(os.environ["VIDEOART_TRACKS"]))
     return frame(t)
 
 
 def shot(i, fps):
-    from scene import frame
-
     return rgb_frame(scene_frame(i / fps))
 
 
@@ -121,9 +125,15 @@ def main():
             file=sys.stderr,
         )
     if plan.get("workflow") == 3:
-        from review_gate import before
+        from review_gate import before, fingerprint
 
         key = before(args.project, plan, args.stage)
+        if args.stage == "final" and plan["silent"] != (audio is None):
+            p.error("Match final --audio to silent in MotionPlan.json")
+        if audio and audio not in [
+            (args.project / f).resolve() for f in plan.get("dependencies", [])
+        ]:
+            p.error("Add the actual audio mix to dependencies")
         os.environ["VIDEOART_TRACKS"] = json.dumps(plan["actors"])
     elif args.project not in [
         Path(__file__).resolve().parents[1] / "assets" / f for f in ("demo", "lake")
@@ -134,13 +144,15 @@ def main():
             )
     with TemporaryDirectory(dir=out.parent, prefix=".videoart-") as work:
         temp = Path(work) / "render.mp4"
-        encode(args, audio, count, limit, temp)
+        probes = encode(args, audio, count, limit, temp)
+        if key and fingerprint(args.project, json.loads(plan_path.read_text())) != key:
+            raise ValueError("Inputs changed while rendering")
         # Publish only complete files. A concurrent output must never be replaced.
         os.link(temp, out)
     if key:
         from review_gate import record
 
-        record(args.project, args.stage, out, key)
+        record(args.project, args.stage, out, key, probes)
 
 
 def encode(args, audio, count, limit, out):
@@ -148,10 +160,11 @@ def encode(args, audio, count, limit, out):
     sys.path.insert(0, os.getcwd())
     from scene import frame
 
+    probes = {}
     if "VIDEOART_TRACKS" in os.environ:
         from pose_input import probe
 
-        probe(frame, json.loads(os.environ["VIDEOART_TRACKS"]))
+        probes = probe(frame, cast(os.environ["VIDEOART_TRACKS"]), production=True)
     (w, h), first = rgb_frame(scene_frame(0), share=True)
     if min(w, h) < 2 or w % 2 or h % 2:
         raise ValueError("Even dimensions required")
@@ -235,6 +248,7 @@ def encode(args, audio, count, limit, out):
         proc.stdin.close()
         if proc.wait():
             raise RuntimeError("Encoding failed")
+    return probes
 
 
 if __name__ == "__main__":

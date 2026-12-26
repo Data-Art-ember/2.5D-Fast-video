@@ -1,9 +1,20 @@
-"""V8 joint solver. MediaPipe and Google GNM are optional at render time."""
+"""Body fitting and compatibility profiles. MediaPipe and Google GNM are optional at render time."""
 
 import numpy as np
 
 
-def body_track(points, *, legs=True, model=None):
+def body_track(points, *, legs=True, model=None, translation=None, legacy=False):
+    """Fit the entire measured hierarchy. Use legacy only for V8 replay."""
+    if legacy:
+        if translation is not None:
+            raise ValueError("Legacy tracks do not support root translation")
+        return _v8(points, legs=legs, model=model)
+    from .retarget import retarget
+
+    return retarget(points, legs=legs, model=model, translation=translation)
+
+
+def _v8(points, *, legs=True, model=None):
     """One tracked subject, N x 33 x (XYZ, visibility). Return N x 64 x 3."""
     a = np.asarray(points, float)
     if a.ndim != 3 or a.shape[1:] != (33, 4) or len(a) < 8 or not np.isfinite(a).all():

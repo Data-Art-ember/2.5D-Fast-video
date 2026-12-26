@@ -1,4 +1,6 @@
 # Kiểm kê chuyển động sau khi có tranh
+
+Việc kiểm kê bao gồm mọi người. Chỉ chọn cho [Google Flow](google-flow.md) những vai nổi bật, chuyển động nhìn rõ ở cỡ xuất và thiếu mẫu cục bộ phù hợp. Lưới 3×3 dùng để đọc tranh độc lập với cách chia ô khi tạo video.
 Áp dụng cho mỗi cảnh, kể cả các lần sửa. Cập nhật Prompt.md theo đúng tranh đã chọn trước khi chọn thư viện hoặc dựng phim.
 
 1. Đọc ảnh ở kích thước gốc, sau đó theo đúng khung xuất. Chia lưới 3×3, nhìn từng ô từ xa đến gần, kiểm tra thêm mép và vùng bị che. Ghi cả người, con vật và thuyền chỉ vài pixel, bóng, vật mang theo, cây, mây, sương, khói, gió, nước, thời tiết, nguồn sáng, nơi nhận sáng và âm thanh. Kiểm tra lại khi cắt khung.

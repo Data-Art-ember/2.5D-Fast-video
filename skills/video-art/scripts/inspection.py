@@ -1,0 +1,81 @@
+"""Build or verify the offline, per-object Director inspection page."""
+import argparse
+import json
+import re
+from pathlib import Path
+from urllib.parse import quote
+from story import need, rows, complete
+
+
+def build(root):
+    root = Path(root).resolve()
+    path = root / 'MotionPlan.json'
+    plan = json.loads((path if path.exists() else root / 'Shots.json').read_text())
+    shots = plan.get('timeline', plan)['shots']
+    actors = {a['id']: a for a in plan.get('actors', [])}
+    titles, grid, images = [], [], {}
+    start=0
+    for s in shots:
+        image = (root / s['image']).resolve()
+        need(image.is_file() and image.is_relative_to(root), 'Missing local plate')
+        key = str(s['id'])
+        need(key and key not in images, 'Duplicate shot')
+        images[key] = dict(id=key, image=quote(image.relative_to(root).as_posix()))
+        need(len(s['grid']) == len(set(s['grid'])) == 9, 'Need nine observations')
+        grid.append(s['grid'])
+        titles.append([str(s.get('title',image.stem)), f"{s.get('start',start)}–{s['end']} s"])
+        start=s['end']
+    text = (root / 'Prompt.md').read_text()
+    body = re.split(r'(?m)^## 8\b[^\n]*\n', text)[1]
+    prompts = {}
+    for line in re.split(r'(?m)^## 9\b',body)[0].splitlines():
+        if not line.startswith('| '):
+            continue
+        k,*fields = [v.strip() for v in line.strip('|').split('|')]
+        if k=='ID' or k.startswith('-'):
+            continue
+        need(k not in prompts and len(fields)==4 and all(map(complete,fields)), 'Check '+k)
+        prompts[k] = fields
+    data=[]
+    for k,shot,kind,box,label in rows(root / 'Inventory.md'):
+        x,y,r,b = map(float,box.split(','))
+        need(0<=x<r<=1 and 0<=y<b<=1 and complete(label), 'Invalid '+k)
+        need(shot in images and k in prompts, 'Missing or repeated '+k)
+        anchor,action,time,test=prompts.pop(k)
+        actor=actors.get(k,{})
+        note=actor.get('source_review','')
+        if 'flow' in actor:
+            spec=actor['flow']
+            status='đã gắn' if actor.get('flow_index_sha256') else 'chờ duyệt'
+            note=f"Flow · {spec['batch']} · ô {spec['cell']} · {status} · {note}"
+        if actor.get('driver')=='plate' and actor.get('motion_file'):
+            note='Hình từ clip · '+actor['motion_file']+' · '+note
+        elif actor.get('driver')=='hybrid':
+            note='Khớp + ràng buộc · '+actor['constraints']+' · '+note
+        elif actor and not actor.get('sources') and 'flow' not in actor:
+            note='Chờ nguồn · '+note
+        route=actor.get('route',[])
+        need(all(len(pt)==2 and all(0<=v<=1 for v in pt) for pt in route),'Invalid route')
+        data.append([k,shot,kind,[x,y,r,b],label if label in anchor else label+' · '+anchor,
+                     action,time,test,note,route])
+    need(not prompts and images and set(images)=={a[1] for a in data},'Shot or ID mismatch')
+    template=(Path(__file__).resolve().parents[1]/'assets/inspection.html').read_text()
+    payload=json.dumps([data,titles,grid,list(images.values())],ensure_ascii=False)
+    return template.replace('DATASET',payload.replace('<',r'\u003c'))
+
+
+def check_page(root):
+    out=root/'Doi-chieu.html'
+    need(out.is_file() and out.read_text()==build(root),'Rebuild Doi-chieu.html with inspection.py')
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('project',type=Path)
+    parser.add_argument('--check',action='store_true')
+    args=parser.parse_args()
+    out=args.project/'Doi-chieu.html'
+    if args.check:
+        check_page(args.project)
+    else:
+        out.write_text(build(args.project))

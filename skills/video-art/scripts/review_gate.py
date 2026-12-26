@@ -4,7 +4,9 @@ import json, hashlib, sys, subprocess
 from pathlib import Path
 import cv2 as cv
 from story import need, complete, story
-from sana import digest
+from media_digest import digest
+from flow_link import inputs as flow_inputs
+from readiness import ready, size_arg, verify_probes
 
 
 def read(p):
@@ -18,23 +20,37 @@ def fingerprint(root, d):
             "ArtDirection.md",
             "Prompt.md",
             "Inventory.md",
-            "MotionPlan.json",
             "scene.py",
         ]
     }
     paths.update(root.glob("*.py"))
+    for actor in d["actors"]:
+        if "flow" in actor:
+            paths.update(flow_inputs(root, actor))
+    paths.update(root / a["matte_file"] for a in d["actors"] if a.get("matte_file"))
     paths.update(root / s["image"] for s in d["timeline"]["shots"])
+    paths.update(
+        root / e["file"] for e in d["timeline"]["bank"].values() if "file" in e
+    )
+    paths.update(
+        root / a["motion_file"] for a in d["actors"] if a.get("driver") == "plate"
+    )
     paths.update(
         root / f
         for a in d["actors"]
         for f in a["sources"] + a.get("intervals", [])
         if f.endswith((".npz", ".npy"))
     )
-    paths.update(root / f for f in d.get("dependencies", []))
+    paths.update(root / f for f in d.get("dependencies", []) if f != "MotionPlan.json")
+    # Clearing preview-only flags must not invalidate unchanged creative inputs.
+    plan = {k: v for k, v in d.items() if k not in ("render_ready", "blockers")}
+    skill = Path(__file__).resolve().parents[1]
+    runtime = set((skill / "scripts").rglob("*.py"))
+    runtime.update((skill / "assets/motion").glob("*.json"))
+    project = [(str(p.relative_to(root)), digest(p)) for p in sorted(paths)]
+    library = [(str(p.relative_to(skill)), digest(p)) for p in sorted(runtime)]
     return hashlib.sha256(
-        json.dumps(
-            [(str(p.relative_to(root)), digest(p)) for p in sorted(paths)]
-        ).encode()
+        json.dumps([plan, project, library], sort_keys=True).encode()
     ).hexdigest()
 
 
@@ -95,7 +111,9 @@ def verify(root, d, stage, key, objects):
 
 
 def before(root, d, stage):
+    need(d == read(root / "MotionPlan.json"), "Reload changed MotionPlan.json")
     objects = story(root, d)
+    ready(root, d, stage)
     key = fingerprint(root, d)
     print("Plan SHA256", key, flush=True)
     verify(root, d, "plan", key, objects)
@@ -105,12 +123,13 @@ def before(root, d, stage):
         rec = read(root / (prev + ".render.json"))
         film = Path(rec["file"])
         need(rec["inputs"] == key and rec["sha256"] == digest(film), "Stale " + prev)
+        verify_probes(d["actors"], rec.get("probes", {}))
         verify(root, d, prev, rec["sha256"], objects)
     return key
 
 
-def record(root, stage, out, key):
-    data = dict(inputs=key, file=str(out), sha256=digest(out))
+def record(root, stage, out, key, probes=None):
+    data = dict(inputs=key, file=str(out), sha256=digest(out), probes=probes or {})
     (root / (stage + ".render.json")).write_text(json.dumps(data, indent=2))
     print(stage, data["sha256"])
 
@@ -156,7 +175,7 @@ def finish(root):
             "--seconds",
             str(d["timeline"]["duration"]),
             "--size",
-            d["size"],
+            size_arg(d["size"]),
         ]
         + (["--silent"] if d.get("silent") else []),
         check=True,

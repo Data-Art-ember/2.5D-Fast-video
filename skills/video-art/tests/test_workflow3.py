@@ -9,7 +9,8 @@ sys.path.insert(0, str(S))
 from preflight import check
 from review_gate import before, finish, record, fingerprint
 from pose_input import probe
-import sana
+from inspection import build
+from media_digest import digest
 
 
 def save(root, name, data):
@@ -61,6 +62,7 @@ def prepare(root, mode="auto"):
         ),
     )
     save(root, "MotionPlan.json", d)
+    (root / "Doi-chieu.html").write_text(build(root))
     return d
 
 
@@ -113,8 +115,8 @@ def test_full(tmp_path):
             ],
             check=True,
         )
-        review(tmp_path, stage, sana.digest(out))
-    save(tmp_path, "Observed.json", dict(sha256=sana.digest(out), fps=4, events={}))
+        review(tmp_path, stage, digest(out))
+    save(tmp_path, "Observed.json", dict(sha256=digest(out), fps=4, events={}))
     from screen import screen
 
     screen(tmp_path)
@@ -157,26 +159,6 @@ def test_ablation():
     probe(lambda t, p: np.full((4, 4), p["p"]["ankle"]), [actor])
 
 
-def test_remote_missing(monkeypatch, tmp_path):
-    calls = []
-
-    def offline(prompt):
-        calls.append(prompt)
-        raise TimeoutError()
-
-    monkeypatch.setattr(sana, "generate", offline)
-    with pytest.raises(RuntimeError):
-        sana.resolve(
-            tmp_path,
-            {
-                "actors": [
-                    dict(sources=[], sana_prompt="Bird landing by a lake side view")
-                ]
-            },
-        )
-    assert len(calls) == 1
-
-
 def test_no_plan(tmp_path):
     (tmp_path / "scene.py").write_text("raise AssertionError")
     r = subprocess.run(
@@ -212,7 +194,7 @@ def test_director_motion_stop(tmp_path):
     file = tmp_path / "mock.mp4"
     file.write_bytes(b"test file")
     record(tmp_path, "motion", file, key)
-    review(tmp_path, "motion", sana.digest(file))
+    review(tmp_path, "motion", digest(file))
     with pytest.raises((KeyError, ValueError)):
         before(tmp_path, d, "art")
 
@@ -288,6 +270,7 @@ def test_real_gait_render(tmp_path):
     (tmp_path / "scene.py").write_text(
         "from PIL import Image\ndef frame(t,poses): return Image.new('RGB',(32,32),(12,int(128+100*poses['cloud']['ankle']),100))"
     )
+    (tmp_path / "Doi-chieu.html").write_text(build(tmp_path))
     review(tmp_path, "plan", fingerprint(tmp_path, d))
     subprocess.run(
         [

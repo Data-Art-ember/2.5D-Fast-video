@@ -19,14 +19,14 @@ Nhịp tính từ pha chân trong mã dựng, cùng giây ở hai bản. Áo xan
 1. Chọn từng phong cách theo [gallery.md](gallery.md). Chạy `python S/scripts/preflight.py --show night` với S là thư mục skill. Mở bằng công cụ xem ảnh **từng đường dẫn trả về**, kể cả private nếu có. Ghi nhận xét cụ thể từng ảnh với tên tệp trong MotionPlan.json. Đem một nhận xét về khoảng trống, tỷ lệ người và nguồn sáng vào ArtDirection.md. Kiểm lại tranh tạo ra bên cạnh các ảnh đã chọn.
 2. Sau kiểm kê và Prompt.md, agent tự lập MotionPlan.json trong thư mục dự án P. Mỗi người một ID theo cảnh, có hành động, điểm tiếp xúc, nguồn khớp. Không để người dùng tự điền. Chọn mẫu theo việc cần làm. Trước khi dùng mẫu thay thế, thử thư viện, kiểm tra môi trường và tìm clip phù hợp nếu tư thế thiếu. Đừng chờ người dùng nhắc đến MoCap. Nếu không dùng được, nêu cụ thể nguyên nhân, cách thay và kiểm thử. Không tự nhận đã chạy model khi chỉ dùng mẫu lưu.
 3. Sau bản thử, xuất pha bước thật từ chính hàm dựng cho từng khoảng đi liên tục. Tên tệp tương đối với P. Tách khoảng nghỉ có chủ ý. Báo động nếu tốc độ lệch trên 25% trung vị, đây là ngưỡng rà soát. Với thay đổi có chủ đích, ghi mốc và lý do trong intentional_change. Cảnh ngắn dưới nửa giây cần ghép thêm mẫu đệm của cùng bước cho phép đo. Với các vai đứng yên có lý do, ghi fallback và test.
-4. Chạy `python S/scripts/preflight.py P` trước khi dựng đầy đủ, kể cả khi dùng bộ dựng riêng. scripts/render.py gọi cùng kiểm tra khi gặp Prompt.md hoặc MotionPlan.json. Dự án Python cũ thiếu cả hai tệp chỉ nhận cảnh báo. Kiểm tra này không đọc được ý định hay tự xác minh ảnh đã được xem. Không dùng tên tệp hoặc một ghi chú chung để thay cho nhận xét.
+4. Chạy `python S/scripts/preflight.py P` trước khi dựng đầy đủ, kể cả khi dùng bộ dựng riêng. scripts/render.py gọi cùng kiểm tra khi gặp Prompt.md hoặc MotionPlan.json. Chỉ dùng --legacy cho dự án trước Workflow 3. Kiểm tra này không đọc được ý định hay tự xác minh ảnh đã được xem. Không dùng tên tệp hoặc một ghi chú chung để thay cho nhận xét.
 5. So bản toàn và bản cận ở các mốc 0–2 s, 2–4 s, lúc đổi động tác và cuối từng cảnh. Đo vị trí thân trên MP4 thật đối chiếu pha chân. Phân biệt giảm kích thước do phối cảnh với giảm nhịp. Kiểm mốc thời gian bằng ffprobe. Xem ở 1× nếu có thể. Giải mã có hẹn giờ hoặc xem ảnh trích phải báo đúng phương pháp. Tự sửa lỗi thấy được rồi chạy lại.
 
-Ví dụ tối thiểu theo hướng riêng. Với hướng có ảnh, thay custom bằng night, wide hoặc close và dùng mỗi tên tệp làm khóa, nhận xét làm giá trị. Nhiều phong cách đặt trong cùng styles. Với cảnh vắng người dùng actors rỗng và empty_cast_reason ở cấp gốc.
+Ví dụ rút gọn V8 cho dự án cũ. Với Workflow 3 xem [cách chọn một nguồn chính](hoi-an-motion.md) và [hồ sơ hiện tại](workflow3.md). Với hướng có ảnh, thay custom bằng night, wide hoặc close và dùng mỗi tên tệp làm khóa, nhận xét làm giá trị. Nhiều phong cách đặt trong cùng styles. Với cảnh vắng người dùng actors rỗng và empty_cast_reason ở cấp gốc.
 
 ```json
 {"fps":24,"styles":{"custom":{"intent":"Theo ảnh gốc, giữ mặt hồ tối dưới hiên."}},
- "actors":[{"id":"hall-A","action":"Đi dọc hiên, nâng đèn khi qua cột","contacts":"Gót trên gạch, quai ở tay trái","walking":true,"sources":["adult","lamp"],"intervals":["hall-A.npy"]}]}
+ "actors":[{"id":"hall-A","action":"Đi dọc hiên, nâng đèn khi qua cột","contacts":"Gót trên gạch, quai ở tay trái","walking":true,"sources":["hall-combined.npz"],"intervals":["hall-A.npy"]}]}
 ```
 
 ## Dùng thư viện

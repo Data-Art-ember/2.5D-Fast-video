@@ -1,0 +1,39 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đối chiếu chuyển động</title>
+<style>
+*{box-sizing:border-box}body{background:#0b171e;color:#f5ead5;font:16px/1.5 system-ui;margin:2vw auto;width:94%;max-width:1540px}h1{font:normal 32px Georgia;margin:10px 0}button,select{font:inherit;color:inherit;background:#172c35;border:1px solid #375059;padding:6px 10px;border-radius:5px;cursor:pointer}button[aria-pressed=true],button:hover{color:#101b22;background:#f0cc88}nav{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}main{display:grid;grid-template-columns:2.2fr 1fr;gap:20px}#frame{position:relative}img{display:block;width:100%}#mark{position:absolute;border:2px solid #ffeb8b;outline:1px solid #18303a;box-shadow:0 0 0 9999px #0004;pointer-events:none}#frame{overflow:hidden;cursor:crosshair}#mesh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fffa 1px,transparent 1px),linear-gradient(#fffa 1px,transparent 1px);background-size:33.333% 33.333%}#list{max-height:65vh;overflow:auto}#list button{display:block;width:100%;text-align:left;margin:5px 0;font-size:14px}small,a{color:#afc7cf}b{color:#ffd997}p{margin:8px 0}#notes{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#notes small{background:#172c35;padding:6px}#mesh[hidden],#notes[hidden]{display:none}@media(max-width:850px){main{display:block}#list{max-height:38vh}}
+</style>
+<h1>Đối chiếu chuyển động</h1><small>Bước 3 và 4　·　Chọn mã bên phải hoặc bấm vào tranh. Bấm lại để đổi lớp tại cùng điểm.</small>
+<nav id="shots"></nav><main><section><p id="title"></p><div id="frame"><img id="plate" alt="Tranh đã duyệt"><div id="mesh" hidden></div><svg style="pointer-events:none;position:absolute;inset:0;width:100%;height:100%" viewBox="0 0 1000 562.5" preserveAspectRatio="none"><defs><marker id="tip" markerWidth="5" markerHeight="5" refX="4" refY="2" orient="auto"><path d="M0 0 L4 2 L0 4Z" fill="#ffdc65"/></marker></defs><polyline id="route" fill="none" stroke="#ffdc65" stroke-width="2" marker-end="url(#tip)"/></svg><div id="mark"></div></div>
+<label><input type="checkbox" id="toggle"> Lưới 3×3</label>　<a id="original" target="_blank">Ảnh gốc</a>　<small>Giây tính từ đầu cảnh · Đơn vị theo Prompt.md</small><div id="notes" hidden></div><article id="detail"></article></section>
+<aside><select id="filter"><option value="">Tất cả</option><option value="human">Người</option><option value="detail">Chi tiết động</option><option value="fixed">Mốc tĩnh</option></select><p id="count"></p><div id="list"></div></aside></main>
+<script>
+const [data,titles,grid,shots]=DATASET;
+const $=id=>document.getElementById(id);
+let shot,group,active;
+function pick(i){
+ $('mark').hidden=false;active=i;let [k,s,h,[x,y,r,d],label,action,time,test,source,route]=group[i];
+ $('route').setAttribute('points',route.map(([a,b])=>[a*1000,b*562.5].join(',')).join(' '));
+ Object.assign($('mark').style,{left:x*100+'%',top:y*100+'%',width:(r-x)*100+'%',height:(d-y)*100+'%'});
+ const esc=x=>{let e=document.createElement('span');e.textContent=x;return e.innerHTML};
+ [k,label,action,time,test,source]=[k,label,action,time,test,source].map(esc);
+ $('detail').innerHTML='<p><b>'+k+'</b>　'+label+'</p><p>'+time+'　·　'+action+'</p><p>'+test+'</p><small>'+source+'</small>';
+ [...$('list').children].forEach((v,j)=>v.setAttribute('aria-pressed',i===j));
+}
+function show(n){
+ shot=n;const code=shots[n].id;
+ $('title').textContent=code+'　'+titles[n].join('　·　');
+ $('original').href=$('plate').src=shots[n].image;
+ [...$('shots').children].forEach((v,j)=>v.setAttribute('aria-pressed',n===j));
+ $('notes').innerHTML='';for(let x of grid[n]){let tag=document.createElement('small');tag.textContent=x;$('notes').append(tag)};
+ group=data.filter(a=>a[1]===code&&(!$('filter').value||a[2]===$('filter').value));
+ $('count').textContent=group.length+' mã đang hiển thị';
+ $('list').replaceChildren(...group.map(([k,s,h,b,l],j)=>{let v=document.createElement('button');v.textContent=k+' · '+l;v.onclick=()=>pick(j);return v}));
+ $('list').scrollTop=0;if(group.length)pick(0);else{$('detail').textContent='Không có mã loại này';$('mark').hidden=true;$('route').removeAttribute('points')}
+}
+titles.forEach((t,n)=>{let v=document.createElement('button');v.textContent=shots[n].id;v.onclick=()=>show(n);$('shots').append(v)});
+$('toggle').onchange=e=>$('mesh').hidden=$('notes').hidden=!e.target.checked;
+$('filter').onchange=()=>show(shot);
+$('frame').onclick=e=>{let b=$('frame').getBoundingClientRect(),u=(e.clientX-b.left)/b.width,v=(e.clientY-b.top)/b.height;
+let hits=group.map((a,i)=>{let [x,y,r,d]=a[3];return [i,u>=x&&u<=r&&v>=y&&v<=d?(r-x)*(d-y):0]}).filter(a=>a[1]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);if(hits.length){pick(hits[(hits.indexOf(active)+1)%hits.length]);$('list').children[active].scrollIntoView({block:'nearest'})}};
+show(Math.max(0,shots.findIndex(s=>s.id===decodeURIComponent(location.hash.slice(1)))))
+</script></html>
