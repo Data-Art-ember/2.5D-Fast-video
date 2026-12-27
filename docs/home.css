@@ -182,3 +182,11 @@ blockquote{color:#d6d5c9;font:400 16px/1.7 "Be Vietnam Pro",sans-serif;letter-sp
 .module-grid code{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 @media(max-width:1020px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:570px){.module-grid{grid-template-columns:1fr;gap:6px}.module-grid img{width:80px}.module-grid a{min-height:58px}}
+/* The first technique opens with its layer control in view. */
+#techniques{margin-top:clamp(54px,7.8vw,135px);padding-top:0}
+#tools-title{font-size:clamp(36px,3.65vw,62px);margin-bottom:clamp(16px,3svh,28px)}
+.demonstration{width:100%;max-width:clamp(320px,calc((100svh - 300px)*1.29),660px);top:calc(var(--nav) + 20px)}
+@media(min-width:931px){
+ .lab{grid-template-columns:minmax(0,min(51%,clamp(320px,calc((100svh - 300px)*1.29),660px))) minmax(0,1fr);gap:clamp(36px,6vw,100px)}
+ #techniques{max-width:clamp(1000px,calc(100svh * 1.8),1520px)}
+}

@@ -18,15 +18,13 @@ body[data-film] main{max-width:1270px}
 .loop-control[aria-pressed=true]::before{border:5px solid transparent;border-left:8px solid currentColor;height:0;width:0}
 .reveal{display:none}
 h1{font-size:clamp(55px,5.7vw,96px);line-height:1.04;letter-spacing:-.035em;margin:21px 0 4px}
-.film-label{font-size:clamp(18px,1.55vw,24px);color:#e0cba7;font:italic clamp(20px,1.7vw,27px)/1.35 var(--display)}
+.film-label{color:#e0cba7;font:italic clamp(20px,1.7vw,27px)/1.35 var(--display)}
 article p{font-size:clamp(16px,1.19vw,19px);line-height:1.81;max-width:46em;color:#ccccC4}
 .lead{margin:13px 0 28px;max-width:48em}
 .film{aspect-ratio:var(--ratio);object-fit:contain;background:#080907;max-height:calc(100svh - var(--nav) - 56px);border-radius:9px}
 .picture{position:relative;min-width:0}
 .cue-label{margin:22px 0 11px;color:var(--muted);font-size:14px}
-.chapters{display:grid;gap:16px 14px;grid-template-columns:repeat(var(--count),minmax(0,1fr))}
-.long{grid-template-columns:repeat(4,minmax(0,1fr))}
-.chapters[style="--count:6"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chapters{display:grid}
 .chapters button{text-align:left;min-width:0;align-self:start;line-height:1.48;font-size:14px}
 .strip{display:block;position:relative;aspect-ratio:1.78;overflow:hidden;border-radius:5px;background:#21221f;margin-bottom:9px}
 .strip img{height:100%;object-fit:cover;transition:transform .5s}
@@ -39,11 +37,9 @@ article p{font-size:clamp(16px,1.19vw,19px);line-height:1.81;max-width:46em;colo
 .study,.chapter{margin-top:clamp(62px,6.5vw,104px)}
 #craft{margin-top:clamp(76px,8vw,126px)}
 .chapter h2,.study h3{font-size:clamp(37px,3.35vw,58px);line-height:1.16;letter-spacing:-.024em;margin-bottom:16px}
-.study .view{margin-top:25px}
 .study figcaption,.credit{padding-top:13px;line-height:1.7;font-size:14px;color:var(--muted)}
 .study video.loop,.study img,.stage{border-radius:8px;background:#080a09}
 .study video.loop{aspect-ratio:var(--r,1.777);object-fit:contain}
-.study .fit{margin:0}
 .study .gust{overflow:visible}
 .study .gust b{padding-bottom:12px}
 .study .gold,.study .ink{color:var(--gold)}
@@ -79,11 +75,9 @@ article p{font-size:clamp(16px,1.19vw,19px);line-height:1.81;max-width:46em;colo
  .kicker,.index-label,.lab-caption{font-size:11px}
  .lead{margin:11px 0 20px}
  article p{font-size:15.5px;line-height:1.76}
- .chapters,.chapters[style="--count:6"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 12px}
  .chapters button,.tally,.study figcaption,.credit{font-size:13px}
  .strip{margin-bottom:6px}
  .strip time{font-size:11px}
- .study .view{margin-top:18px}
  .gust li{grid-template-columns:1fr auto;gap:0 12px}
  .gust svg{grid-column:1/-1;grid-row:2;height:44px}
  .study .gust b{padding:0}
@@ -113,3 +107,118 @@ body[data-film] footer{background:#191b19}
 .film[controls]{cursor:pointer}
 @media(max-width:940px),(orientation:landscape) and (max-height:510px){.picture{position:relative;top:auto}}
 @media(max-width:540px){.start-film svg{width:19px;height:19px;padding:18px 16px 18px 20px}}
+/* A section keeps its picture and controls together at laptop heights. */
+@media(min-width:901px){
+ body[data-film] main{max-width:1360px}
+ .journal{grid-template-columns:minmax(176px,20%) minmax(0,1fr);gap:clamp(26px,4vw,66px);padding-top:26px}
+ .trail{margin-bottom:clamp(17px,4svh,38px)}
+ #contents a{font-size:clamp(14px,1.07vw,17px);padding-block:clamp(5px,1svh,9px)}
+ .loop-control{margin-top:12px}
+}
+@media(min-width:740px){
+ article p{font-size:clamp(15px,1.14vw,18px);line-height:1.65}
+ .study,#craft{
+   display:grid;grid-template-columns:minmax(0,36fr) minmax(0,59fr);
+   grid-template-rows:auto 1fr;column-gap:clamp(24px,3vw,54px);align-items:start;
+   margin-top:clamp(76px,14svh,150px)
+ }
+ .study .view,#craft .lab{grid-column:2;grid-row:1/-1;margin-top:0;min-width:0}
+ .study .jump{justify-self:start;align-self:start;margin-top:12px}
+ .chapter h2,.study h3{font-size:clamp(32px,2.8vw,48px);margin-bottom:15px;line-height:1.12}
+ #craft{grid-template-columns:minmax(0,43fr) minmax(0,53fr);grid-template-rows:auto auto 1fr}
+ .study figure{max-width:max(300px,calc((100svh - var(--nav) - 163px) * var(--r,1.777)));margin-inline:auto}
+ .study .look{max-width:max(300px,calc((100svh - var(--nav) - 215px) * var(--r)))}
+ .study figcaption{padding-top:11px;font-size:13px;line-height:1.55}
+ .study .gust{max-width:100%}
+ .gust li{grid-template-columns:minmax(0,8em) 1fr 4.3em;gap:10px}
+ .gust svg{height:min(11svh,92px)}
+ .tally{font-size:14px}
+ .tally th,.tally td{padding-block:6px}
+ .synopsis{
+   display:grid;align-items:start;column-gap:clamp(20px,2.2vw,35px);
+   grid-template-columns:minmax(0,1fr) clamp(195px,18vw,280px);
+   grid-template-areas:"intro intro" "title label" "lead lead" "movie jump" "movie scenes" "related related";
+   grid-template-rows:auto auto auto auto 1fr auto
+ }
+ .kicker{grid-area:intro}
+ h1{grid-area:title;font-size:clamp(39px,min(4.15vw,7.45svh),76px);margin:14px 0 0}
+ .film-label{grid-area:label;text-align:right;align-self:center;font-size:clamp(18px,1.4vw,22px);line-height:1.18}
+ .lead{grid-area:lead;max-width:none;margin:8px 0 20px}
+ .picture{grid-area:movie;align-self:start}
+ .film{max-height:max(220px,calc(100svh - var(--nav) - 241px))}
+ .cue-label{grid-area:jump;margin:0 0 10px}
+ .chapters{grid-area:scenes;grid-template-columns:1fr;gap:clamp(9px,1.6svh,16px)}
+ .chapters button{display:flex;align-items:center;gap:12px;font-size:clamp(13px,1vw,16px);line-height:1.4}
+ .chapters .strip{flex:none;width:clamp(64px,min(8vw,14svh),115px);margin:0}
+ .strip time{bottom:3px;left:3px;color:white;font-size:11px;padding:1px 4px}
+ .chapters.long{gap:clamp(5px,1svh,10px)}
+ .long .strip{width:clamp(54px,8.3svh,82px)}
+ .long button{font-size:clamp(13px,.98vw,15px)}
+ .synopsis>.more{grid-area:related;justify-self:start;margin-top:12px}
+}
+@media(min-width:740px) and (max-height:700px){
+ .journal{padding-top:17px}
+ h1{margin-top:8px}
+ .chapter h2,.study h3{font-size:clamp(30px,2.55vw,37px);margin-bottom:12px}
+ article p{font-size:15px;line-height:1.55}
+ .lead{margin:6px 0 15px}
+ .tally{font-size:13px}
+ .tally th,.tally td{padding-block:3px}
+ .film{max-height:max(200px,calc(100svh - var(--nav) - 206px))}
+ .chapters.long{gap:4px}
+ .chapters.long button{font-size:13px}
+}
+
+@media(min-width:740px) and (max-width:1080px){
+ .study{grid-template-columns:minmax(0,39fr) minmax(0,58fr)}
+ .chapter h2,.study h3{font-size:30px}
+ .tally{font-size:13px}
+ .tally th,.tally td{padding-block:3px}
+ .chapters button{gap:8px;font-size:13px}
+ .chapters .strip{width:62px}
+ .long .strip{width:54px}
+ .synopsis{column-gap:18px;grid-template-columns:minmax(0,1fr) 184px}
+ .lead{font-size:15px;margin-block:6px 14px}
+ .gust li{font-size:13px;grid-template-columns:6.5em 1fr 4em}
+}
+@media(max-width:739px){
+ /* On narrow screens keep each demonstration directly under its title. */
+ .study,#craft,.synopsis{display:flex;flex-direction:column}
+ .study .say{display:contents}
+ .study h3,#craft h2{order:-2;font-size:clamp(29px,6.3vw,37px);margin-bottom:14px}
+ .study .view,#craft .lab{order:-1;margin:0 0 18px}
+ .study .jump,.synopsis .more{align-self:flex-start}
+ .study .more{margin-top:10px}
+ .synopsis .lead{order:1;margin:17px 0 0}
+ .film-label{margin-bottom:14px}
+ h1{font-size:clamp(36px,9vw,50px);margin:12px 0 1px}
+ .cue-label{margin:14px 0 8px}
+ .chapters{grid-template-columns:1fr 1fr;gap:8px 14px}
+ .long .strip{width:54px}
+ .chapters button{display:flex;align-items:center;gap:7px;font-size:13px;min-height:42px;line-height:1.35}
+ .strip{flex:none;width:clamp(52px,15vw,85px);margin:0;aspect-ratio:1.4}
+ .strip time{bottom:2px;left:2px;padding:0 4px;font-size:11px}
+ .film{max-height:max(178px,calc(100svh - 482px))}
+ .study figure,.lab{width:min(100%,max(312px,calc((100svh - 400px) * var(--r,1.55))));align-self:center}
+ .study figure{margin-inline:auto}
+ .study .loop{max-height:max(170px,calc(100svh - 363px))}
+ #craft .layers{max-width:max(310px,calc((100svh - 452px)*1.53))}
+}
+
+
+@media(min-width:740px) and (max-height:590px){
+ .study .jump,.synopsis>.more{margin-top:3px}
+ .synopsis:has(.long) .lead{margin:10px 0 0}
+ .synopsis:has(.long){grid-template-areas:"intro intro" "title label" "movie jump" "movie scenes" "lead scenes" "related related"}
+ .synopsis:has(.long) :is(.picture,.cue-label){margin-top:12px}
+}
+@media(max-width:739px) and (max-height:820px){
+ .synopsis:has(.long) .film{max-height:max(160px,calc(100svh - 530px))}
+ .chapters.long{row-gap:5px}
+}
+@media(max-width:739px) and (max-height:700px){
+ .journal{gap:16px}
+ .synopsis .film-label{order:1;margin:14px 0 0}
+ h1{font-size:32px;margin:8px 0 10px}
+ .cue-label{margin-block:9px 5px}
+}

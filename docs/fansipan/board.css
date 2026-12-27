@@ -16,3 +16,25 @@ body:not(.film) #controls button:disabled{opacity:.55}
 body:not(.film) :is(small,footer){color:#babbb4}
 body.film .backbar{display:none}
 @media(max-width:600px){.backbar{font-size:13px}.backbar a{min-height:40px}#controls button{font-size:13px}#controls .range{max-width:100%}}
+/* Leave room below the image for the path preview and edit controls. */
+@media(min-width:776px){
+ body:not(.film) main{max-width:clamp(740px,calc((100svh - 195px)*2.27),1480px);padding-top:1.4svh}
+ .backbar{margin-bottom:5px}
+ body:not(.film) h1{font-size:clamp(30px,4.8svh,52px);margin:0}
+ nav{margin:12px 0}
+ #controls{margin-top:12px;gap:10px}
+ #controls button{font-size:14px}
+ #controls input{width:clamp(130px,16vw,280px)}
+}
+@media(max-width:775px){
+ body:not(.film) main{padding-top:8px}
+ .backbar{margin-bottom:3px}
+ body:not(.film) h1{margin:0;font-size:27px}
+ body:not(.film) nav{gap:6px;margin:10px 0}
+ body:not(.film) aside{padding:12px;gap:7px}
+ body:not(.film) h2{font-size:21px}
+ #list{grid-template-columns:1fr 1fr;gap:6px}
+ .choice{font-size:14px;padding:7px}
+ #controls{margin-top:10px}
+ #controls input{max-width:43vw}
+}

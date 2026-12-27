@@ -48,3 +48,25 @@
 .layer-keys [aria-pressed=false]{color:#a2afa6}
 .spread>div:has(img:first-child[hidden]){background:#22383180}
 @media(max-width:600px){.layer-keys{margin-inline:15px;gap:2px 13px}.layer-keys button{font-size:13px}}
+@media(min-width:740px){
+ .lab-caption{font-size:11px;padding:15px 18px 12px}
+ .rail{font-size:13px;padding:10px 18px 0;gap:11px}
+ .rail>span{max-width:31%}
+ .rail>span:last-child{text-align:right}
+ .lab figcaption{margin:6px 18px 15px;line-height:1.55;font-size:13px}
+ .layer-keys{margin:3px 16px 0;gap:0 10px}
+ .layer-keys button{font-size:13px}
+ .lab .jump{font-size:13px;margin:3px 18px 0}
+ .compare{gap:8px;font-size:13px}
+ .compare button{padding:5px 12px;min-height:36px}
+ .controls{gap:5px;font-size:13px}
+ .controls .pause{min-width:67px}
+ .lab.layers{width:min(100%,max(300px,calc((100svh - var(--nav) - 271px) * 1.53)));justify-self:center}
+}
+@media(min-width:740px) and (max-height:640px){
+ .lab .layer-keys button{min-height:31px}
+ .lab figcaption{margin-block:4px 10px;line-height:1.45}
+ .lab .rail{padding-top:5px}
+ .lab-caption{padding-block:11px 9px}
+ .lab.timeline{width:min(100%,max(300px,calc((100svh - var(--nav) - 246px)*1.77)));justify-self:center}
+}
