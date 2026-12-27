@@ -1,6 +1,6 @@
 # Credits and scope
 
-The code, skill instructions and field notes in this repository are released under the [MIT License](LICENSE). That licence does not cover the films, posters and drawings in `docs/media`, `docs/stills`, `docs/studies`, `docs/previews`, `docs/fansipan` and `docs/drawings`, or any photograph they were made from.
+The code, skill instructions and field notes in this repository are released under the [MIT License](LICENSE). The films and artwork in `docs/media`, `docs/stills`, `docs/studies`, `docs/previews`, `docs/fansipan`, `docs/boards` and `docs/drawings` are outside that licence, as are the photographs used to make them.
 
 ## Films
 

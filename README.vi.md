@@ -10,6 +10,8 @@ Dựng phim từ một bức ảnh và lời mô tả của bạn. Xem trọn t�
 
 [Quy trình](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#workflow) · [Kỹ thuật](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#techniques) · [Cài đặt](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#install)
 
+[Thử kịch bản tương tác](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#storyboards). Kéo mũi tên trên cầu đá rồi mở từng cảnh trong [Fansipan](https://data-art-ember.github.io/2.5D-Fast-video/films/fansipan.html?lang=vi#storyboard) hoặc [Tà Xùa](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=vi#storyboard). Bạn có thể tải bản chỉnh dưới dạng JSON để gửi lại cho trợ lý. Phim đã đăng vẫn giữ nguyên.
+
 **[Phương án B mặc định](skills/video-art/references/composite-b.md)** dựng cảnh lai bằng code từ ảnh. Nền xa dùng các lớp 2,5D. Chi tiết gần dùng khối 3D khi cần đổi góc, đổ bóng hoặc che khuất. Chỉ người nhìn rõ và có chuyển động mới dùng phần hình đã tách từ Flow. Ưu tiên clip đã có. Người xa dùng GNM hoặc code, người tĩnh giữ trong ảnh. [Vật liệu Matsynth và khối 3D](skills/video-art/references/matsynth.md).
 
 **[Auto · Chân Trời V2](skills/video-art/references/ta-xua.md)** cho phép giao một lần để agent tự dựng và kiểm tra phim. Mỗi góc được xét riêng về gió, cỏ lau, mây, hơi nóng, vật liệu Matsynth và chống lặp Synth-6K B5. Mỗi vai được xét nguồn diễn, mẫu có sẵn, MoCap và GNM. Trước khi nén, bộ dựng bật và tắt từng hiệu ứng đã chọn để kiểm tra vùng ảnh có thay đổi. Agent vẫn cần xem lại chuyển động và ghi lý do loại các kỹ thuật không phù hợp.

@@ -3,8 +3,8 @@ const steps = [
    ['Bạn chọn cảm xúc, độ dài và nơi sẽ chiếu phim. Nếu chưa có ảnh, trợ lý phác từng cảnh. Chọn toàn cảnh trải ngang, góc thật xa theo phong cách Đêm tuyết hoặc cận cảnh để thấy rõ hành động.',
    'Choose a mood, duration and screen format. If you have no pictures yet, the assistant plans one for each shot. Choose a wide landscape, a distant Snow Night composition that emphasises scale, or a close-up of an action.']],
   [['Kịch bản và chuyển động','Storyboard and motion'],
-   ['Trợ lý rà ảnh theo lưới 3 × 3, đánh dấu vật đứng yên và vẽ đường đi trên kịch bản HTML. Kế hoạch 12 phần đi từ ý đồ, bố cục và phân lớp đến nhịp máy, hành động, ánh sáng, âm thanh và cách kiểm tra. Bạn cũng có thể yêu cầu chỉ viết kịch bản.',
-   'The assistant scans a 3 × 3 grid, marks fixed objects and draws paths on an HTML storyboard. A 12-part plan covers intent, composition, layers, camera moves, action, light, sound and checks. You can request the plan on its own.']],
+   ['Trợ lý vẽ đường đi trên ảnh để bạn chỉnh trước khi dựng phim. Thử kéo mũi tên trên cầu đá rồi bấm Chạy thử.',
+    'The agent maps movement on a still so you can adjust it before rendering. Drag the arrow on the bridge, then press Preview.']],
   [['Chọn kỹ thuật cho từng cảnh','Choose the tools for each shot'],
    ['Với từng góc máy, trợ lý chọn phần giữ từ ảnh, phần cần dựng khối, cách tạo chuyển động cho từng người và hiệu ứng thời tiết. Kế hoạch lưu cả lý do bỏ qua một kỹ thuật để có thể tiếp tục khi phiên làm việc bị ngắt. Một lượt kiểm tra độc lập đối chiếu kế hoạch với ảnh và các giới hạn bạn đặt ra.',
     'For each shot the assistant records which parts need geometry, how each person moves, which effects belong and why others are skipped. Work can resume from this plan. An independent review compares the plan with your images and constraints.']],
@@ -20,9 +20,15 @@ const steps = [
 ]
 const stops = {2:['Bạn duyệt tranh và phương án','Review the artwork and plan'],3:['Bạn duyệt chuyển động','Review the motion']}
 $('.steps').innerHTML=steps.map(([title,body],i)=>`<li>
-  <details name="steps" ${i===0?'open':''}>
+  <details name="steps" ${i===1?'id="storyboards" open':''}>
     <summary><small>${pad(i+1)}</small><span>${both(title)}</span></summary>
     <p>${both(body)}</p>
+    ${i===1?`<div class="board sample" data-board="fansipan"></div>
+      <div class="story-links">
+        <div>${both(['Kịch bản HTML tương tác','Interactive HTML storyboards'])}</div>
+        <a data-local href="films/fansipan.html#storyboard">Fansipan · ${both(['7 cảnh','7 scenes'])} ${icon('open')}</a>
+        <a data-local href="films/ta-xua.html#storyboard">Tà Xùa · ${both(['11 góc máy','11 shots'])} ${icon('open')}</a>
+      </div>`:''}
   </details>
   ${stops[i]?`<div class="checkpoint" hidden>${both(stops[i])}</div>`:''}
 </li>`).join('')
