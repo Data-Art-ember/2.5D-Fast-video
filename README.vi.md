@@ -2,23 +2,21 @@
 
 [English](README.md) · [**Khám phá thư viện phim**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#gallery) · [Tải skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
-Dựng phim từ một bức ảnh và lời mô tả của bạn. Xem trọn từng phim, chọn cảnh để xem lại và khám phá cách nhân vật, ánh sáng và thời tiết chuyển động.
+Dựng phim phong cảnh từ ảnh hoặc vẽ hoạt hình từ một câu chuyện. [Thử tám kiểu vẽ Pencil](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#pencil) và xem [Bơi giữa trời](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi).
 
-| [![Tà Xùa](docs/stills/ta-xua.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=vi) | [![Hội An](docs/stills/hoi-an.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=vi) | [![Mùa vàng](docs/stills/rice.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/rice.html?lang=vi) | [![Bảy lăng Huế](docs/stills/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=vi) |
+| [![Tà Xùa](docs/stills/ta-xua.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=vi) | [![Hội An](docs/stills/hoi-an.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=vi) | [![Bơi giữa trời](docs/stills/boi-giua-troi.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi) | [![Bảy lăng Huế](docs/stills/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=vi) |
 |:--:|:--:|:--:|:--:|
-| [Tà Xùa](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=vi) | [Hội An](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=vi) | [Mùa vàng](https://data-art-ember.github.io/2.5D-Fast-video/films/rice.html?lang=vi) | [Bảy lăng Huế](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=vi) |
+| [Tà Xùa](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=vi) | [Hội An](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=vi) | [Bơi giữa trời](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi) | [Bảy lăng Huế](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=vi) |
 
 [Quy trình](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#workflow) · [Kỹ thuật](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#techniques) · [Cài đặt](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#install)
 
 [Thử kịch bản tương tác](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#storyboards). Kéo mũi tên trên cầu đá rồi mở từng cảnh trong [Fansipan](https://data-art-ember.github.io/2.5D-Fast-video/films/fansipan.html?lang=vi#storyboard) hoặc [Tà Xùa](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=vi#storyboard). Bạn có thể tải bản chỉnh dưới dạng JSON để gửi lại cho trợ lý. Phim đã đăng vẫn giữ nguyên.
 
-**[Phương án B mặc định](skills/video-art/references/composite-b.md)** dựng cảnh lai bằng code từ ảnh. Nền xa dùng các lớp 2,5D. Chi tiết gần dùng khối 3D khi cần đổi góc, đổ bóng hoặc che khuất. Chỉ người nhìn rõ và có chuyển động mới dùng phần hình đã tách từ Flow. Ưu tiên clip đã có. Người xa dùng GNM hoặc code, người tĩnh giữ trong ảnh. [Vật liệu Matsynth và khối 3D](skills/video-art/references/matsynth.md).
+**[Phương án B cho phim phong cảnh](skills/video-art/references/composite-b.md)** dựng cảnh lai bằng code từ ảnh. Nền xa dùng các lớp 2,5D. Chi tiết gần dùng khối 3D khi cần đổi góc, đổ bóng hoặc che khuất. Chỉ người nhìn rõ và có chuyển động mới dùng phần hình đã tách từ Flow. Ưu tiên clip đã có. Người xa dùng GNM hoặc code, người tĩnh giữ trong ảnh. [Vật liệu Matsynth và khối 3D](skills/video-art/references/matsynth.md).
 
 **[Auto · Chân Trời V2](skills/video-art/references/ta-xua.md)** cho phép giao một lần để agent tự dựng và kiểm tra phim. Mỗi góc được xét riêng về gió, cỏ lau, mây, hơi nóng, vật liệu Matsynth và chống lặp Synth-6K B5. Mỗi vai được xét nguồn diễn, mẫu có sẵn, MoCap và GNM. Trước khi nén, bộ dựng bật và tắt từng hiệu ứng đã chọn để kiểm tra vùng ảnh có thay đổi. Agent vẫn cần xem lại chuyển động và ghi lý do loại các kỹ thuật không phù hợp.
 
 **[Kiểm chuyển động ngay trên phim](skills/video-art/references/motion-control.md)** · Auto và Director cùng đối chiếu hướng mây, độ vững của đường đá, chuyển động của nhân vật và viền ghép. Mở dải hình ở mốc cần sửa từ trang đối chiếu. Khi còn thiếu bằng chứng, agent kiểm tra lại trước khi đi tiếp. Director giữ hai lần bạn duyệt. [Xem cách chia việc với OR-Tools và kiểm lại lỗi cũ](skills/video-art/references/planning-and-regression.md). [Kết quả thử lại trên Tà Xùa và Fansipan](benchmark/motion-review.md).
-
-**[Pencil · bản thử hoạt hình nét chì](skills/video-art/references/pencil.md)** kể chuyện một chiếc máy bay giấy ở Hội An. Bạn có thể dựng lại bảy cảnh từ mã nguồn, đổi nhịp bước hay góc máy rồi đối chiếu phim với hình vẽ. Bản thử có bộ kiểm tra riêng.
 
 Khi đã có bảng kiểm kê và MotionPlan.json, agent chạy `python skills/video-art/scripts/techniques.py PROJECT --init` một lần, tự điền Techniques.json rồi tạo lại trang đối chiếu. Bỏ `--init` khi muốn tìm bước cần làm tiếp. Muốn dựng lại dự án cũ dùng phương án B, nhiều góc hoặc từ 15 giây, tạo phiên bản mới có bảng kỹ thuật. Phim đã xuất vẫn giữ nguyên. Với phim có nhiều cảnh hoặc dài từ 15 giây, agent điền thêm MotionChecks.json.
 
@@ -32,7 +30,7 @@ Khi đã có bảng kiểm kê và MotionPlan.json, agent chạy `python skills/
 
 Bạn gửi ảnh và mô tả cảnh muốn xem. Video-art hướng dẫn trợ lý AI tự viết [kế hoạch 12 tầng](skills/video-art/references/prompt-studio.md) trong `Prompt.md`, chọn công cụ chuyển động rồi dựng phim 2.5D bằng Python. Bạn nhận cả MP4 và mã nguồn để có thể chỉnh tốc độ mây mà vẫn giữ nguyên bước chân trên cầu.
 
-**Có ảnh, bạn có thể bắt đầu ngay. Chỉ có ý tưởng, bạn có thể xem tranh từng cảnh trước.** Chọn cảnh xa, đêm tuyết hoặc cận cảnh. Agent ghi rõ từng người và vật sẽ chuyển động thế nào rồi đối chiếu với phim đã xuất. [Ba hướng mỹ thuật](skills/video-art/references/art-modes.md) · [Năm mẫu tham chiếu](skills/video-art/assets/motion/README.md) · [Bài học từ sáu cảnh](skills/video-art/references/poetry.md)
+**Có ảnh, bạn có thể bắt đầu ngay. Chỉ có ý tưởng, bạn có thể xem tranh từng cảnh trước.** Chọn cảnh xa, đêm tuyết hoặc cận cảnh. Agent ghi rõ từng người và vật sẽ chuyển động thế nào rồi đối chiếu với phim đã xuất. [Chọn bố cục và chất liệu](skills/video-art/references/art-modes.md) · [Năm mẫu tham chiếu](skills/video-art/assets/motion/README.md) · [Bài học từ sáu cảnh](skills/video-art/references/poetry.md)
 
 **Làm sao để nâng đèn mà bước chân vẫn đều?** [Dưới mưa thành Huế V1–V8](skills/video-art/references/hue.md) tách nhịp tay khỏi nhịp chân. Skill có [13 khung hình minh họa](skills/video-art/references/gallery.md), ba mẫu chuyển động đã xử lý bằng GNM Body và bước kiểm tra nhịp đi trước khi dựng phim. Chỉ cần cài MediaPipe và GNM khi trích động tác mới.
 
@@ -45,6 +43,18 @@ Bạn gửi ảnh và mô tả cảnh muốn xem. Video-art hướng dẫn trợ
 [Xem số đo trước và sau tối ưu](#results) · [Khám phá từng lớp chuyển động](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#layers)
 
 Trong hình trên, bên trái là phim, bên phải là sơ đồ. Màu trắng đánh dấu phần cố định, màu vàng là chi tiết chuyển động, màu xanh chỉ hướng gió.
+
+## Pencil · Một cảnh, tám nét vẽ
+
+[![Bơi giữa trời · Hội An](docs/stills/boi-giua-troi.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi)
+
+**[Bơi giữa trời · 52 giây](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi)**. Một con cá đỏ bơi khỏi trang giấy. Theo chân cô gái qua phố Hội, kéo qua 30 khung hình khi cá quay đầu và so cú vồ của mèo ở hai bản dựng.
+
+[Chọn kiểu vẽ và sao chép lệnh](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#pencil) · [15 ảnh tham khảo](skills/video-art/references/pencil_art_direction_lookdev.md) · [Mở mã dựng cảnh](skills/video-art/assets/sky/)
+
+Pencil nằm trong video-art. Khi bạn chọn vẽ chì, trợ lý đưa tám mẫu để bạn chọn một lần. Nếu đã chỉ định kiểu vẽ hoặc muốn giao trọn phim, bạn có thể vào thẳng Auto. Với Director, bạn duyệt tranh và phương án trước, rồi duyệt chuyển động. Mọi góc máy đều phối được với nét chì. [Hướng dẫn và công cụ cần dùng](skills/video-art/references/pencil.md)
+
+> $video-art Director · Pencil 1B. Dựng 15 giây cô gái chạy bên bờ sông. Giữ chân bám mặt đường, cho tóc và cỏ lau bay cùng chiều gió.
 
 ## Cầu Vàng
 
@@ -160,7 +170,7 @@ Khi máy quay phải đi vòng quanh vật thể, hoặc cần thấy mặt khu�
 
 ## Làm phim đầu tiên
 
-Lệnh dưới cần Node.js. Lúc dựng phim cần thêm [uv](https://docs.astral.sh/uv/) và [FFmpeg](https://ffmpeg.org). Bạn cứ nhờ trợ lý AI cài giúp cũng được.
+Pencil dùng thêm hai thư viện Node.js là @napi-rs/canvas và sharp. Lệnh dưới cần Node.js. Lúc dựng phim cần thêm [uv](https://docs.astral.sh/uv/) và [FFmpeg](https://ffmpeg.org). Bạn cứ nhờ trợ lý AI cài giúp cũng được.
 
 ```sh
 npx -y skills@1.11.0 add Data-Art-ember/2.5D-Fast-video -g

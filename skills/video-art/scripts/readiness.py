@@ -93,7 +93,7 @@ def ready(root, plan, stage):
             need(a.get("joint_groups"), "Declare the visible joint_groups: " + a["id"])
         from pose_input import track
 
-        times, _ = track(root / source, a["kind"] == "animal")
+        times, _ = track(root / source, a["kind"] == "animal" or a.get("driver") == "pencil")
         need(
             (last - a["start"]) * a.get("rate", 1) <= times[-1] + 1e-9,
             f"Motion too short at {fps} fps: " + a["id"],

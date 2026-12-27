@@ -19,14 +19,26 @@ def choice(
     return "gnm_or_code" if offline else "flow_cutout"
 
 
+def is_pencil(plan):
+    return any(key.startswith("pencil-") for key in plan.get("styles", {}))
+
+
+def drawn_only(plan):
+    return plan.get("code_only", False) or (
+        is_pencil(plan) and plan.get("pencil_composite") is not True
+    )
+
+
 def route(actor, plan):
+    if actor.get("driver") == "pencil":
+        return "code"
     spec = actor.get("flow", actor)
     return choice(
         clear=spec.get("clear") is True and actor.get("clear", True) is True,
         moving=spec.get("moving") is True and actor.get("moving", True) is True,
         kind=actor["kind"],
         offline=plan.get("offline", False),
-        code_only=plan.get("code_only", False),
+        code_only=drawn_only(plan),
         has_take=bool(actor.get("motion_file") or actor.get("has_take")),
     )
 
@@ -45,14 +57,18 @@ def eligible(actor):
 
 def validate(root, plan, actor):
     """Existing explicit legacy plates still play. New B shots require isolation."""
-    if plan.get("code_only") and actor.get("driver") == "plate":
+    if drawn_only(plan) and actor.get("driver") == "plate":
         raise ValueError("Code-only plans cannot include video pixels")
+    if actor.get("driver") == "pencil":
+        if (not is_pencil(plan) or "flow" in actor
+                or actor.get("origin") == "flow" or actor.get("motion_file")):
+            raise ValueError("Pencil joints need a pencil style and a local points track")
     if "flow" in actor or actor.get("origin") == "flow":
         if not eligible(actor):
             raise ValueError(
                 "Flow requires a clearly visible moving person: " + actor["id"]
             )
-    tracked = actor.get("driver", "track") in ("track", "hybrid")
+    tracked = actor.get("driver", "track") in ("track", "hybrid", "pencil")
     if (plan.get("motion_policy") == "B" or actor.get("origin") == "flow") and actor[
         "kind"
     ] == "human":

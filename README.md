@@ -2,23 +2,21 @@
 
 [Tiếng Việt](README.vi.md) · [**Explore the film gallery**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#gallery) · [Download the skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
-Turn a picture and a short description into a film. Watch the full shorts, jump to a scene and explore the code behind the people, light and weather.
+Animate a landscape from a photograph or draw a story from scratch. [Try eight Pencil styles](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#pencil) and watch [Swimming in the Sky](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en).
 
-| [![Tà Xùa](docs/stills/ta-xua.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=en) | [![Hội An](docs/stills/hoi-an.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=en) | [![Golden Harvest](docs/stills/rice.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/rice.html?lang=en) | [![Seven Royal Tombs](docs/stills/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=en) |
+| [![Tà Xùa](docs/stills/ta-xua.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=en) | [![Hội An](docs/stills/hoi-an.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=en) | [![Swimming in the Sky](docs/stills/boi-giua-troi.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en) | [![Seven Royal Tombs](docs/stills/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=en) |
 |:--:|:--:|:--:|:--:|
-| [Tà Xùa](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=en) | [Hội An](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=en) | [Golden Harvest](https://data-art-ember.github.io/2.5D-Fast-video/films/rice.html?lang=en) | [Seven Royal Tombs](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=en) |
+| [Tà Xùa](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=en) | [Hội An](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=en) | [Swimming in the Sky](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en) | [Seven Royal Tombs](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=en) |
 
 [Process](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#workflow) · [Techniques](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#techniques) · [Get started](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#install)
 
 [Try the interactive storyboard](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#storyboards). Drag the arrow on the stone bridge, then explore all seven scenes in [Fansipan](https://data-art-ember.github.io/2.5D-Fast-video/films/fansipan.html?lang=en#storyboard) or eleven shots in [Tà Xùa](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=en#storyboard). Save your changes as JSON to share with the agent. The published films stay unchanged.
 
-**[Default method B](skills/video-art/references/composite-b.md)** builds hybrid scenes from stills in code. Keep distant scenery in 2.5D layers and use 3D geometry for nearby objects that need perspective changes, shadows or occlusion. Only clearly visible moving people use isolated Flow footage. Reuse approved takes first. Local GNM or code handles background actions. Fixed people remain in the still. [Optional Matsynth materials and 3D geometry](skills/video-art/references/matsynth.md).
+**[Method B for landscape films](skills/video-art/references/composite-b.md)** builds hybrid scenes from stills in code. Keep distant scenery in 2.5D layers and use 3D geometry for nearby objects that need perspective changes, shadows or occlusion. Only clearly visible moving people use isolated Flow footage. Reuse approved takes first. Local GNM or code handles background actions. Fixed people remain in the still. [Optional Matsynth materials and 3D geometry](skills/video-art/references/matsynth.md).
 
 **[Auto production · Chân Trời V2](skills/video-art/references/ta-xua.md)** lets you ask for a finished film without naming libraries. The agent checks each shot for shared wind, rooted reeds, floating clouds, tracked steam, Matsynth and Synth-6K B5. It checks isolated performances, saved profiles and MoCap with GNM per actor. Each effect is either tested on the actual scene or left out with a reason. The renderer compares enabled and disabled frames before encoding. Visual review still matters.
 
 **[Motion review on the encoded film](skills/video-art/references/planning-and-regression.md#english-quick-start)** · Auto and Director compare cloud direction, rigid scenery, character movement and edges against the plan. Open a flagged moment from the storyboard to see consecutive frames. Inconclusive measurements require another look. Director retains both approvals. [See the shot checks](skills/video-art/references/motion-control.md). [Tà Xùa and Fansipan test results](benchmark/motion-review.md#english).
-
-**[Pencil · 2D animation study](skills/video-art/references/pencil.md#english)** follows a paper plane through Hội An. Run the seven shots from source, change the footwork or camera, then compare the encoded frames with the drawings. This experimental renderer has its own checks.
 
 For a project with an inventory and MotionPlan.json, run `python skills/video-art/scripts/techniques.py PROJECT --init` once. The agent completes Techniques.json and rebuilds the inspection page. Run the same command without `--init` to find the next unfinished stage. For older multi-shot films, method B or films of 15 seconds or longer, prepare the effect plan in a new project version before re-rendering. Existing MP4s are unchanged. For multiple shots or at least 15 seconds, the agent also completes MotionChecks.json.
 
@@ -45,6 +43,18 @@ Share a photo and describe the moment you want to see. Video-art guides your AI 
 [See the before-and-after results](#results) · [Explore the layers](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#layers)
 
 The cover pairs the film with its motion diagram. White marks fixed areas, gold shows moving details and blue traces the wind.
+
+## Pencil · One scene, eight styles
+
+[![Swimming in the Sky · Hội An](docs/stills/boi-giua-troi.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en)
+
+**[Swimming in the Sky · 52 seconds](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en)**. A red fish swims off the page. Follow the chase through Hội An, scrub through 30 frames of the turn and compare two versions of the cat’s swipe.
+
+[Pick a style and copy a prompt](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#pencil) · [15 reference plates](skills/video-art/references/pencil_art_direction_lookdev.md) · [Explore the scene code](skills/video-art/assets/sky/)
+
+Pencil is part of video-art. Ask for a pencil film and the assistant shows you eight styles. Name one or delegate the choice to go straight into Auto. Director pauses for your approval of the artwork and plan, then the motion. Pair any medium with any framing. [Getting started and dependencies](skills/video-art/references/pencil.md#english)
+
+> $video-art Director · Pencil 1B. Draw a 15-second tracking shot of a girl running along the riverbank. Keep her shoes planted on each stride. Let her hair and the reeds catch the same breeze.
 
 ## The Golden Bridge
 
@@ -160,7 +170,7 @@ Choose Blender when the camera must circle an object or show a side the photo ne
 
 ## Make your first film
 
-You need Node.js for this command, plus [uv](https://docs.astral.sh/uv/) and [FFmpeg](https://ffmpeg.org) to make films.
+Pencil also uses the Node.js packages @napi-rs/canvas and sharp. You need Node.js for this command, plus [uv](https://docs.astral.sh/uv/) and [FFmpeg](https://ffmpeg.org) to make films.
 
 ```sh
 npx -y skills@1.11.0 add Data-Art-ember/2.5D-Fast-video -g

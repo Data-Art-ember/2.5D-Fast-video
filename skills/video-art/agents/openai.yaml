@@ -1,4 +1,4 @@
 interface:
   display_name: "Video Art"
-  short_description: "Build and check multi-shot films from stills with code"
-  default_prompt: "Use $video-art in Auto with method B. Review each shot and choose the right wind, steam, cloud, material and actor tools. Check visible contributions, then review the encoded film."
+  short_description: "Animate stills and draw films in eight Pencil styles"
+  default_prompt: "Use $video-art to make a film from a still or an idea. If I choose Pencil, show me the eight drawing styles. Plan each shot and check the motion in the encoded film."

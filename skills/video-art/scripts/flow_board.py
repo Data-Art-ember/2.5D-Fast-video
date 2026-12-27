@@ -77,6 +77,8 @@ def request(root, actor):
 
 
 def collect(root, plan, batch, seconds):
+    from videoart.casting import drawn_only
+
     require(plan.get("workflow") == 3, "Use Workflow 3")
     cells, ids = {}, set()
     inventory = None
@@ -97,7 +99,7 @@ def collect(root, plan, batch, seconds):
         )
         ids.add(name)
         require(
-            not plan.get("offline") and not plan.get("code_only"),
+            not plan.get("offline") and not drawn_only(plan),
             "Use a local performance in offline or code-only mode",
         )
         if plan.get("motion_policy") == "B" and actor.get("driver", "plate") != "plate":

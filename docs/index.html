@@ -15,7 +15,8 @@
 <link rel="preload" as="image" href="stills/panorama.jpg">
 
 <link rel="stylesheet" href="style.css?v=gallery1">
-<link rel="stylesheet" href="home.css?v=review1">
+<link rel="stylesheet" href="home.css?v=pencil1">
+<link rel="stylesheet" href="pencil.css?v=1">
 <script src="locale.js"></script>
 <link rel="stylesheet" href="boards/editor.css?v=1">
 </head>
@@ -27,7 +28,7 @@
   <div class="backdrop"><img class="current" alt="" fetchpriority="high" src="stills/panorama.jpg" width="1920" height="1080"></div>
   <div class="opening">
     <h1 id="headline"><span lang="vi">Từ ảnh tĩnh<br>đến <em>thước phim</em></span><span lang="en">From stills<br>to <em>cinema</em></span></h1>
-    <p><span lang="vi">Từ một bức ảnh và lời mô tả của bạn, video-art hướng dẫn trợ lý AI dựng cảnh bằng code, tạo chuyển động và ghép âm thanh.</span><span lang="en">Start with a picture and an idea. The open-source video-art skill guides your AI assistant through animating the scene with code and adding sound.</span></p>
+    <p><span lang="vi">Gửi một bức ảnh hoặc kể một câu chuyện. Với video-art, trợ lý AI có thể dựng phim phong cảnh hay vẽ hoạt hình bằng code, từ nét chì đầu tiên đến phần âm thanh.</span><span lang="en">Start with a picture or a story. With video-art, your AI assistant can bring a landscape to life or draw a pencil animation in code, from the first line to the final soundtrack.</span></p>
     <div class="actions">
       <button class="primary" id="watch"><svg aria-hidden="true" viewBox="0 0 16 16"><path fill="currentColor" d="M3 1 15 8 3 15Z"/></svg><span lang="vi">Xem phim</span><span lang="en">Watch film</span></button>
       <a id="explore" data-local href="films/ta-xua.html"><span lang="vi">Cách dựng phim</span><span lang="en">How it was made</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
@@ -45,6 +46,27 @@
     <div class="filters" role="group" aria-label="Filter films" data-vi="Lọc phim"></div>
   </div>
   <div id="films"></div>
+  <div id="pencil" aria-labelledby="pencil-title" role="region">
+    <h2 id="pencil-title"><span lang="vi">Một cảnh, <em>tám nét vẽ</em></span><span lang="en">One scene, <em>eight styles</em></span></h2>
+    <p><span lang="vi">Chọn một kiểu vẽ rồi đổi giữa phố và bờ sông. Cùng một chiếc áo vàng, dưới nét chì than hoặc ánh phấn trắng, sẽ kể hai câu chuyện khác nhau.</span><span lang="en">Pick a style, then switch between the street and the riverbank. Watch how charcoal and white chalk give the same yellow jacket two different stories.</span></p>
+    <div class="book">
+      <figure>
+        <img id="plate" loading="lazy" src="pencil/1A.webp" width="1064" height="599" alt="Pencil 1A">
+        <figcaption aria-live="polite"><strong id="plate-name"></strong><span id="plate-note"></span></figcaption>
+      </figure>
+      <div class="paper-options">
+        <div class="settings" role="group" aria-label="Reference scene" data-vi="Cảnh tham khảo">
+          <button data-scene="A"><span lang="vi">Phố đường tàu</span><span lang="en">Railway street</span></button>
+          <button data-scene="B"><span lang="vi">Bờ sông</span><span lang="en">Riverbank</span></button>
+        </div>
+        <div id="swatches" role="group" aria-label="Drawing style" data-vi="Trường phái vẽ"></div>
+        <div class="book-actions"><button id="copy-style"></button>
+          <a data-local href="films/boi-giua-troi.html"><span lang="vi">Xem Bơi giữa trời</span><span lang="en">Watch Swimming in the Sky</span> ↗</a>
+        </div>
+        <div id="style-feedback" role="status"></div>
+      </div>
+    </div>
+  </div>
 </section>
 <section id="workflow" class="panel" aria-labelledby="workflow-title">
   <div class="wrap split">
@@ -57,6 +79,7 @@
       <div class="mode-note" aria-live="polite"></div>
       <div class="resources">
         <a href="films/making.html" data-local><span lang="vi">Xem hậu trường Fansipan</span><span lang="en">Go behind Fansipan</span> <span>01:30</span></a>
+        <a href="#pencil"><span lang="vi">Chọn một trong 8 kiểu vẽ Pencil</span><span lang="en">Explore eight Pencil styles</span> ↗</a>
         <a href="#storyboards"><span lang="vi">Thử chỉnh chuyển động trên ảnh</span><span lang="en">Try the interactive storyboard</span> ↗</a>
       </div>
     </div>
@@ -112,7 +135,7 @@
     <h3><span lang="vi">Cài bằng dòng lệnh</span><span lang="en">Install from the terminal</span></h3>
     <div class="command"><code id="cmd">npx -y skills@1.11.0 add Data-Art-ember/2.5D-Fast-video -g</code><button id="copy"><span lang="vi">Sao chép</span><span lang="en">Copy</span></button></div>
     <span role="status" id="copied"></span>
-    <p class="small"><span lang="vi">Lệnh cài cần Node.js. Để xuất phim, bạn cần uv và FFmpeg. Nếu tải ZIP, hãy giải nén rồi đặt thư mục video-art vào thư mục skills của trợ lý.</span><span lang="en">The command uses Node.js. Rendering needs uv and FFmpeg. For a ZIP install, extract the video-art folder into your assistant’s skills directory.</span></p>
+    <p class="small"><span lang="vi">Lệnh cài cần Node.js. Để xuất phim, bạn cần uv và FFmpeg. Vẽ chì cần thêm Node.js, @napi-rs/canvas và sharp. Nếu tải ZIP, hãy giải nén rồi đặt thư mục video-art vào thư mục skills của trợ lý.</span><span lang="en">The command uses Node.js. Rendering needs uv and FFmpeg. Pencil also uses Node.js, @napi-rs/canvas and sharp. For a ZIP install, extract the video-art folder into your assistant’s skills directory.</span></p>
     <h3><span lang="vi">Gợi ý cho phim đầu tay trong Codex</span><span lang="en">A first prompt for Codex</span></h3>
     <blockquote><span lang="vi">$video-art Dựng phim 15 giây từ ảnh này. Giữ máy cố định. Gió từ sông làm rèm cửa khẽ bay, rồi cuốn hơi trà sang phải.</span><span lang="en">$video-art Make a 15-second film from this photo. Keep the camera still. A breeze from the river lifts the curtain, then carries the steam from the tea to the right.</span></blockquote>
   </div>
@@ -125,7 +148,8 @@
   <video playsinline controls preload="none"></video>
   <a data-local id="screen-more"><span lang="vi">Khám phá cách dựng phim ↗</span><span lang="en">Explore how it was made ↗</span></a>
 </dialog>
-<script src="collection.js"></script><script src="ui.js"></script><script src="home.js"></script><script src="process.js?v=review2"></script>
+<script src="collection.js?v=pencil1"></script><script src="ui.js"></script><script src="home.js?v=pencil1"></script><script src="process.js?v=pencil1"></script>
+<script src="pencil.js?v=1"></script>
 <script src="boards/fansipan.js?v=1"></script>
 <script src="boards/path.js?v=1"></script>
 <script src="boards/editor.js?v=1"></script>

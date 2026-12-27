@@ -70,7 +70,7 @@ def sample(actor, t):
         return builtin(source)(u)
     if source == "visitor":
         return builtin(source)(u, 1, actor.get("height_px", 1), actor.get("offset", 0))
-    times, points = track(source, actor["kind"] == "animal")
+    times, points = track(source, actor["kind"] == "animal" or actor.get("driver") == "pencil")
     if not -1e-9 <= u <= times[-1] + 1e-9:
         raise ValueError("Motion sample outside track time: " + actor["id"])
     return at(times, points, np.clip(u, 0, times[-1]))

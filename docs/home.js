@@ -71,7 +71,7 @@ $('#watch').onclick=()=>{
   playVideo(player)
 }
 
-const filters={all:['Tất cả','All films'],nature:['Thiên nhiên','Nature'],heritage:['Di sản','Heritage'],studio:['Hậu trường','Behind the scenes']}
+const filters={all:['Tất cả','All films'],nature:['Thiên nhiên','Nature'],heritage:['Di sản','Heritage'],pencil:['Vẽ chì','Pencil'],studio:['Hậu trường','Studio']}
 $('.filters').innerHTML=Object.entries(filters).map(([key,pair])=>
   `<button data-filter="${key}" aria-pressed="false">${both(pair)}</button>`).join('')
 $('#films').innerHTML=collection.map((f,i)=>`

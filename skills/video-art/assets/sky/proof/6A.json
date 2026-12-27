@@ -1,0 +1,10 @@
+{
+  "style": "6A",
+  "recipe": {
+    "paper": "#18212f",
+    "ink": "#e3d8c2",
+    "light": "#fff7df",
+    "accent": "#ec9646",
+    "radius": 1.2
+  }
+}

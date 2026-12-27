@@ -2,6 +2,10 @@
 
 Mỗi dự án mới hoặc khi đổi phong cách, mở lại toàn bộ nhóm liên quan bằng công cụ xem ảnh. Dùng `scripts/preflight.py --show wide`, thay wide bằng night hoặc close. Đọc cả ảnh trong references/private nếu máy có bản nghiên cứu cá nhân. Tệp riêng chỉ để phân tích. Không chép chúng sang dự án, ZIP phát hành hay GitHub. Nếu phối hai hướng thì xem cả hai nhóm. Tránh dựng lại nguyên tác. Dùng ảnh người dùng làm chuẩn khi họ đã duyệt.
 
+## Pencil · Vẽ chì
+
+Xem [tám mẫu cùng một cảnh](pencil.jpg) và [sổ mẫu đầy đủ](pencil_art_direction_lookdev.md). Với Pencil 1B, chạy python scripts/preflight.py --show pencil-1B. Nếu phối với Đêm tuyết, xem thêm nhóm night. Tham khảo [quy trình Pencil](pencil.md).
+
 ## Night · Đêm tuyết
 
 [Bốn ảnh Doubleyeah](https://x.com/doubleyeah1/status/2134308662374199798/photo/1) gợi bốn cách đặt người. Cây lớn và một bóng tối qua tường sáng. Hai tán cây mở khung quanh áo đỏ. Người dắt ngựa nhìn về một mái nhà bên hồ. Một người lớn dắt trẻ qua vũng sáng. Hãy đọc đường ngang, độ lớn của khoảng vắng, ánh sáng chạm đất và hướng đi trước khi chọn màu. Chất ảnh điện ảnh tự nhiên. Không mặc định có tuyết, đèn lồng đỏ, kiến trúc Trung Hoa hoặc mặt người chiếm kín hình.

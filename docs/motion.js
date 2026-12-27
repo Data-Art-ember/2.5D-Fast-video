@@ -61,7 +61,8 @@ function addControls(el,v,draw){
   const presets=document.createElement('div')
   presets.className='compare'
   const divider=$('input',stage)
-  const options=[[100,['Phim','Film']],[50,['Đặt cạnh nhau','Side by side']],[0,['Sơ đồ','Drawing']]]
+  const edits=parent.hasAttribute('data-edits')
+  const options=[[100,edits?['Bản mới','Revised']:['Phim','Film']],[50,['Đặt cạnh nhau','Side by side']],[0,edits?['Bản đầu','Original']:['Sơ đồ','Drawing']]]
   presets.innerHTML=options.map(([p,t])=>`<button data-split="${p}">${both(t)}</button>`).join('')
   stage.before(presets)
   const choices=$$('button',presets)
@@ -106,7 +107,8 @@ $$('.look').forEach(f=>{
   }
   function move(){
     f.style.setProperty('--x',slider.value+'%')
-    slider.setAttribute('aria-valuetext',slider.value+'% '+local(['phim','film']))
+    if(f.hasAttribute('data-edits'))$('.cut',f).hidden=['0','100'].includes(slider.value)
+    slider.setAttribute('aria-valuetext',slider.value+'% '+local(f.hasAttribute('data-edits')?['bản mới','revised']:['phim','film']))
     draw()
   }
   slider.addEventListener('input',move)

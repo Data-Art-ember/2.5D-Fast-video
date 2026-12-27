@@ -1,7 +1,7 @@
 const steps = [
   [['Ảnh và ý tưởng','Pictures and intent'],
-   ['Bạn chọn cảm xúc, độ dài và nơi sẽ chiếu phim. Nếu chưa có ảnh, trợ lý phác từng cảnh. Chọn toàn cảnh trải ngang, góc thật xa theo phong cách Đêm tuyết hoặc cận cảnh để thấy rõ hành động.',
-   'Choose a mood, duration and screen format. If you have no pictures yet, the assistant plans one for each shot. Choose a wide landscape, a distant Snow Night composition that emphasises scale, or a close-up of an action.']],
+   ['Bạn chọn cảm xúc, độ dài và nơi sẽ chiếu phim. Nếu chưa có ảnh, trợ lý phác từng cảnh. Chọn toàn cảnh trải ngang, góc thật xa theo phong cách Đêm tuyết hoặc cận cảnh để thấy rõ hành động. Với Pencil, bạn có thể phối một trong tám kiểu vẽ với bất kỳ góc máy nào.',
+   'Choose a mood, duration and screen format. If you have no pictures yet, the assistant plans one for each shot. Choose a wide landscape, a distant Snow Night composition that emphasises scale, or a close-up of an action. Pair any of these with one of the eight Pencil styles.']],
   [['Kịch bản và chuyển động','Storyboard and motion'],
    ['Trợ lý vẽ đường đi trên ảnh để bạn chỉnh trước khi dựng phim. Thử kéo mũi tên trên cầu đá rồi bấm Chạy thử.',
     'The agent maps movement on a still so you can adjust it before rendering. Drag the arrow on the bridge, then press Preview.']],

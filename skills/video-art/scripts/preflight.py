@@ -10,8 +10,14 @@ ROOT = Path(__file__).resolve().parents[1] / "references"
 
 
 def references(style):
+    if style.startswith("pencil-"):
+        from style import select
+        key = style[7:]
+        if len(key) != 2 or key[-1] not in "AB":
+            raise ValueError("Select a Pencil plate such as pencil-1B")
+        return [Path(select(key)["sample"])]
     if style not in ("night", "wide", "close", "custom"):
-        raise ValueError("Use night, wide, close or custom")
+        raise ValueError("Use night, wide, close, pencil-1A through pencil-8A (or B), or custom")
     if style == "custom":
         return []
     paths = sorted((ROOT / "frames" / style).glob("*.jpg"))
@@ -50,6 +56,12 @@ def check(folder):
             seen.add(note.strip())
         if style == "custom":
             require(notes.get("intent"), "Describe the custom direction")
+    pencil = {name for name in d["styles"] if name.startswith("pencil-")}
+    if pencil:
+        require(d.get("workflow") == 3, "Pencil films use Workflow 3")
+        for shot in d.get("timeline", {}).get("shots", []):
+            if len(pencil) > 1 or "pencil" in shot:
+                require(shot.get("pencil") in pencil, "Choose a reviewed Pencil style per shot")
     actors = d.get("actors")
     require(isinstance(actors, list), "Declare actors, [] only for an empty cast")
     if not actors:
@@ -77,7 +89,7 @@ def check(folder):
             )
         for role in sources:
             if d.get("workflow") == 3 and (
-                role == "visitor" or a.get("kind") == "animal"
+                role == "visitor" or a.get("kind") == "animal" or a.get("driver") == "pencil"
             ):
                 continue
             if role in ("adult", "child", "lamp"):

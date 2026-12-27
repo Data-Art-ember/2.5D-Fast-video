@@ -8,7 +8,11 @@ Mở từng ảnh ở cỡ gốc và khung xuất. Giữ chất liệu, khuôn m
 ## B · Chỉ có ý tưởng
 Chia thời lượng thành cảnh, ghi hình mở, hành động, hình kết và chỗ nối trong Prompt.md. Chọn một hướng chính dựa vào điều người xem cần thấy. Ghi trong ArtDirection.md bảng màu, nguồn sáng, màu tối nhất, chất liệu, kiến trúc, y phục và tỉ lệ nhân vật xuyên suốt. Viết tầng 1–5 rồi tạo từng tranh hoàn chỉnh theo tỉ lệ xuất, mỗi cảnh một tệp riêng. Không dùng bảng ghép làm nguồn. Xem các tranh cạnh nhau ở cỡ nhỏ để kiểm nhịp và độ sáng, rồi soi bàn tay, chân, vật cầm, phản chiếu và phần bị che ở 100%. Sửa tranh chưa đạt trước khi dựng. Nếu người dùng yêu cầu duyệt tranh, dừng ở đây. Sau khi chọn tranh, chuyển sang A với đúng phiên bản ảnh.
 
-## Ba hướng mỹ thuật
+## Pencil · Vẽ chì
+
+Khi người dùng chọn [Pencil](pencil.md), giới thiệu [tám trường phái](pencil.jpg) để chọn. Con số xác định chất liệu. A và B là hai bối cảnh tham khảo. Đặt góc máy độc lập với chất liệu. Ví dụ có thể giữ màu cỏ Tà Xùa, chọn chì màu số 4 và đặt người nhỏ trong khoảng rộng kiểu Đêm tuyết. Không tự thêm tuyết. Nếu người dùng đã chọn hoặc giao toàn quyền, ghi lựa chọn rồi tiếp tục. Dùng Auto hoặc Director như các phim khác.
+
+## Ba cách bố cục
 Các tỉ lệ sau là điểm thử theo chiều cao khung hình. Đổi theo độ rõ khi xem trên điện thoại. Dùng các tên tác giả để truy nguồn tham khảo, mô tả hình bằng bố cục, chất liệu và ánh sáng cụ thể. Giữ bối cảnh văn hóa của câu chuyện. Riêng hướng 1, với phim thơ Việt có thể dùng bố cục sơn thủy đời Tống, nét công bút mảnh trên lụa, các lớp màu nước trong và sắc khoáng. Dùng mái tranh, nón, bến và cây đúng vùng. Giữ bề mặt tranh liền mạch cả trên nhân vật.
 
 ### 1 · Viễn cảnh trải ngang — Hailey, SICTWen

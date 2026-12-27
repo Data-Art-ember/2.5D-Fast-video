@@ -64,6 +64,17 @@ def fingerprint(root, d):
     skill = Path(__file__).resolve().parents[1]
     runtime = set((skill / "scripts").rglob("*.py"))
     runtime.update((skill / "assets/motion").glob("*.json"))
+    from videoart.casting import is_pencil
+    if is_pencil(d):
+        from preflight import references
+        paths.update(p for p in root.rglob("*.cjs") if "node_modules" not in p.parts)
+        runtime.update((skill / "assets").rglob("*.cjs"))
+        runtime.update((skill / "assets/engine").rglob("*.py"))
+        runtime.add(skill / "scripts/pencil_worker.cjs")
+        runtime.add(skill / "references/pencil_art_direction_lookdev.md")
+        for style in d["styles"]:
+            if style.startswith("pencil-"):
+                runtime.update(references(style))
     project = [(str(p.relative_to(root)), digest(p)) for p in sorted(paths)]
     library = [(str(p.relative_to(skill)), digest(p)) for p in sorted(runtime)]
     return hashlib.sha256(

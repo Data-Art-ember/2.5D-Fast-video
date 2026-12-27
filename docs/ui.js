@@ -82,6 +82,8 @@ function swapVideo(video,src){
   if(video.getAttribute('src')===src)return
   const t=video.currentTime, playing=!video.paused&&!video.ended
   const rate=video.playbackRate
+  // A paused player with preload=none otherwise stays blank on a language change.
+  if(t>0&&!playing&&video.preload==='none')video.preload='metadata'
   video.src=src
   video.playbackRate=rate
   if(t>0)video.currentTime=t

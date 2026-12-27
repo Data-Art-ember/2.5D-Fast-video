@@ -2,10 +2,15 @@
 
 The code, skill instructions and field notes in this repository are released under the [MIT License](LICENSE). The films and artwork in `docs/media`, `docs/stills`, `docs/studies`, `docs/previews`, `docs/fansipan`, `docs/boards` and `docs/drawings` are outside that licence, as are the photographs used to make them.
 
+## Pencil studies
+
+The project owner has authorised the inclusion of 15 Antigravity reference illustrations in `skills/video-art/assets/styles`, their contact sheet and the web copies in `docs/pencil`. They are visual references with separate rights, outside the MIT code licence. The same applies to film stills in `docs/frames`. The drawings in the film were rendered from code.
+
 ## Films
 
 | Film | Source pictures |
 |---|---|
+| Bơi giữa trời · Swimming in the Sky | V2. Pencil animation in code, with an original score generated using Sound and project sound effects. Vietnamese and English end titles. The interactive comparisons include the earlier cut. |
 | Tà Xùa · A Ridge Above the Clouds | Chân Trời V2. Seven landscapes with wide extensions, animated layers and composited performances. |
 | A Day in Hội An | V18. Project artwork and performances. The soundtrack “Xin chào Việt Nam” is included with permission for this gallery. Separate permission is required for reuse. |
 | Fansipan · A Morning Above the Clouds | Seven illustrated scenes, composited performances and an original instrumental score. The 90-second making-of has separate English and Vietnamese editions. |

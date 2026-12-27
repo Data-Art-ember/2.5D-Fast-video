@@ -15,7 +15,9 @@ def actor_review(root, a, plan):
 
     advisory = route(a, plan)
     source = (a.get("sources") or [None])[0]
-    if a.get("driver") == "plate" and a.get("motion_file"):
+    if a.get("driver") == "pencil" and source:
+        actual = "Pencil 2D joints"
+    elif a.get("driver") == "plate" and a.get("motion_file"):
         actual = (
             "isolated performance"
             if a.get("plate_layout") in ("packed", "matte")
@@ -74,6 +76,11 @@ def audit(root, actors):
             counts["plate" if driver == "plate" else "missing"] += 1
             continue
         source = a["sources"][0]
+        if driver == "pencil":
+            from media_digest import digest
+            counts["pencil"] += 1
+            clocks.append((a, (digest(root / source), a.get("rate", 1), a["start"])))
+            continue
         if a["kind"] != "human" or not source.endswith(".npz"):
             if source in ("adult", "child", "visitor"):
                 rate = a.get("rate", 1)

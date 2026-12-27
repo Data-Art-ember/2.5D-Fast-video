@@ -109,7 +109,7 @@ def story(root, d):
             "Actor extent " + name,
         )
         driver = a.get("driver", "track")
-        need(driver in ("track", "hybrid", "plate"), "Unknown driver " + name)
+        need(driver in ("track", "hybrid", "plate", "pencil"), "Unknown driver " + name)
         need(type(a.get("walking")) is bool, "Declare walking " + name)
         times = a.get("probe", [])
         rate = a.get("rate", 1)
@@ -148,6 +148,15 @@ def story(root, d):
             need(complete(a.get("constraints")), "Describe manual constraints " + name)
         need(a.get("sources"), "Supply reviewed motion for " + name)
         source = a["sources"][0]
+        if driver == "pencil":
+            groups = a.get("joint_groups")
+            need(isinstance(groups, dict) and groups and isinstance(source, str) and source.endswith(".npz")
+                 and (root / source).resolve().is_relative_to(root.resolve())
+                 and not Path(source).is_absolute() and "offset" not in a,
+                 "Use a local Pencil .npz and visible joint_groups: " + name)
+            if a["walking"] and kind == "human":
+                need({"left_leg", "right_leg"} <= groups.keys() and groups["left_leg"] != groups["right_leg"],
+                     "Test both Pencil legs: " + name)
         if "offset" in a:
             need(
                 source in ("adult", "child", "visitor") and number(a["offset"]),
@@ -170,7 +179,12 @@ def story(root, d):
         if source.endswith(".npz"):
             from pose_input import track
 
-            t, _ = track(root / source, kind == "animal")
+            t, points = track(root / source, kind == "animal" or driver == "pencil")
+            if driver == "pencil":
+                need(points.shape[-1] == 2 and all(
+                    isinstance(indices, list) and indices and
+                    all(type(i) is int and 0 <= i < points.shape[1] for i in indices)
+                    for indices in groups.values()), "Invalid 2D Pencil joints: " + name)
             last = (np.ceil(a["end"] * d["fps"] - 1e-8) - 1) / d["fps"]
             need(
                 (max(last, *times) - a["start"]) * rate <= t[-1] + 1e-9,

@@ -31,7 +31,12 @@ def build(root):
         images[key] = dict(id=key, image=quote(image.relative_to(root).as_posix()))
         need(len(s['grid']) == len(set(s['grid'])) == 9, 'Need nine observations')
         grid.append(s['grid'])
-        titles.append([str(s.get('title',image.stem)), f"{s.get('start',start)}–{s['end']} s"])
+        title = str(s.get('title', image.stem))
+        media = [k for k in plan.get('styles', {}) if k.startswith('pencil-')]
+        selected = s.get('pencil') or (media[0] if len(media) == 1 else None)
+        if selected in media:
+            title += ' · Pencil ' + selected[7:]
+        titles.append([title, f"{s.get('start',start)}–{s['end']} s"])
         start=s['end']
     text = (root / 'Prompt.md').read_text()
     body = re.split(r'(?m)^## 8\b[^\n]*\n', text)[1]
@@ -58,6 +63,8 @@ def build(root):
             note=f"Flow · {spec['batch']} · ô {spec['cell']} · {status} · {note}"
         if actor.get('driver')=='plate' and actor.get('motion_file'):
             note='Hình từ clip · '+actor['motion_file']+' · '+note
+        elif actor.get('driver')=='pencil':
+            note='Pencil · Khớp 2D · '+note
         elif actor.get('driver')=='hybrid':
             note='Khớp + ràng buộc · '+actor['constraints']+' · '+note
         elif actor and not actor.get('sources') and 'flow' not in actor:
