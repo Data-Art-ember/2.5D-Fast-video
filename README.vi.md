@@ -1,12 +1,20 @@
 # 2.5D-Fast-video
 
+[English](README.md) · [**Khám phá thư viện phim**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#gallery) · [Tải skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
+
+Dựng phim từ một bức ảnh và lời mô tả của bạn. Xem trọn từng phim, chọn cảnh để xem lại và khám phá cách nhân vật, ánh sáng và thời tiết chuyển động.
+
+| [![Tà Xùa](docs/stills/ta-xua.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=vi) | [![Hội An](docs/stills/hoi-an.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=vi) | [![Mùa vàng](docs/stills/rice.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/rice.html?lang=vi) | [![Bảy lăng Huế](docs/stills/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=vi) |
+|:--:|:--:|:--:|:--:|
+| [Tà Xùa](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=vi) | [Hội An](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=vi) | [Mùa vàng](https://data-art-ember.github.io/2.5D-Fast-video/films/rice.html?lang=vi) | [Bảy lăng Huế](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=vi) |
+
+[Quy trình](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#workflow) · [Kỹ thuật](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#techniques) · [Cài đặt](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#install)
+
 **[Phương án B mặc định](skills/video-art/references/composite-b.md)** dựng cảnh lai bằng code từ ảnh. Nền xa dùng các lớp 2,5D. Chi tiết gần dùng khối 3D khi cần đổi góc, đổ bóng hoặc che khuất. Chỉ người nhìn rõ và có chuyển động mới dùng phần hình đã tách từ Flow. Ưu tiên clip đã có. Người xa dùng GNM hoặc code, người tĩnh giữ trong ảnh. [Vật liệu Matsynth và khối 3D](skills/video-art/references/matsynth.md).
 
 **[Auto · Chân Trời V2](skills/video-art/references/ta-xua.md)** cho phép giao một lần để agent tự dựng và kiểm tra phim. Mỗi góc được xét riêng về gió, cỏ lau, mây, hơi nóng, vật liệu Matsynth và chống lặp Synth-6K B5. Mỗi vai được xét nguồn diễn, mẫu có sẵn, MoCap và GNM. Trước khi nén, bộ dựng bật và tắt từng hiệu ứng đã chọn để kiểm tra vùng ảnh có thay đổi. Agent vẫn cần xem lại chuyển động và ghi lý do loại các kỹ thuật không phù hợp.
 
 Khi đã có bảng kiểm kê và MotionPlan.json, agent chạy `python skills/video-art/scripts/techniques.py PROJECT --init` một lần, tự điền Techniques.json rồi tạo lại trang đối chiếu. Bỏ `--init` khi muốn tìm bước cần làm tiếp. Muốn dựng lại dự án cũ dùng phương án B, nhiều góc hoặc từ 15 giây, tạo phiên bản mới có bảng kỹ thuật. Phim đã xuất vẫn giữ nguyên.
-
-[English](README.md) · [**Xem câu chuyện có hình minh hoạ**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi) · [Tải skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
 **[Quy trình sản xuất 3](skills/video-art/references/workflow3.md)** · Auto tự xử lý các vòng duyệt trung gian. Director chờ bạn duyệt ảnh và chuyển động. Mỗi vật thể có mã riêng, mô tả hành động và nhận xét độc lập. Chọn [nguồn chuyển động](skills/video-art/references/hoi-an-motion.md) cho từng vai. Bước kiểm tra chạy tại máy. Với người nổi bật có chuyển động và thiếu mẫu phù hợp, agent có thể thao tác [Google Flow bằng Computer Use](skills/video-art/references/google-flow.md). Thử một video có sáu ô diễn cùng lúc. Kiểm từng ô rồi ghép hình hoặc đo chuyển động để dựng lại. Bố cục chia ô còn cần thử nghiệm. Chỉ dùng --legacy cho dự án cũ.
 
@@ -36,51 +44,51 @@ Trong hình trên, bên trái là phim, bên phải là sơ đồ. Màu trắng 
 
 ![Tám khoảnh khắc của một bước đi, khung dây và người phụ nữ áo dài đỏ hoàn thiện](docs/drawings/bridge-stride.webp)
 
-Bốn người mặc áo dài thong thả đi giữa trời. Bàn chân đang trụ không được trượt. Tà áo là tấm lưới nhiều ô nhỏ, tóc bay theo từng lọn, còn trong rừng, cụm lá nào có gốc của cụm đó. Khoảng giây thứ tám, một cơn gió đi ngang qua tất cả, gặp ai người đó mới lay động. [Xem chuyển động](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#bridge).
+Bốn người mặc áo dài thong thả đi giữa trời. Bàn chân đang trụ không được trượt. Tà áo là tấm lưới nhiều ô nhỏ, tóc bay theo từng lọn, còn trong rừng, cụm lá nào có gốc của cụm đó. Khoảng giây thứ tám, một cơn gió đi ngang qua tất cả, gặp ai người đó mới lay động. [Xem chuyển động](https://data-art-ember.github.io/2.5D-Fast-video/films/bridge.html?lang=vi).
 
 ## Hồ Gươm
 
 ![Một chiếc lá chao xuống mặt nước](docs/drawings/lake-leaf.webp)
 
-Cái cây đâu phải tờ giấy, nên mã phải đi tìm xương của nó, từng khớp một. Vài chiếc lá rời cành, chạm nước ở đâu thì vòng sóng mở ra ở đó. Phía sau có chiếc ghe nhỏ đi ngang, đo cỡ theo Tháp Rùa. [Xem chuyển động](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#lake).
+Cái cây đâu phải tờ giấy, nên mã phải đi tìm xương của nó, từng khớp một. Vài chiếc lá rời cành, chạm nước ở đâu thì vòng sóng mở ra ở đó. Phía sau có chiếc ghe nhỏ đi ngang, đo cỡ theo Tháp Rùa. [Xem chuyển động](https://data-art-ember.github.io/2.5D-Fast-video/films/lake.html?lang=vi).
 
 ## Hang Sơn Đoòng
 
 ![Đường bay của 24 con én, con đầu đàn màu trắng](docs/drawings/cave-swallows.webp)
 
-Một người nhỏ xíu giơ hai tay đón nắng giữa làn hơi nước. Máy quay đi theo ánh sáng, bay ra khỏi hang, và ngoài đó đàn én đang nhìn theo con đầu đàn mà lượn. [Xem chuyển động](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#cave).
+Một người nhỏ xíu giơ hai tay đón nắng giữa làn hơi nước. Máy quay đi theo ánh sáng, bay ra khỏi hang, và ngoài đó đàn én đang nhìn theo con đầu đàn mà lượn. [Xem chuyển động](https://data-art-ember.github.io/2.5D-Fast-video/films/cave.html?lang=vi).
 
 ## Ruộng bậc thang
 
 ![Sáu mươi đường, mỗi đường là độ nghiêng của một thân lúa trong hai mươi giây](docs/drawings/rice-lines.webp)
 
-Cả ruộng cùng đón một làn gió, nhưng chẳng có hai thân nào lay động giống hệt nhau. Mỗi đường ở trên là một thân lúa từ đầu tới cuối phim. Hai dải núi chéo là hai cơn gió đang đi qua ruộng. [Xem chuyển động](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#rice).
+Cả ruộng cùng đón một làn gió, nhưng chẳng có hai thân nào lay động giống hệt nhau. Mỗi đường ở trên là một thân lúa từ đầu tới cuối phim. Hai dải núi chéo là hai cơn gió đang đi qua ruộng. [Xem chuyển động](https://data-art-ember.github.io/2.5D-Fast-video/films/rice.html?lang=vi).
 
 ## Tràng An · Hai cánh cò, hai nhịp bay
 
-[![Phim Tràng An và sơ đồ chuyển động](docs/media/trang-an.webp)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#trang-an)
+[![Phim Tràng An và sơ đồ chuyển động](docs/media/trang-an.webp)](https://data-art-ember.github.io/2.5D-Fast-video/films/trang-an.html?lang=vi)
 
 Con cò đi trước vỗ cánh 13 lần. Con sau vỗ 17 lần rồi đáp muộn hơn 1,65 giây. Dưới sông, bàn tay người chèo bám theo cán. Thuyền đi tiếp, vòng sóng vẫn lan từ nơi mái chèo chạm nước.
 
-[Thử thanh kéo](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#trang-an) · [Phim có tiếng](docs/media/trang-an.mp4) · [Bài học V1–V5](skills/video-art/references/trang-an.md)
+[Thử thanh kéo](https://data-art-ember.github.io/2.5D-Fast-video/films/trang-an.html?lang=vi) · [Phim có tiếng](docs/media/trang-an.mp4) · [Bài học V1–V5](skills/video-art/references/trang-an.md)
 
 ## Việt Nam trong thơ · V6
 
-[![Việt Nam trong thơ](docs/media/poetry.webp)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#poetry)
+[![Việt Nam trong thơ](docs/media/poetry.webp)](https://data-art-ember.github.io/2.5D-Fast-video/films/poetry.html?lang=vi)
 
 Sáu tranh, 42 giây. Hai người cấy lúa cúi lệch nhịp, em bé nhún theo lưng trâu, người lái đò kéo mái chèo. Ba sơ đồ minh họa chuyển động từ 214 tư thế cấy lúa đã nhận diện, 94 khung hình cưỡi trâu và 85 mẫu chèo thuyền.
 
-[Xem phim và kéo thanh so sánh](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#poetry) · [MP4](docs/media/poetry.mp4) · [Dữ liệu và nguồn](skills/video-art/assets/motion/README.md)
+[Xem phim và kéo thanh so sánh](https://data-art-ember.github.io/2.5D-Fast-video/films/poetry.html?lang=vi) · [MP4](docs/media/poetry.mp4) · [Dữ liệu và nguồn](skills/video-art/assets/motion/README.md)
 
-### [Một ngày qua bảy lăng Huế · V12](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#tombs)
+### [Một ngày qua bảy lăng Huế · V12](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=vi)
 
-[![Một ngày qua bảy lăng Huế](docs/media/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#tombs)
+[![Một ngày qua bảy lăng Huế](docs/media/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=vi)
 
 Theo chân một cô gái qua bảy lăng trong 60 giây. Kéo thanh chia để xem cô đưa máy lên chụp, du khách bước khác nhịp, nước rơi từ lá liễu và năm bước lên thềm. [MP4](docs/media/tombs.mp4) · [Hướng dẫn chuyển động](skills/video-art/references/seven-tombs.md)
 
-### [Dưới mưa thành Huế · V8](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#hue)
+### [Dưới mưa thành Huế · V8](https://data-art-ember.github.io/2.5D-Fast-video/films/hue.html?lang=vi)
 
-[![Dưới mưa thành Huế](docs/media/hue.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#hue)
+[![Dưới mưa thành Huế](docs/media/hue.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/hue.html?lang=vi)
 
 Theo chân hai mẹ con qua sân mưa. Kéo thanh so sánh để xem GNM Body 3D, MoCap, giọt mưa trên cành và bảy cánh đào rơi. [MP4 · 40 s](docs/media/hue.mp4)
 
@@ -164,7 +172,7 @@ Với Codex, bạn gõ `$video-art`. Bạn cũng có thể [tải ZIP](docs/vide
 
 | Dùng cho | Tên trong mã |
 |---|---|
-| Cơn gió đi ngang bức ảnh | `airflow` |
+| Cơn gió đi ngang bức ảnh | `windfield` |
 | Cành cây đung đưa từ gốc ra ngọn | `branches` |
 | Lá rời cành, chao xuống, nằm phẳng trên nước | `leaves` |
 | Sóng lăn tăn và vòng sóng | `water` |

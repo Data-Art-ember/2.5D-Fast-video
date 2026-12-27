@@ -1,12 +1,20 @@
 # 2.5D-Fast-video
 
+[Tiếng Việt](README.vi.md) · [**Explore the film gallery**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#gallery) · [Download the skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
+
+Turn a picture and a short description into a film. Watch the full shorts, jump to a scene and explore the code behind the people, light and weather.
+
+| [![Tà Xùa](docs/stills/ta-xua.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=en) | [![Hội An](docs/stills/hoi-an.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=en) | [![Golden Harvest](docs/stills/rice.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/rice.html?lang=en) | [![Seven Royal Tombs](docs/stills/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=en) |
+|:--:|:--:|:--:|:--:|
+| [Tà Xùa](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=en) | [Hội An](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=en) | [Golden Harvest](https://data-art-ember.github.io/2.5D-Fast-video/films/rice.html?lang=en) | [Seven Royal Tombs](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=en) |
+
+[Process](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#workflow) · [Techniques](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#techniques) · [Get started](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#install)
+
 **[Default method B](skills/video-art/references/composite-b.md)** builds hybrid scenes from stills in code. Keep distant scenery in 2.5D layers and use 3D geometry for nearby objects that need perspective changes, shadows or occlusion. Only clearly visible moving people use isolated Flow footage. Reuse approved takes first. Local GNM or code handles background actions. Fixed people remain in the still. [Optional Matsynth materials and 3D geometry](skills/video-art/references/matsynth.md).
 
 **[Auto production · Chân Trời V2](skills/video-art/references/ta-xua.md)** lets you ask for a finished film without naming libraries. The agent checks each shot for shared wind, rooted reeds, floating clouds, tracked steam, Matsynth and Synth-6K B5. It checks isolated performances, saved profiles and MoCap with GNM per actor. Each effect is either tested on the actual scene or left out with a reason. The renderer compares enabled and disabled frames before encoding. Visual review still matters.
 
 For a project with an inventory and MotionPlan.json, run `python skills/video-art/scripts/techniques.py PROJECT --init` once. The agent completes Techniques.json and rebuilds the inspection page. Run the same command without `--init` to find the next unfinished stage. For older multi-shot films, method B or films of 15 seconds or longer, prepare the effect plan in a new project version before re-rendering. Existing MP4s are unchanged.
-
-[Tiếng Việt](README.vi.md) · [**Read the illustrated story**](https://data-art-ember.github.io/2.5D-Fast-video/) · [Download the skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
 **[Production workflow 3](skills/video-art/references/workflow3.md)** · Auto handles intermediate reviews. Director waits for your approval of stills and motion. New productions require an open-ended inventory, one action per ID, independent review and encoded-film checks. Choose a [motion source](skills/video-art/references/hoi-an-motion.md) for each performer. Preflight is offline. For prominent moving people without a suitable local take, the agent can use [Google Flow through Computer Use](skills/video-art/references/google-flow.md). Try one video with six simultaneous panels. Review and reuse each good crop as footage or extract its motion for a rig. The grid is experimental and needs visual review. Use --legacy only for old scenes.
 
@@ -36,7 +44,7 @@ The cover pairs the film with its motion diagram. White marks fixed areas, gold 
 
 ![Eight moments of one stride, as a wire figure and as a finished woman in a red áo dài](docs/drawings/bridge-stride.webp)
 
-Four people in áo dài walk home through the sky. A foot that carries weight must not slide. The silk is a net of small patches, the hair moves strand by strand, and every cluster of leaves in the forest has its own root. Around the eighth second a single gust crosses all of it, and everything answers in turn. [See it move](https://data-art-ember.github.io/2.5D-Fast-video/#bridge).
+Four people in áo dài cross the Golden Bridge. A foot that carries weight must not slide. The silk is a net of small patches, the hair moves strand by strand, and every cluster of leaves in the forest has its own root. Around the eighth second a single gust crosses all of it, and everything answers in turn. [See it move](https://data-art-ember.github.io/2.5D-Fast-video/#bridge).
 
 ## Hoàn Kiếm Lake
 
@@ -58,29 +66,29 @@ Every stalk meets the same wind, but no two of them bow in quite the same way. E
 
 ## Tràng An · Two egrets, two rhythms
 
-[![Tràng An V5](docs/media/trang-an.webp)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#trang-an)
+[![Tràng An V5](docs/media/trang-an.webp)](https://data-art-ember.github.io/2.5D-Fast-video/films/trang-an.html?lang=en)
 
 The lead egret beats its wings 13 times. The second takes 17 beats and lands 1.65 seconds later. On the river, each hand follows the oar handle. The boat moves on while rings spread from the last dip.
 
-[Drag the slider](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#trang-an) · [Film with sound](docs/media/trang-an.mp4) · [V1–V5 notes](skills/video-art/references/trang-an.md)
+[Drag the slider](https://data-art-ember.github.io/2.5D-Fast-video/films/trang-an.html?lang=en) · [Film with sound](docs/media/trang-an.mp4) · [V1–V5 notes](skills/video-art/references/trang-an.md)
 
 ## Vietnam in Verse · V6
 
-[![Vietnam in Verse](docs/media/poetry.webp)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#poetry)
+[![Vietnam in Verse](docs/media/poetry.webp)](https://data-art-ember.github.io/2.5D-Fast-video/films/poetry.html?lang=en)
 
 Six paintings in 42 seconds. Follow two rice planters, a child riding a buffalo and a boatman. Three animated diagrams interpret 214 detected planting poses, 94 frames of riding footage and 85 rowing samples.
 
-[Explore the film and motion slider](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#poetry) · [MP4](docs/media/poetry.mp4) · [Motion data and credits](skills/video-art/assets/motion/README.md)
+[Explore the film and motion slider](https://data-art-ember.github.io/2.5D-Fast-video/films/poetry.html?lang=en) · [MP4](docs/media/poetry.mp4) · [Motion data and credits](skills/video-art/assets/motion/README.md)
 
-### [Seven Royal Tombs of Huế · V12](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#tombs)
+### [Seven Royal Tombs of Huế · V12](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=en)
 
-[![Seven Royal Tombs of Huế](docs/media/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#tombs)
+[![Seven Royal Tombs of Huế](docs/media/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=en)
 
 Follow one photographer through seven sites in 60 seconds. Drag the divider to see how she frames a shot, how visitors walk at different speeds, how drops strike the lake and how she climbs five steps. [MP4](docs/media/tombs.mp4) · [Motion guide](skills/video-art/references/seven-tombs.md)
 
-### [Huế in the Rain · V8](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#hue)
+### [Huế in the Rain · V8](https://data-art-ember.github.io/2.5D-Fast-video/films/hue.html?lang=en)
 
-[![Huế in the Rain](docs/media/hue.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#hue)
+[![Huế in the Rain](docs/media/hue.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/hue.html?lang=en)
 
 Follow a mother and child across a rain-soaked courtyard. Explore the motion slider and four studies of GNM Body 3D, MoCap, rainfall and seven falling petals. [MP4 · 40 s](docs/media/hue.mp4)
 
@@ -164,7 +172,7 @@ In Codex, type `$video-art` instead. You can also [download the ZIP](docs/video-
 
 | For | Module |
 |---|---|
-| A gust that crosses the picture | `airflow` |
+| A gust that crosses the picture | `windfield` |
 | Branches that swing from trunk to twig | `branches` |
 | Leaves that let go, sway and land flat | `leaves` |
 | Ripples and rings on water | `water` |

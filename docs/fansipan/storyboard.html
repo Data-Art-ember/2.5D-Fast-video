@@ -20,7 +20,9 @@ nav span{position:absolute;bottom:0;left:0;padding:.1em .45em;color:white;backgr
 #desk{display:block}aside{padding:18px;font-size:15px;gap:12px}.choice,.meta,#act{font-size:15px}h2{font-size:24px}#controls,footer{gap:.55em;flex-wrap:wrap}input[type=range]{width:49vw}}
 body.film main{width:100%;padding:0}body.film header,body.film footer,body.film nav,body.film #controls{display:none}
 </style>
-<main><header><h1>Motion storyboard</h1><small>Fansipan &nbsp; / &nbsp; Morning above the clouds</small></header><nav aria-label="Choose a shot"></nav>
+<link rel="stylesheet" href="board.css">
+<link rel="icon" href="../mark.svg">
+<main><div class="backbar"><a href="../films/making.html?lang=en">← Making Fansipan</a><a id="switch-lang" href="Kich-ban-Fansipan.html">Tiếng Việt</a></div><header><h1>Motion storyboard</h1><small>Fansipan &nbsp; / &nbsp; Morning above the clouds</small></header><nav aria-label="Choose a shot"></nav>
 <div id="desk"><div id="image"><img alt="Storyboard image"><svg viewBox="0 0 1280 720"></svg></div>
 <aside><div class="meta"><span id="seq"></span><span id="time"></span></div><h2></h2><div id="list"></div><div id="act" aria-live="polite"></div></aside></div>
 <div id="controls"><button id="go">Preview path</button><div class="range"><input aria-label="Progress" type="range" value="0" min="0" max="100"></div><button id="reset">Reset shot</button><button id="save">Export JSON</button></div>
@@ -93,4 +95,5 @@ q('#save').onclick=()=>{
  a.download='Fansipan-chuyen-dong.json';a.href=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 openShot(4)
-</script></html>
+</script>
+<script src="board.js"></script></html>

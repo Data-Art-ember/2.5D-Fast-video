@@ -1,11 +1,15 @@
 # Credits and scope
 
-The code, skill instructions and field notes in this repository are released under the [MIT License](LICENSE). That licence does not cover the films, posters and drawings in `docs/media` and `docs/drawings`, or any photograph they were made from.
+The code, skill instructions and field notes in this repository are released under the [MIT License](LICENSE). That licence does not cover the films, posters and drawings in `docs/media`, `docs/stills`, `docs/studies`, `docs/previews`, `docs/fansipan` and `docs/drawings`, or any photograph they were made from.
 
 ## Films
 
 | Film | Source pictures |
 |---|---|
+| Tà Xùa · A Ridge Above the Clouds | Chân Trời V2. Seven landscapes with wide extensions, animated layers and composited performances. |
+| A Day in Hội An | V18. Project artwork and performances. The soundtrack “Xin chào Việt Nam” is included with permission for this gallery. Separate permission is required for reuse. |
+| Fansipan · A Morning Above the Clouds | Seven illustrated scenes, composited performances and an original instrumental score. The 90-second making-of has separate English and Vietnamese editions. |
+| Seven Royal Tombs of Huế | Seven illustrated sites, simulated camera and crowds. Motion studies show selected parts of the animation. |
 | Huế in the Rain V8 | AI-assisted scenes animated with code. Motion studies visualize selected signals at illustrative scales. Original instrumental inspired by Huế court music and rain ambience generated with Sound. |
 | Vietnam in Verse V6 | Six AI-assisted paintings, animated with code. The slider shows temporal changes. Joint diagrams illustrate selected signals, with proportions and amplitude adjusted for legibility. [Motion sources and licences](skills/video-art/assets/motion/README.md). Original music and rain generated for this film with Sound. |
 | Tràng An V5 | Photo supplied by the project owner. Photographer unidentified. Boats, birds, water and camera motion are simulated. Audio synthesized in code. The main comparison uses the V5 timeline. Close-ups reframe the same simulation. |
@@ -20,7 +24,7 @@ The films are simulations. The view outside Sơn Đoòng comes from the Phong Nh
 
 ## Drawings
 
-The drawings in `docs/drawings` and the right-hand halves of the paired films for the first five films come from their animation code. Some are enlarged so the parts are visible, and wind lines are drawn to show the timing and strength used by the code. The page was inspired by the spirit of [Nest Explained](https://akella.github.io/codevember-2026/24/notes.html).
+The drawings in `docs/drawings` and the right-hand halves of the paired films for the first five films come from their animation code. Some are enlarged so the parts are visible, and wind lines are drawn to show the timing and strength used by the code. The gallery and technical notes take inspiration from [Codevember 2026](https://akella.github.io/codevember-2026/) and [Nest Explained](https://akella.github.io/codevember-2026/24/notes.html).
 
 ## Sound
 
@@ -28,7 +32,7 @@ The first five films use sound synthesised with code. Vietnam in Verse uses the 
 
 ## Fonts
 
-[Phudu](https://github.com/duongtrtype/DTPhudu) and [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) are under the SIL Open Font License. Their licences are in `docs/fonts`.
+[Newsreader](https://github.com/productiontype/Newsreader), [Phudu](https://github.com/duongtrtype/DTPhudu) and [Be Vietnam Pro](https://github.com/bettergui/BeVietnamPro) are under the SIL Open Font License. Their licences are in `docs/fonts`.
 
 ## Tools
 
