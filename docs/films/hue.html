@@ -1,56 +1,127 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Huế Imperial City · video-art</title>
-<meta name="description" content="A mother and child cross a rain-soaked courtyard. The child takes shorter, quicker steps to keep up. Their hands stay joined.">
-<meta name="theme-color" content="#101110">
-<meta property="og:title" content="Huế Imperial City · video-art">
-<meta property="og:description" content="A mother and child cross a rain-soaked courtyard. The child takes shorter, quicker steps to keep up. Their hands stay joined.">
-<meta property="og:image" content="https://data-art-ember.github.io/2.5D-Fast-video/stills/hue.jpg">
-<meta property="og:url" content="https://data-art-ember.github.io/2.5D-Fast-video/films/hue.html">
-<link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css?v=gallery1">
-<link rel="stylesheet" href="../studies.css">
-<link rel="stylesheet" href="../film.css">
+<meta content="A mother and child cross a rain-soaked courtyard. The child takes shorter, quicker steps to keep up. Their hands stay joined." name="description"/>
+<meta content="#101110" name="theme-color"/>
+<meta content="Huế Imperial City · video-art" property="og:title"/>
+<meta content="A mother and child cross a rain-soaked courtyard. The child takes shorter, quicker steps to keep up. Their hands stay joined." property="og:description"/>
+<meta content="https://data-art-ember.github.io/2.5D-Fast-video/stills/hue.jpg" property="og:image"/>
+<meta content="https://data-art-ember.github.io/2.5D-Fast-video/films/hue.html" property="og:url"/>
+<link href="../mark.svg" rel="icon"/>
+<link href="../style.css?v=gallery1" rel="stylesheet"/>
+<link href="../studies.css" rel="stylesheet"/>
+<link href="../film.css?v=notes1" rel="stylesheet"/>
 <script src="../locale.js"></script>
+
+<link href="../experiments.css?v=notes1" rel="stylesheet"/>
 </head>
 <body data-film="hue" id="top">
 <header id="site-header"></header>
-<main class="wrap">
-<div class="trail"><a href="../index.html#gallery" data-local>← <span lang="vi">Thư viện phim</span><span lang="en">Film gallery</span></a><span>03 / 13</span></div>
-<section class="showing">
- <div class="picture">
-  <video class="film" playsinline controls poster="../stills/hue.jpg" preload="none" aria-label="Huế Imperial City" data-vi="Kinh thành Huế" style="--ratio:16/9"></video>
-  <noscript><a href="../media/hue.mp4">MP4 · 00:40</a></noscript>
- </div>
- <div class="synopsis">
-  <div class="film-label"><span lang="vi">Dưới mưa thành Huế</span><span lang="en">Huế in the Rain</span> · 00:40</div>
-  <h1><span lang="vi">Kinh thành Huế</span><span lang="en">Huế Imperial City</span></h1>
-  <p class="lead"><span lang="vi">Mẹ và con đi qua một khoảng sân mưa. Bé bước nhanh hơn để theo kịp mẹ, còn tay hai người vẫn nắm lấy nhau.</span><span lang="en">A mother and child cross a rain-soaked courtyard. The child takes shorter, quicker steps to keep up. Their hands stay joined.</span></p>
-  <h2 class="cue-label"><span lang="vi">Xem theo cảnh</span><span lang="en">Jump to a scene</span></h2>
-  <div class="chapters"><button data-time="0"><time>00:00</time><span lang="vi">Hai người dưới ô</span><span lang="en">Under an umbrella</span></button>
-<button data-time="8"><time>00:08</time><span lang="vi">Mẹ và con</span><span lang="en">Mother and child</span></button>
-<button data-time="16"><time>00:16</time><span lang="vi">Tà áo đỏ</span><span lang="en">Red silk in the rain</span></button>
-<button data-time="24"><time>00:24</time><span lang="vi">Chiếc đèn trong hiên</span><span lang="en">A lantern in the corridor</span></button>
+<main class="wrap"><div class="journal">
+<aside class="rail-menu">
+<div class="trail"><a data-local="" href="../index.html#gallery">← <span lang="vi">Thư viện phim</span><span lang="en">Film gallery</span></a><span>03 / 13</span></div>
+<button aria-controls="contents" aria-expanded="false" class="reveal" hidden=""><span><span lang="vi">Mục lục</span><span lang="en">Contents</span></span><span class="active-name"></span></button>
+<div class="index-label"><span lang="vi">Mục lục</span><span lang="en">Contents</span></div>
+<nav aria-label="Film contents" data-vi="Mục lục phim" id="contents">
+<a href="#film"><span lang="vi">Xem phim</span><span lang="en">Watch the film</span></a>
+<a href="#craft"><span lang="vi">Một bàn tay nối hai nhịp chân</span><span lang="en">Two strides, one handhold</span></a>
+<a href="#study"><span lang="vi">Đọc sơ đồ chuyển động</span><span lang="en">Reading the motion study</span></a>
+<a href="#hue-gnm"><span lang="vi">Bàn tay cầm đèn</span><span lang="en">Holding the lantern</span></a>
+<a href="#hue-mocap"><span lang="vi">Dáng đi của hai mẹ con</span><span lang="en">Mother and child in step</span></a>
+<a href="#hue-rain"><span lang="vi">Mưa trên cành</span><span lang="en">Rain on branches</span></a>
+<a href="#hue-petals"><span lang="vi">Cánh đào rơi</span><span lang="en">Falling petals</span></a>
+<a href="#check"><span lang="vi">Kiểm tra bản dựng</span><span lang="en">Checking the cut</span></a>
+<a href="#tools"><span lang="vi">Công cụ đã dùng</span><span lang="en">Tools and techniques</span></a>
+</nav>
+<button aria-pressed="false" class="loop-control" hidden=""></button>
+</aside>
+<article>
+<section class="showing" id="film">
+<div class="synopsis">
+
+<div class="kicker"><span lang="vi">Cách trợ lý dựng phim</span><span lang="en">How the agent made this film</span></div>
+<h1><span lang="vi">Kinh thành Huế</span><span lang="en">Huế Imperial City</span></h1>
+<div class="film-label"><span lang="vi">Dưới mưa thành Huế</span><span lang="en">Huế in the Rain</span> · 00:40</div>
+<p class="lead"><span lang="vi">Mẹ và con đi qua một khoảng sân mưa. Bé bước nhanh hơn để theo kịp mẹ, còn tay hai người vẫn nắm lấy nhau.</span><span lang="en">A mother and child cross a rain-soaked courtyard. The child takes shorter, quicker steps to keep up. Their hands stay joined.</span></p>
+<div class="picture">
+<video aria-label="Huế Imperial City" class="film" controls="" data-vi="Kinh thành Huế" playsinline="" poster="../stills/hue.jpg" preload="none" style="--ratio:16/9"></video>
+<noscript><a href="../media/hue.mp4">MP4 · 00:40</a></noscript>
+</div>
+<h2 class="cue-label"><span lang="vi">Xem theo cảnh</span><span lang="en">Jump to a scene</span></h2>
+<div class="chapters short" style="--count:4"><button data-time="0"><span class="strip"><img alt="" loading="lazy" src="../frames/hue-0.jpg"/><time>00:00</time></span><span lang="vi">Hai người dưới ô</span><span lang="en">Under an umbrella</span></button>
+<button data-time="8"><span class="strip"><img alt="" loading="lazy" src="../frames/hue-8.jpg"/><time>00:08</time></span><span lang="vi">Mẹ và con</span><span lang="en">Mother and child</span></button>
+<button data-time="16"><span class="strip"><img alt="" loading="lazy" src="../frames/hue-16.jpg"/><time>00:16</time></span><span lang="vi">Tà áo đỏ</span><span lang="en">Red silk in the rain</span></button>
+<button data-time="24"><span class="strip"><img alt="" loading="lazy" src="../frames/hue-24.jpg"/><time>00:24</time></span><span lang="vi">Chiếc đèn trong hiên</span><span lang="en">A lantern in the corridor</span></button>
+</div>
+</div>
+</section>
+<section class="chapter" id="craft">
+<h2><span lang="vi">Một bàn tay nối hai nhịp chân</span><span lang="en">Two strides, one handhold</span></h2>
+<p><span lang="vi">Nếu hai mẹ con bước cùng nhịp, bé phải sải chân dài gần bằng mẹ mới theo kịp. Trợ lý cho hai người đi cùng quãng đường, rút ngắn sải chân của bé rồi tăng số bước. Điểm hai bàn tay gặp nhau giới hạn khoảng cách giữa họ.</span><span lang="en">If mother and child marched in time, the child would need an adult’s stride to keep up. The agent gave them the same distance to cover, shortened the child’s stride and added steps. Their joined hands set the limit on how far apart they could move.</span></p>
+<p><span lang="vi">Ở hành lang, lỗi tương tự xuất hiện ngay trên một người. Lúc cô gái đưa đèn lên, chân cũng chậm theo. Trợ lý giữ nhịp chân từ một lần đi bộ và mượn cử chỉ nâng đèn từ một đoạn diễn khác. Quai đèn đi cùng cổ tay, còn thân đèn đuổi theo sau.</span><span lang="en">The corridor revealed the same problem within a single figure. As the woman raised her lantern, her feet slowed too. The agent kept the cadence of a walk and borrowed the arm gesture from a separate take. The handle follows the wrist while the lamp swings a little behind.</span></p>
+<figure class="lab diagram" hidden="">
+<div class="lab-caption"><span lang="vi">Mô phỏng tương tác</span><span lang="en">Interactive illustration</span></div>
+<svg aria-hidden="true" class="sketch" preserveaspectratio="xMidYMid meet" viewbox="0 0 800 292"></svg>
+<div class="rail"><span><span lang="vi">Đầu sân</span><span lang="en">Start of the path</span></span><input aria-describedby="try-note" aria-label="Two strides, one handhold" data-vi="Một bàn tay nối hai nhịp chân" id="scrub" max="100" min="0" type="range" value="55"/><span><span lang="vi">Cuối sân</span><span lang="en">End of the path</span></span></div>
+<figcaption id="try-note"><span lang="vi">Kéo để theo hai mẹ con. Hai tay gặp nhau tại chấm vàng. Đếm số lần mỗi đôi chân đổi chân trụ.</span><span lang="en">Move the pair along the path. Their hands meet at the gold dot. Count how often each walker changes the supporting foot.</span></figcaption>
+</figure>
+</section>
+<section aria-label="Shot notes" class="studies" data-vi="Ghi chú từng cảnh">
+<div class="study split-study" id="study">
+<div class="say"><h3><span lang="vi">Đọc sơ đồ chuyển động</span><span lang="en">Reading the motion study</span></h3>
+<p><span lang="vi">Năm cảnh được nối bằng tiếng mưa và nền nhạc lấy cảm hứng từ Nhã nhạc cung đình Huế.</span><span lang="en">Five scenes are joined by rainfall and an instrumental score inspired by Huế court music.</span></p></div>
+<div class="view"><figure class="look fit" data-src="../media/x-hue.mp4" style="--w:960;--h:540;--r:1.7778">
+<div class="stage"><canvas aria-label="Dưới mưa thành Huế film and motion paths" data-vi="Phim Dưới mưa thành Huế và chuyển động dạng âm bản" height="540" role="img" width="960"></canvas><img alt="" data-poster="" height="1080" hidden="" loading="eager" src="../media/x-hue.jpg" width="960"/><i aria-hidden="true" class="cut"></i><input aria-label="Show more of the film or more of the drawing" data-vi="Kéo để xem phim hoặc xem nét vẽ" max="100" min="0" step="1" type="range" value="50"/></div>
+<figcaption><span lang="en">Drag left to reveal the motion study.</span><span lang="vi">Kéo sang trái để xem chuyển động trên nền tối.</span></figcaption></figure></div>
+<button class="jump" data-jump="0"><span lang="vi">Xem trong phim ở 00:00</span><span lang="en">Watch in the film at 00:00</span></button>
 </div>
 
- </div>
-</section>
-<section class="craft" id="craft">
- <div class="study-heading"><h2><span lang="vi">Sau <em>khung hình</em></span><span lang="en">Behind <em>the frame</em></span></h2><button class="loop-control" aria-pressed="false"></button></div>
- <div class="study split-study"><div class="view"><figure class="look fit" data-src="../media/x-hue.mp4" style="--w:960;--h:540;--r:1.7778">
-<div class="stage"><canvas aria-label="Dưới mưa thành Huế film and motion paths" data-vi="Phim Dưới mưa thành Huế và chuyển động dạng âm bản" height="540" role="img" width="960"></canvas><img alt="" data-poster="" height="1080" hidden="" loading="eager" src="../media/x-hue.jpg" width="960"/><i aria-hidden="true" class="cut"></i><input aria-label="Show more of the film or more of the drawing" data-vi="Kéo để xem phim hoặc xem nét vẽ" max="100" min="0" step="1" type="range" value="50"/></div>
-<figcaption><span lang="en">Drag left to reveal the motion study.</span><span lang="vi">Kéo sang trái để xem chuyển động trên nền tối.</span></figcaption></figure></div><div class="say"><h3><span lang="vi">Phim và sơ đồ chuyển động</span><span lang="en">Film and motion study</span></h3><p><span lang="vi">Năm cảnh được nối bằng tiếng mưa và nền nhạc lấy cảm hứng từ Nhã nhạc cung đình Huế.</span><span lang="en">Five scenes are joined by rainfall and an instrumental score inspired by Huế court music.</span></p></div></div>
-<div class="study" id="hue-gnm"><div class="view"><figure class="pic fit" style="--r:1.7778"><video aria-label="Left, a 64-joint reference. Right, the lantern in the film." class="loop" data-vi="Bên trái là khung 64 khớp. Bên phải là cảnh cầm đèn trong phim." height="540" loading="lazy" loop="" muted="" playsinline="" poster="../media/hue-gnm.jpg" preload="none" role="img" src="../media/hue-gnm.mp4" width="960"></video><figcaption><span lang="en">Left, a 64-joint reference. Right, the lantern in the film.</span><span lang="vi">Bên trái là khung 64 khớp. Bên phải là cảnh cầm đèn trong phim.</span></figcaption></figure></div><div class="say"><h3><span lang="en">GNM Body 3D</span><span lang="vi">GNM Body 3D</span></h3><p><span lang="en">Watch the shoulder above the lantern. The 3D model helps check how far the arm can swing while the hand keeps the lamp steady.</span><span lang="vi">Thử nhìn vai bên tay cầm đèn. Khung người 3D giúp kiểm tra xem cánh tay có thể đánh xa đến đâu mà bàn tay vẫn giữ được đèn.</span></p></div></div>
-<div class="study" id="hue-mocap"><div class="view"><figure class="pic fit" style="--r:1.7778"><video aria-label="Gold marks the adult, blue the child." class="loop" data-vi="Nét vàng là người lớn, nét xanh là em bé." height="540" loading="lazy" loop="" muted="" playsinline="" poster="../media/hue-mocap.jpg" preload="none" role="img" src="../media/hue-mocap.mp4" width="960"></video><figcaption><span lang="en">Gold marks the adult, blue the child.</span><span lang="vi">Nét vàng là người lớn, nét xanh là em bé.</span></figcaption></figure></div><div class="say"><h3><span lang="en">MoCap · Two strides</span><span lang="vi">MoCap · Hai nhịp chân</span></h3><p><span lang="en">Motion capture tracks 33 landmarks on each person. The child takes more steps to cover the same ground. Watch the knees as the two fall out of step and meet again.</span><span lang="vi">MoCap ghi lại 33 điểm trên cơ thể mỗi người. Để theo kịp mẹ, em bé phải bước nhiều bước ngắn hơn. Nhìn hai đầu gối, bạn sẽ thấy lúc hai mẹ con cùng nhịp, lúc lại lệch nhau.</span></p></div></div>
-<div class="study" id="hue-rain"><div class="view"><figure class="pic fit" style="--r:1.7778"><video aria-label="Blue marks falling drops. Gold marks contact." class="loop" data-vi="Vệt xanh là hạt mưa. Chấm vàng là nơi giọt nước chạm cành." height="540" loading="lazy" loop="" muted="" playsinline="" poster="../media/hue-rain.jpg" preload="none" role="img" src="../media/hue-rain.mp4" width="960"></video><figcaption><span lang="en">Blue marks falling drops. Gold marks contact.</span><span lang="vi">Vệt xanh là hạt mưa. Chấm vàng là nơi giọt nước chạm cành.</span></figcaption></figure></div><div class="say"><h3><span lang="en">Rain on branches</span><span lang="vi">Mưa trên cành</span></h3><p><span lang="en">A drop strikes a branch, gathers at its tip and falls again. The diagram enlarges a few drops so you can see the pause.</span><span lang="vi">Mưa chạm cành, đọng ở đầu nhánh rồi mới nhỏ xuống. Hình bên phóng lớn vài giọt để bạn thấy rõ khoảng ngừng ấy.</span></p></div></div>
-<div class="study" id="hue-petals"><div class="view"><figure class="pic fit" style="--r:1.7778"><video aria-label="Seven paths on the left. A closer view of the landing on the right." class="loop" data-vi="Bên trái là đường rơi của bảy cánh hoa. Bên phải phóng lớn chỗ hoa chạm đất." height="540" loading="lazy" loop="" muted="" playsinline="" poster="../media/hue-petals.jpg" preload="none" role="img" src="../media/hue-petals.mp4" width="960"></video><figcaption><span lang="en">Seven paths on the left. A closer view of the landing on the right.</span><span lang="vi">Bên trái là đường rơi của bảy cánh hoa. Bên phải phóng lớn chỗ hoa chạm đất.</span></figcaption></figure></div><div class="say"><h3><span lang="en">Falling petals</span><span lang="vi">Cánh đào rơi</span></h3><p><span lang="en">Rain weighs the petals down. They break free at different moments, drift a little sideways and settle on the wet paving.</span><span lang="vi">Cánh đào thấm nước, nặng dần rồi lần lượt rời cành. Mỗi cánh chỉ chao nhẹ sang bên trước khi nằm lại trên nền gạch ướt.</span></p></div></div>
-</section>
+<div class="study" id="hue-gnm">
+<div class="say"><h3><span lang="vi">Bàn tay cầm đèn</span><span lang="en">Holding the lantern</span></h3>
+<p><span lang="vi">Trợ lý chia tay áo thành hai phần gặp nhau ở khuỷu. Quai đèn và cổ tay dùng chung một điểm. Đối chiếu vai bên cầm đèn ở hai nửa hình để xem khung người GNM dẫn chuyển động trong tranh.</span><span lang="en">The agent divided the sleeve at the elbow and gave the wrist and handle a common point. Compare the lantern-side shoulder in the two views to see how the GNM body guides the painted figure.</span></p></div>
+<div class="view"><figure class="pic fit" style="--r:1.7778"><video aria-label="Left, a 64-joint reference. Right, the lantern in the film." class="loop" data-vi="Bên trái là khung 64 khớp. Bên phải là cảnh cầm đèn trong phim." height="540" loading="lazy" loop="" muted="" playsinline="" poster="../media/hue-gnm.jpg" preload="none" role="img" src="../media/hue-gnm.mp4" width="960"></video><figcaption><span lang="en">Left, a 64-joint reference. Right, the lantern in the film.</span><span lang="vi">Bên trái là khung 64 khớp. Bên phải là cảnh cầm đèn trong phim.</span></figcaption></figure></div>
+<button class="jump" data-jump="24"><span lang="vi">Xem trong phim ở 00:24</span><span lang="en">Watch in the film at 00:24</span></button>
+</div>
 
-<nav id="more-films" aria-label="More films" data-vi="Xem phim khác"></nav>
+<div class="study" id="hue-mocap">
+<div class="say"><h3><span lang="vi">Dáng đi của hai mẹ con</span><span lang="en">Mother and child in step</span></h3>
+<p><span lang="en">Motion capture tracks 33 landmarks on each person. The child takes more steps to cover the same ground. Watch the knees as the two fall out of step and meet again.</span><span lang="vi">MoCap ghi lại 33 điểm trên cơ thể mỗi người. Để theo kịp mẹ, em bé phải bước nhiều bước ngắn hơn. Nhìn hai đầu gối, bạn sẽ thấy lúc hai mẹ con cùng nhịp, lúc lại lệch nhau.</span></p></div>
+<div class="view"><figure class="pic fit" style="--r:1.7778"><video aria-label="Gold marks the adult, blue the child." class="loop" data-vi="Nét vàng là người lớn, nét xanh là em bé." height="540" loading="lazy" loop="" muted="" playsinline="" poster="../media/hue-mocap.jpg" preload="none" role="img" src="../media/hue-mocap.mp4" width="960"></video><figcaption><span lang="en">Gold marks the adult, blue the child.</span><span lang="vi">Nét vàng là người lớn, nét xanh là em bé.</span></figcaption></figure></div>
+<button class="jump" data-jump="8"><span lang="vi">Xem trong phim ở 00:08</span><span lang="en">Watch in the film at 00:08</span></button>
+</div>
+
+<div class="study" id="hue-rain">
+<div class="say"><h3><span lang="en">Rain on branches</span><span lang="vi">Mưa trên cành</span></h3>
+<p><span lang="vi">Trợ lý giữ giọt nước ở đầu nhánh một lúc sau khi mưa chạm cành. Hình phóng lớn cho thấy giọt nước tích lại, nặng dần rồi rơi.</span><span lang="en">The agent held each drop at the tip of a twig after the rain struck. The enlarged view shows water gathering, growing heavier and finally falling.</span></p></div>
+<div class="view"><figure class="pic fit" style="--r:1.7778"><video aria-label="Blue marks falling drops. Gold marks contact." class="loop" data-vi="Vệt xanh là hạt mưa. Chấm vàng là nơi giọt nước chạm cành." height="540" loading="lazy" loop="" muted="" playsinline="" poster="../media/hue-rain.jpg" preload="none" role="img" src="../media/hue-rain.mp4" width="960"></video><figcaption><span lang="en">Blue marks falling drops. Gold marks contact.</span><span lang="vi">Vệt xanh là hạt mưa. Chấm vàng là nơi giọt nước chạm cành.</span></figcaption></figure></div>
+<button class="jump" data-jump="8"><span lang="vi">Xem trong phim ở 00:08</span><span lang="en">Watch in the film at 00:08</span></button>
+</div>
+
+<div class="study" id="hue-petals">
+<div class="say"><h3><span lang="en">Falling petals</span><span lang="vi">Cánh đào rơi</span></h3>
+<p><span lang="vi">Bảy cánh đào thấm nước rồi lần lượt rời cành. Trợ lý đặt thời điểm rơi riêng cho từng cánh và giảm độ chao khi cánh hoa chạm nền gạch ướt.</span><span lang="en">Seven wet petals come loose one by one. The agent timed each release separately and let the sideways flutter die away as the petals touched the wet paving.</span></p></div>
+<div class="view"><figure class="pic fit" style="--r:1.7778"><video aria-label="Seven paths on the left. A closer view of the landing on the right." class="loop" data-vi="Bên trái là đường rơi của bảy cánh hoa. Bên phải phóng lớn chỗ hoa chạm đất." height="540" loading="lazy" loop="" muted="" playsinline="" poster="../media/hue-petals.jpg" preload="none" role="img" src="../media/hue-petals.mp4" width="960"></video><figcaption><span lang="en">Seven paths on the left. A closer view of the landing on the right.</span><span lang="vi">Bên trái là đường rơi của bảy cánh hoa. Bên phải phóng lớn chỗ hoa chạm đất.</span></figcaption></figure></div>
+<button class="jump" data-jump="16"><span lang="vi">Xem trong phim ở 00:16</span><span lang="en">Watch in the film at 00:16</span></button>
+</div>
+</section>
+<section class="chapter" id="check">
+<h2><span lang="vi">Kiểm tra bản dựng</span><span lang="en">Checking the cut</span></h2>
+<p><span lang="vi">Xem đoạn nâng đèn ở giây 27–28. Ở bản V7, nhịp chân tính từ chuyển động trong mã chỉ còn 0,40 bước mỗi giây. Sau khi tách cử chỉ tay ở V8, cùng đoạn ấy đạt 1,07 bước mỗi giây. Trợ lý còn kiểm tra những khoảng nửa giây để tìm chỗ khựng ngắn hơn.</span><span lang="en">Watch the lantern rise between 00:27 and 00:28. In V7 the programmed gait slowed to 0.40 steps per second. With the gesture separated in V8, the same interval reached 1.07. The agent also checked half-second windows for shorter hesitations.</span></p>
+</section>
+<section class="chapter" id="tools">
+<h2><span lang="vi">Công cụ đã dùng</span><span lang="en">Tools and techniques</span></h2>
+<p><span lang="vi">MoCap ghi lại chuyển động bằng 33 điểm trên cơ thể. GNM Body dùng một khung 64 khớp để kiểm tra tầm tay, hướng vai và tư thế. Mã dựng điều khiển mưa, đèn và cánh đào.</span><span lang="en">Motion capture tracks 33 body landmarks. GNM Body provides a 64-joint reference for reach, shoulder rotation and posture. Code handles rain, lanterns and petals.</span></p>
+<a class="more" href="https://github.com/Data-Art-ember/2.5D-Fast-video/blob/main/skills/video-art/references/hue.md"><span lang="vi">Đọc tài liệu kỹ thuật trên GitHub</span><span lang="en">Read the technical notes on GitHub</span> ↗</a>
+</section>
+</article>
+</div>
+<nav aria-label="More films" data-vi="Xem phim khác" id="more-films"></nav>
 </main>
 <footer id="site-footer"></footer>
-<script src="../collection.js"></script><script src="../ui.js"></script>
-<script src="../film.js"></script><script src="../motion.js"></script>
+<script src="../collection.js?v=notes1"></script><script src="../ui.js"></script>
+<script src="../film.js?v=notes1"></script><script src="../motion.js?v=notes1"></script>
+<script src="../contents.js?v=notes1"></script><script src="../experiments.js?v=notes1"></script>
 </body></html>

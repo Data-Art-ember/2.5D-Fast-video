@@ -25,7 +25,7 @@ const collection = [
   {id:'making', category:'studio', title:['Hậu trường Fansipan', 'Making Fansipan'], duration:90, source:'fansipan-en', viSource:'fansipan-vi',
    line:['Từ bảy bức ảnh đến một bộ phim', 'From seven stills to a short film']},
   {id:'workshop', category:'studio', title:['Phía sau chuyển động', 'Inside the Motion'], duration:90, source:'intro-en',
-   line:['Năm phong cảnh, năm cách dựng', 'Five landscapes, five approaches']}
+   line:['Bốn phong cảnh, bốn cách dựng', 'Four landscapes, four approaches']}
 ]
 const pad = n => String(n).padStart(2,'0')
 const stamp = seconds => pad(Math.floor(seconds/60))+':'+pad(seconds%60)

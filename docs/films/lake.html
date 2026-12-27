@@ -1,63 +1,122 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Hoàn Kiếm Lake · video-art</title>
-<meta name="description" content="Beneath the trees by Hoàn Kiếm Lake, a leaf touches the water. Ripples spread from the point where it lands.">
-<meta name="theme-color" content="#101110">
-<meta property="og:title" content="Hoàn Kiếm Lake · video-art">
-<meta property="og:description" content="Beneath the trees by Hoàn Kiếm Lake, a leaf touches the water. Ripples spread from the point where it lands.">
-<meta property="og:image" content="https://data-art-ember.github.io/2.5D-Fast-video/stills/lake.jpg">
-<meta property="og:url" content="https://data-art-ember.github.io/2.5D-Fast-video/films/lake.html">
-<link rel="icon" href="../mark.svg">
-<link rel="stylesheet" href="../style.css?v=gallery1">
-<link rel="stylesheet" href="../studies.css">
-<link rel="stylesheet" href="../film.css">
+<meta content="Beneath the trees by Hoàn Kiếm Lake, a leaf touches the water. Ripples spread from the point where it lands." name="description"/>
+<meta content="#101110" name="theme-color"/>
+<meta content="Hoàn Kiếm Lake · video-art" property="og:title"/>
+<meta content="Beneath the trees by Hoàn Kiếm Lake, a leaf touches the water. Ripples spread from the point where it lands." property="og:description"/>
+<meta content="https://data-art-ember.github.io/2.5D-Fast-video/stills/lake.jpg" property="og:image"/>
+<meta content="https://data-art-ember.github.io/2.5D-Fast-video/films/lake.html" property="og:url"/>
+<link href="../mark.svg" rel="icon"/>
+<link href="../style.css?v=gallery1" rel="stylesheet"/>
+<link href="../studies.css" rel="stylesheet"/>
+<link href="../film.css?v=notes1" rel="stylesheet"/>
 <script src="../locale.js"></script>
+
+<link href="../experiments.css?v=notes1" rel="stylesheet"/>
 </head>
 <body data-film="lake" id="top">
 <header id="site-header"></header>
-<main class="wrap">
-<div class="trail"><a href="../index.html#gallery" data-local>← <span lang="vi">Thư viện phim</span><span lang="en">Film gallery</span></a><span>10 / 13</span></div>
-<section class="showing">
- <div class="picture">
-  <video class="film" playsinline controls poster="../stills/lake.jpg" preload="none" aria-label="Hoàn Kiếm Lake" data-vi="Hồ Gươm" style="--ratio:1440/782"></video>
-  <noscript><a href="../media/hoan-kiem-lake.mp4">MP4 · 00:20</a></noscript>
- </div>
- <div class="synopsis">
-  <div class="film-label"><span lang="vi">Một thoáng Hà Nội</span><span lang="en">A moment in Hà Nội</span> · 00:20</div>
-  <h1><span lang="vi">Hồ Gươm</span><span lang="en">Hoàn Kiếm Lake</span></h1>
-  <p class="lead"><span lang="vi">Dưới tán cây ven Hồ Gươm, một chiếc lá chạm mặt nước. Vòng sóng lan ra từ đúng điểm lá vừa rơi.</span><span lang="en">Beneath the trees by Hoàn Kiếm Lake, a leaf touches the water. Ripples spread from the point where it lands.</span></p>
-  <h2 class="cue-label"><span lang="vi">Xem theo cảnh</span><span lang="en">Jump to a scene</span></h2>
-  <div class="chapters"><button data-time="0"><time>00:00</time><span lang="vi">Cành cây ven hồ</span><span lang="en">Branches by the lake</span></button>
-<button data-time="6"><time>00:06</time><span lang="vi">Những nhịp chèo</span><span lang="en">Oar strokes</span></button>
-<button data-time="13"><time>00:13</time><span lang="vi">Mặt nước dưới tán lá</span><span lang="en">Water beneath the canopy</span></button>
+<main class="wrap"><div class="journal">
+<aside class="rail-menu">
+<div class="trail"><a data-local="" href="../index.html#gallery">← <span lang="vi">Thư viện phim</span><span lang="en">Film gallery</span></a><span>10 / 13</span></div>
+<button aria-controls="contents" aria-expanded="false" class="reveal" hidden=""><span><span lang="vi">Mục lục</span><span lang="en">Contents</span></span><span class="active-name"></span></button>
+<div class="index-label"><span lang="vi">Mục lục</span><span lang="en">Contents</span></div>
+<nav aria-label="Film contents" data-vi="Mục lục phim" id="contents">
+<a href="#film"><span lang="vi">Xem phim</span><span lang="en">Watch the film</span></a>
+<a href="#craft"><span lang="vi">Vòng sóng bắt đầu từ đâu?</span><span lang="en">Where does a ripple begin?</span></a>
+<a href="#study"><span lang="vi">Đọc sơ đồ chuyển động</span><span lang="en">Reading the motion study</span></a>
+<a href="#bones"><span lang="vi">Cành lớn đỡ cành nhỏ</span><span lang="en">A tree is not a sheet of paper</span></a>
+<a href="#leaf"><span lang="vi">Chiếc lá rời cành</span><span lang="en">A leaf lets go</span></a>
+<a href="#rower"><span lang="vi">Một nhịp chèo dài 2,6 giây</span><span lang="en">A 2.6-second stroke</span></a>
+<a href="#check"><span lang="vi">Kiểm tra bản dựng</span><span lang="en">Checking the cut</span></a>
+<a href="#tools"><span lang="vi">Công cụ đã dùng</span><span lang="en">Tools and techniques</span></a>
+</nav>
+<button aria-pressed="false" class="loop-control" hidden=""></button>
+</aside>
+<article>
+<section class="showing" id="film">
+<div class="synopsis">
+
+<div class="kicker"><span lang="vi">Cách trợ lý dựng phim</span><span lang="en">How the agent made this film</span></div>
+<h1><span lang="vi">Hồ Gươm</span><span lang="en">Hoàn Kiếm Lake</span></h1>
+<div class="film-label"><span lang="vi">Một thoáng Hà Nội</span><span lang="en">A moment in Hà Nội</span> · 00:20</div>
+<p class="lead"><span lang="vi">Dưới tán cây ven Hồ Gươm, một chiếc lá chạm mặt nước. Vòng sóng lan ra từ đúng điểm lá vừa rơi.</span><span lang="en">Beneath the trees by Hoàn Kiếm Lake, a leaf touches the water. Ripples spread from the point where it lands.</span></p>
+<div class="picture">
+<video aria-label="Hoàn Kiếm Lake" class="film" controls="" data-vi="Hồ Gươm" playsinline="" poster="../stills/lake.jpg" preload="none" style="--ratio:1440/782"></video>
+<noscript><a href="../media/hoan-kiem-lake.mp4">MP4 · 00:20</a></noscript>
+</div>
+<h2 class="cue-label"><span lang="vi">Xem theo cảnh</span><span lang="en">Jump to a scene</span></h2>
+<div class="chapters short" style="--count:3"><button data-time="0"><span class="strip"><img alt="" loading="lazy" src="../frames/lake-0.jpg"/><time>00:00</time></span><span lang="vi">Cành cây ven hồ</span><span lang="en">Branches by the lake</span></button>
+<button data-time="6"><span class="strip"><img alt="" loading="lazy" src="../frames/lake-6.jpg"/><time>00:06</time></span><span lang="vi">Những nhịp chèo</span><span lang="en">Oar strokes</span></button>
+<button data-time="13"><span class="strip"><img alt="" loading="lazy" src="../frames/lake-13.jpg"/><time>00:13</time></span><span lang="vi">Mặt nước dưới tán lá</span><span lang="en">Water beneath the canopy</span></button>
+</div>
+</div>
+</section>
+<section class="chapter" id="craft">
+<h2><span lang="vi">Vòng sóng bắt đầu từ đâu?</span><span lang="en">Where does a ripple begin?</span></h2>
+<p><span lang="vi">Trợ lý nối các nhánh cây ven hồ vào cành lớn, rồi chọn chiếc lá sẽ rời cành. Từ lúc rời cuống đến khi nằm trên nước, lá có một đường đi riêng. Chính đường đi ấy quyết định lúc nào mặt hồ bắt đầu gợn.</span><span lang="en">The agent attached the smaller branches to their parent limbs and chose a leaf to let go. From the moment it leaves the stem until it settles, the leaf follows its own path. That trajectory determines exactly when the water first stirs.</span></p>
+<p><span lang="vi">Khi lá chạm hồ, mã lưu vị trí và thời điểm va chạm. Mỗi vòng sóng lớn dần quanh vị trí đã lưu. Lá vẫn có thể trôi đi theo dòng nước. Tách hai chuyển động ấy giúp tâm sóng không chạy theo lá.</span><span lang="en">On contact, the code records the position and time. Each ring expands around that stored point. Meanwhile the leaf can drift on the current. Keeping these motions separate lets the centre of the ripple stay where the leaf first landed.</span></p>
+<figure class="lab diagram" hidden="">
+<div class="lab-caption"><span lang="vi">Mô phỏng tương tác</span><span lang="en">Interactive illustration</span></div>
+<svg aria-hidden="true" class="sketch" preserveaspectratio="xMidYMid meet" viewbox="0 0 800 292"></svg>
+<div class="rail"><span><span lang="vi">Rời cành</span><span lang="en">Release</span></span><input aria-describedby="try-note" aria-label="Where does a ripple begin?" data-vi="Vòng sóng bắt đầu từ đâu?" id="scrub" max="100" min="0" type="range" value="77"/><span><span lang="vi">Trôi trên nước</span><span lang="en">Drift</span></span></div>
+<figcaption id="try-note"><span lang="vi">Kéo qua thời điểm lá chạm nước rồi kéo ngược lại. Dấu sáng giữ vị trí ban đầu ngay cả khi lá đã trôi xa.</span><span lang="en">Scrub past the splash and back again. The pale dot stays at the original point of impact as the leaf drifts away.</span></figcaption>
+</figure>
+</section>
+<section aria-label="Shot notes" class="studies" data-vi="Ghi chú từng cảnh">
+<div class="study split-study" id="study">
+<div class="say"><h3><span lang="vi">Đọc sơ đồ chuyển động</span><span lang="en">Reading the motion study</span></h3>
+<p><span lang="vi">Kéo thanh chia để so phim với bản vẽ chuyển động ở cùng một thời điểm. Chọn một chi tiết nhỏ và theo dõi đường đi của nó qua cả hai nửa hình.</span><span lang="en">Slide the divider to compare the film with its motion drawing at the same instant. Pick one detail and follow its path across the two views.</span></p><table class="tally"><thead><tr><th scope="col"><span lang="en">What the agent handled</span><span lang="vi">Chi tiết mô phỏng</span></th><th scope="col"><span lang="en">Count</span><span lang="vi">Số lượng</span></th></tr></thead><tbody><tr><th scope="row"><span lang="en">Jointed pieces of branch</span><span lang="vi">Đoạn cành nối khớp</span></th><td><span lang="en">9,163</span><span lang="vi">9.163</span></td></tr><tr><th scope="row"><span lang="en">Clusters of leaves</span><span lang="vi">Cụm lá</span></th><td>278</td></tr><tr><th scope="row"><span lang="en">Falling leaves, birds</span><span lang="vi">Lá rơi, chim</span></th><td>18, 17</td></tr><tr><th scope="row"><span lang="en">Frames drawn</span><span lang="vi">Khung hình đã vẽ</span></th><td><span lang="en">1,200</span><span lang="vi">1.200</span></td></tr><tr><th scope="row"><span lang="en">Branch positions, whole film</span><span lang="vi">Lượt tính vị trí cành</span></th><td><span lang="en">11 million</span><span lang="vi">11 triệu</span></td></tr><tr><th scope="row"><span lang="en">Estimated render time</span><span lang="vi">Kết xuất ước tính</span></th><td><span lang="en">6.5 min</span><span lang="vi">6,5 phút</span></td></tr></tbody></table></div>
+<div class="view"><figure class="look fit" data-src="../media/x-hoan-kiem-lake.mp4" style="--w:1280;--h:694;--r:1.8444">
+<div class="stage"><canvas aria-label="Hoàn Kiếm Lake beside its drawing: a gold skeleton of branches, orange leaf marks, a boat outline and rings on the water" data-vi="Hồ Gươm bên cạnh bản nháp: bộ xương cành cây màu vàng, dấu lá màu cam, nét vẽ chiếc ghe và vòng sóng trên mặt nước" height="694" role="img" width="1280"></canvas><img alt="" data-poster="" height="1388" hidden="" loading="eager" src="../media/x-hoan-kiem-lake.webp" width="1280"/><i aria-hidden="true" class="cut"></i><input aria-label="Show more of the film or more of the drawing" data-vi="Kéo để xem phim hoặc xem nét vẽ" max="100" min="0" step="1" type="range" value="50"/></div>
+<figcaption><span lang="en">Look for the rower, and the ruler beside the tower.</span><span lang="vi">Thước bên cạnh Tháp Rùa giúp ước lượng kích thước chiếc thuyền.</span></figcaption></figure></div>
+<button class="jump" data-jump="0"><span lang="vi">Xem trong phim ở 00:00</span><span lang="en">Watch in the film at 00:00</span></button>
 </div>
 
- </div>
-</section>
-<section class="craft" id="craft">
- <div class="study-heading"><h2><span lang="vi">Sau <em>khung hình</em></span><span lang="en">Behind <em>the frame</em></span></h2><button class="loop-control" aria-pressed="false"></button></div>
- <div class="study split-study"><div class="view"><figure class="look fit" data-src="../media/x-hoan-kiem-lake.mp4" style="--w:1280;--h:694;--r:1.8444">
-<div class="stage"><canvas aria-label="Hoàn Kiếm Lake beside its drawing: a gold skeleton of branches, orange leaf marks, a boat outline and rings on the water" data-vi="Hồ Gươm bên cạnh bản nháp: bộ xương cành cây màu vàng, dấu lá màu cam, nét vẽ chiếc ghe và vòng sóng trên mặt nước" height="694" role="img" width="1280"></canvas><img alt="" data-poster="" height="1388" hidden="" loading="eager" src="../media/x-hoan-kiem-lake.webp" width="1280"/><i aria-hidden="true" class="cut"></i><input aria-label="Show more of the film or more of the drawing" data-vi="Kéo để xem phim hoặc xem nét vẽ" max="100" min="0" step="1" type="range" value="50"/></div>
-<figcaption><span lang="en">Look for the rower, and the ruler beside the tower.</span><span lang="vi">Thước bên cạnh Tháp Rùa giúp ước lượng kích thước chiếc thuyền.</span></figcaption></figure></div><div class="say"><h3><span lang="vi">Phim và sơ đồ chuyển động</span><span lang="en">Film and motion study</span></h3><table class="tally"><thead><tr><th scope="col"><span lang="en">What the agent handled</span><span lang="vi">Chi tiết mô phỏng</span></th><th scope="col"><span lang="en">Count</span><span lang="vi">Số lượng</span></th></tr></thead><tbody><tr><th scope="row"><span lang="en">Jointed pieces of branch</span><span lang="vi">Đoạn cành nối khớp</span></th><td><span lang="en">9,163</span><span lang="vi">9.163</span></td></tr><tr><th scope="row"><span lang="en">Clusters of leaves</span><span lang="vi">Cụm lá</span></th><td>278</td></tr><tr><th scope="row"><span lang="en">Falling leaves, birds</span><span lang="vi">Lá rơi, chim</span></th><td>18, 17</td></tr><tr><th scope="row"><span lang="en">Frames drawn</span><span lang="vi">Khung hình đã vẽ</span></th><td><span lang="en">1,200</span><span lang="vi">1.200</span></td></tr><tr><th scope="row"><span lang="en">Branch positions, whole film</span><span lang="vi">Lượt tính vị trí cành</span></th><td><span lang="en">11 million</span><span lang="vi">11 triệu</span></td></tr><tr><th scope="row"><span lang="en">Estimated render time</span><span lang="vi">Kết xuất ước tính</span></th><td><span lang="en">6.5 min</span><span lang="vi">6,5 phút</span></td></tr></tbody></table></div></div>
-<div class="study" id="bones"><div class="view"><figure class="pic fit" style="--r:1.8750"><video aria-label="The same branches twice: on the left a grid that bends as one sheet, on the right a jointed gold skeleton" class="loop" data-vi="Cùng một cành cây: bên trái là tấm lưới cong cả mảng, bên phải là bộ xương vàng có khớp" height="640" loading="lazy" loop="" muted="" playsinline="" poster="../drawings/lake-sheet-skeleton.webp" preload="none" role="img" src="../drawings/lake-sheet-skeleton.mp4" width="1200"></video><figcaption><span lang="en">Version one bends the whole sheet. Version two lets every joint decide.</span><span lang="vi">So sánh khi uốn cả vùng ảnh và khi chỉ xoay từng nhánh quanh điểm nối.</span></figcaption></figure></div><div class="say"><h3><span lang="en">A tree is not a sheet of paper</span><span lang="vi">Cành lớn đỡ cành nhỏ</span></h3>
-<p><span lang="en">In the first version the branches moved like crumpled paper. The code was bending the air, and the wood bent along with it.</span><span lang="vi">Khi uốn cả vùng ảnh, những khoảng trống giữa các cành cũng bị kéo méo.</span></p>
-<p><span lang="en">So the second version went looking for bones. Every twig is joined to the one that carries it. Heavy limbs take their time. Thin ones tremble.</span><span lang="vi">Mã dựng xác định điểm nối của từng nhánh. Cành lớn chỉ nghiêng nhẹ, còn những nhánh mảnh ở đầu cành rung nhanh hơn.</span></p>
-</div></div>
-<div class="study" id="leaf"><div class="view"><figure class="pic fit" style="--r:1.5929"><img alt="Thirteen moments of one leaf swaying down and touching the water, where rings spread" data-vi="Mười ba khoảnh khắc của một chiếc lá chao xuống và chạm mặt nước, vòng sóng lan ra" decoding="async" height="1130" loading="lazy" src="../drawings/lake-leaf.webp" width="1800"/><figcaption><span lang="en">One leaf, just under four seconds of falling, spread out from left to right.</span><span lang="vi">Đọc từ trái sang phải để theo dõi gần bốn giây rơi của một chiếc lá.</span></figcaption></figure></div><div class="say"><h3><span lang="en">A leaf lets go</span><span lang="vi">Chiếc lá rời cành</span></h3>
-<p><span lang="en">A leaf does not drop. It tips, slides, hesitates and slides back the other way.</span><span lang="vi">Chiếc lá xoay nhẹ, lướt sang một bên rồi đổi hướng khi gần chạm nước.</span></p>
-<p><span lang="en">Just above the lake it lies flat, and the ring opens exactly where it lands.</span><span lang="vi">Lá nằm dần trên mặt hồ. Vòng sóng tiếp tục lan từ điểm chạm ban đầu ngay cả khi lá trôi đi.</span></p>
-</div></div>
-<div class="study" id="rower"><div class="view"><figure class="pic fit" style="--r:2.6471"><img alt="Six moments of one oar stroke by a rower in a conical hat, standing at the stern" data-vi="Sáu khoảnh khắc của một nhịp chèo, người chèo đội nón lá đứng ở đuôi ghe" decoding="async" height="680" loading="lazy" src="../drawings/lake-rower.webp" width="1800"/><figcaption><span lang="en">One stroke, drawn about three times larger than in the film.</span><span lang="vi">Một nhịp chèo, phóng lớn khoảng ba lần.</span></figcaption></figure></div><div class="say"><h3><span lang="en">Someone is rowing</span><span lang="vi">Một nhịp chèo dài 2,6 giây</span></h3>
+<div class="study" id="bones">
+<div class="say"><h3><span lang="en">A tree is not a sheet of paper</span><span lang="vi">Cành lớn đỡ cành nhỏ</span></h3>
+<p><span lang="vi">Lúc đầu cả những khoảng trời giữa cành cũng cong theo tán cây. Trợ lý đánh dấu từng chỗ nhánh nhỏ nối với cành lớn. Khi cành mẹ nghiêng, nó mang các nhánh con đi cùng. Đầu nhánh vẫn rung thêm một chút.</span><span lang="en">At first even the sky between the branches bent with the canopy. The agent marked each fork. A moving limb now carries its smaller branches with it, and the tips add a tremor of their own.</span></p>
+</div>
+<div class="view"><figure class="pic fit" style="--r:1.8750"><video aria-label="The same branches twice: on the left a grid that bends as one sheet, on the right a jointed gold skeleton" class="loop" data-vi="Cùng một cành cây: bên trái là tấm lưới cong cả mảng, bên phải là bộ xương vàng có khớp" height="640" loading="lazy" loop="" muted="" playsinline="" poster="../drawings/lake-sheet-skeleton.webp" preload="none" role="img" src="../drawings/lake-sheet-skeleton.mp4" width="1200"></video><figcaption><span lang="en">Compare bending the whole image with rotating each branch at its joint.</span><span lang="vi">So sánh khi uốn cả vùng ảnh và khi chỉ xoay từng nhánh quanh điểm nối.</span></figcaption></figure></div>
+<button class="jump" data-jump="0"><span lang="vi">Xem trong phim ở 00:00</span><span lang="en">Watch in the film at 00:00</span></button>
+</div>
+
+<div class="study" id="leaf">
+<div class="say"><h3><span lang="en">A leaf lets go</span><span lang="vi">Chiếc lá rời cành</span></h3>
+<p><span lang="vi">Chiếc lá xoay nhẹ, lướt sang một bên rồi đổi hướng khi gần chạm nước. Lá chuyển dần từ tư thế nghiêng sang nằm ngang. Lúc này vòng sóng đầu tiên mới mở ra.</span><span lang="en">The leaf tips, slips sideways and changes direction as it nears the lake. It goes from edge-on to almost flat. Only then does the first ring appear.</span></p>
+</div>
+<div class="view"><figure class="pic fit" style="--r:1.5929"><img alt="Thirteen moments of one leaf swaying down and touching the water, where rings spread" data-vi="Mười ba khoảnh khắc của một chiếc lá chao xuống và chạm mặt nước, vòng sóng lan ra" decoding="async" height="1130" loading="lazy" src="../drawings/lake-leaf.webp" width="1800"/><figcaption><span lang="en">One leaf, just under four seconds of falling, spread out from left to right.</span><span lang="vi">Đọc từ trái sang phải để theo dõi gần bốn giây rơi của một chiếc lá.</span></figcaption></figure></div>
+<button class="jump" data-jump="13"><span lang="vi">Xem trong phim ở 00:13</span><span lang="en">Watch in the film at 00:13</span></button>
+</div>
+
+<div class="study" id="rower">
+<div class="say"><h3><span lang="vi">Một nhịp chèo dài 2,6 giây</span><span lang="en">A 2.6-second stroke</span></h3>
 <p><span lang="en">Using the tower’s estimated height of nine metres as a reference gives the boat a length of roughly four and a half metres.</span><span lang="vi">Chiều cao ước tính của Tháp Rùa là 9 m. Lấy tháp làm mốc, chiếc thuyền trong ảnh được dựng với chiều dài khoảng 4,5 m.</span></p>
 <p><span lang="en">Every stroke takes 2.6 seconds. The boat hurries a little, then glides.</span><span lang="vi">Khi mái chèo đẩy nước, thuyền tăng tốc. Lúc người chèo nhấc mái lên, thuyền tiếp tục lướt theo quán tính.</span></p>
-</div></div>
+</div>
+<div class="view"><figure class="pic fit" style="--r:2.6471"><img alt="Six moments of one oar stroke by a rower in a conical hat, standing at the stern" data-vi="Sáu khoảnh khắc của một nhịp chèo, người chèo đội nón lá đứng ở đuôi ghe" decoding="async" height="680" loading="lazy" src="../drawings/lake-rower.webp" width="1800"/><figcaption><span lang="en">One stroke, drawn about three times larger than in the film.</span><span lang="vi">Một nhịp chèo, phóng lớn khoảng ba lần.</span></figcaption></figure></div>
+<button class="jump" data-jump="6"><span lang="vi">Xem trong phim ở 00:06</span><span lang="en">Watch in the film at 00:06</span></button>
+</div>
 </section>
-
-<nav id="more-films" aria-label="More films" data-vi="Xem phim khác"></nav>
+<section class="chapter" id="check">
+<h2><span lang="vi">Kiểm tra bản dựng</span><span lang="en">Checking the cut</span></h2>
+<p><span lang="vi">Xem mặt nước dưới tán cây ở tốc độ chậm. Vòng đầu tiên chỉ được xuất hiện sau khi lá chạm hồ. Rồi nhìn lên tán cây. Các khoảng trời giữa nhánh vẫn giữ được đường nét dù đầu cành rung nhẹ.</span><span lang="en">Watch the water below the canopy in slow motion. The first ring should appear only when the leaf lands. Then look up. The gaps between the branches keep their shape even as the finer tips tremble.</span></p>
+</section>
+<section class="chapter" id="tools">
+<h2><span lang="vi">Công cụ đã dùng</span><span lang="en">Tools and techniques</span></h2>
+<p><span lang="vi">Bộ khớp 2D nối cành lớn và nhánh nhỏ. Mã lưu từng lần chạm mặt nước, tính tuổi của vòng sóng và điều chỉnh vận tốc thuyền theo nhịp chèo.</span><span lang="en">A 2D joint system connects the branches. Code records water contacts, ages each ripple and varies boat speed with the rowing stroke.</span></p>
+<a class="more" href="https://github.com/Data-Art-ember/2.5D-Fast-video/blob/main/skills/video-art/references/ho-guom.md"><span lang="vi">Đọc tài liệu kỹ thuật trên GitHub</span><span lang="en">Read the technical notes on GitHub</span> ↗</a>
+</section>
+</article>
+</div>
+<nav aria-label="More films" data-vi="Xem phim khác" id="more-films"></nav>
 </main>
 <footer id="site-footer"></footer>
-<script src="../collection.js"></script><script src="../ui.js"></script>
-<script src="../film.js"></script><script src="../motion.js"></script>
+<script src="../collection.js?v=notes1"></script><script src="../ui.js"></script>
+<script src="../film.js?v=notes1"></script><script src="../motion.js?v=notes1"></script>
+<script src="../contents.js?v=notes1"></script><script src="../experiments.js?v=notes1"></script>
 </body></html>

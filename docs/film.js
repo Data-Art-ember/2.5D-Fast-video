@@ -37,13 +37,17 @@ function markTime(){
   }
 }
 film.addEventListener('timeupdate',markTime)
-cues.forEach(button=>button.onclick=()=>{
-  const t=Number(button.dataset.time)
+function playAt(t){
   film.currentTime=t
   activate()
   const rect=film.getBoundingClientRect()
-  if(rect.top<67||rect.bottom>innerHeight)film.scrollIntoView({block:'center'})
-})
+  if(rect.top<parseFloat(getComputedStyle(root).scrollPaddingTop)||rect.bottom>innerHeight){
+    film.scrollIntoView({block:'center',behavior:'instant'})
+  }
+  film.focus({preventScroll:true})
+}
+cues.forEach(b=>b.onclick=()=>playAt(Number(b.dataset.time)))
+$$('[data-jump]').forEach(b=>b.onclick=()=>playAt(Number(b.dataset.jump)))
 film.addEventListener('error',()=>{
   if($('.backup',film.parentElement))return
   film.insertAdjacentHTML('afterend',`<a class="backup" href="${mediaURL(currentFilm)}">${both(['Mở trực tiếp tệp MP4','Open the MP4 directly'])} ↗</a>`)
