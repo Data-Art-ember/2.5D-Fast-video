@@ -10,6 +10,8 @@ Chia thời lượng thành cảnh, ghi hình mở, hành động, hình kết v
 
 ## Pencil · Vẽ chì
 
+[Hybrid](pencil-hybrid.md) là cách dựng mặc định của Pencil trong Auto và Director. Khi thiếu tranh, trợ lý dùng công cụ tạo ảnh của Codex trước và Google Flow Images dự phòng. Mỗi trường phái vẫn giữ bộ nét và bảng màu riêng.
+
 Khi người dùng chọn [Pencil](pencil.md), giới thiệu [tám trường phái](pencil.jpg) để chọn. Con số xác định chất liệu. A và B là hai bối cảnh tham khảo. Đặt góc máy độc lập với chất liệu. Ví dụ có thể giữ màu cỏ Tà Xùa, chọn chì màu số 4 và đặt người nhỏ trong khoảng rộng kiểu Đêm tuyết. Không tự thêm tuyết. Nếu người dùng đã chọn hoặc giao toàn quyền, ghi lựa chọn rồi tiếp tục. Dùng Auto hoặc Director như các phim khác.
 
 ## Ba cách bố cục

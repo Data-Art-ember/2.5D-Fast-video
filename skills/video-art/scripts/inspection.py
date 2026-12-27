@@ -35,7 +35,16 @@ def build(root):
         media = [k for k in plan.get('styles', {}) if k.startswith('pencil-')]
         selected = s.get('pencil') or (media[0] if len(media) == 1 else None)
         if selected in media:
-            title += ' · Pencil ' + selected[7:]
+            from pencil_queue import LABELS, method
+            title += ' · Pencil ' + selected[7:] + ' · ' + LABELS[method(plan)]
+            if s.get('pencil_assets'):
+                from pencil_queue import jobs
+                accepted = {j['id']: j for j in jobs(root) if j['status']=='ready'}
+                names = s['pencil_assets']
+                need(set(names) <= accepted.keys(), 'Review the drawings before building the board')
+                images[key]['art'] = [
+                    [name, quote(accepted[name]['file']), accepted[name]['source']] for name in names
+                ]
         titles.append([title, f"{s.get('start',start)}–{s['end']} s"])
         start=s['end']
     text = (root / 'Prompt.md').read_text()
@@ -57,6 +66,10 @@ def build(root):
         anchor,action,time,test=prompts.pop(k)
         actor=actors.get(k,{})
         note=actor.get('source_review','')
+        ordered = next(s.get('z_order', []) for s in shots if s['id']==shot)
+        if k in ordered:
+            note=f"Lớp {ordered.index(k)+1}/{len(ordered)} · {note}"
+
         if 'flow' in actor:
             spec=actor['flow']
             status='đã gắn' if actor.get('flow_index_sha256') else 'chờ duyệt'

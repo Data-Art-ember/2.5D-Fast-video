@@ -36,6 +36,8 @@ Use the [12 layers](prompt-studio.md) in order with headings from `## 1 Intent` 
 
 ## Pencil within Auto and Director
 
+[Pencil Hybrid](pencil-hybrid.md) is the default in Auto and Director. Follow its 14 steps for art preparation, still provenance, per-object tests and 48 fps delivery. Generate missing stills through Codex image_gen first, then Google Flow Images only on a documented technical or visual failure. Existing art may be reused. Pencil still acquisition comes before motion allocation. Apply the usual preparation budget to the remaining work.
+
 Choose [Pencil](pencil.md) as a medium with any composition. When the user selects Pencil without a number, show [eight samples](pencil.jpg) and ask once which they want. Honour a specific choice or a delegated one-pass brief immediately. Record the actual pencil-1B style key or its equivalent in styles. Use [the Canvas adapter](pencil-engine.md) for 2D drawing inside the regular render.py stages. Driver pencil accepts reviewed project-local 2D landmarks with named joint groups. Measured GNM profiles still use their normal driver. Leave the two Director reviews intact. Unless the user explicitly requests compositing, keep people drawn, including clear moving leads. This takes precedence over the default plate route below.
 
 ## MotionPlan.json and sources

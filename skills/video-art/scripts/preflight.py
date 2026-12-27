@@ -59,6 +59,8 @@ def check(folder):
     pencil = {name for name in d["styles"] if name.startswith("pencil-")}
     if pencil:
         require(d.get("workflow") == 3, "Pencil films use Workflow 3")
+        from pencil_queue import asset_paths
+        asset_paths(folder, d)
         for shot in d.get("timeline", {}).get("shots", []):
             if len(pencil) > 1 or "pencil" in shot:
                 require(shot.get("pencil") in pencil, "Choose a reviewed Pencil style per shot")

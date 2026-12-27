@@ -54,7 +54,7 @@
   document.addEventListener('locale',()=>render())
   copy.onclick=async()=>{
     const mode=$('[data-mode][aria-pressed=true]')?.textContent.trim()||'Auto'
-    const start='$video-art '+mode+' · Pencil '+id+scene+' · '+local(styles[id-1][0])+'. '
+    const start='$video-art '+mode+' · Pencil '+id+scene+' · Hybrid · '+local(styles[id-1][0])+'. '
     const brief=local(scene==='A'
       ?['Dựng 15 giây cô gái áo vàng dừng trước chắn tàu. Gió lay tóc, đèn đỏ chớp rồi thanh chắn từ từ hạ xuống.','Draw a 15-second scene. A woman in a yellow jacket stops at a railway crossing. The breeze catches her hair, a red light blinks and the barrier lowers.']
       :['Dựng 15 giây cô gái áo vàng chạy dọc bờ sông. Máy quay song song với bước chân. Cỏ lau và tóc bay cùng chiều gió.','Draw a 15-second tracking shot of a woman in a yellow jacket running along a riverbank. Follow her stride and let the reeds and her hair catch the same breeze.'])

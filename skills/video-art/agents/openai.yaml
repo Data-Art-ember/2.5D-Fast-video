@@ -1,4 +1,4 @@
 interface:
   display_name: "Video Art"
   short_description: "Animate stills and draw films in eight Pencil styles"
-  default_prompt: "Use $video-art to make a film from a still or an idea. If I choose Pencil, show me the eight drawing styles. Plan each shot and check the motion in the encoded film."
+  default_prompt: "Use $video-art to make a film from a still or an idea. If I choose Pencil, show me the eight drawing styles and use Hybrid by default. Plan each shot and check the motion in the encoded film."

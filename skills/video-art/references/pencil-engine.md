@@ -20,6 +20,8 @@ Supply your own CommonJS timeline with exports.seconds, exports.cuts (increasing
 
 ## New films in Workflow 3
 
+Start with [Hybrid and the art queue](pencil-hybrid.md). Use the Python SideView example or the Canvas bridge below. For a JS scene, expose a Python isolate function that sends only the requested pose to a neutral-background drawing. Export RGB at the requested crop size. Test all visible groups before art. Legacy drawing-only examples can use explicit pure-code.
+
 Set S to the installed video-art directory. Keep project code separate. Use Node with @napi-rs/canvas and sharp accessible through NODE_PATH. For a local npm installation, set NODE_PATH to the absolute path to node_modules, then source "$S/scripts/env.sh". This checks dependencies without installing packages.
 
 1. Follow [Workflow 3](workflow3.md). Choose the plate with scripts/style.py. Record its basename and an observation under the corresponding key in MotionPlan.json, for example "styles": {"pencil-1B":{"01_jp_pencil_b.jpg":"The fine grey hatching leaves space around the warm jacket."}}. Write your own observations. Keep wide, night, close or custom alongside it for framing if desired. If using two media, list both and set each shot's pencil field to its chosen key. Review the transition separately. Use code_only for a code-only brief. Only set pencil_composite to true on an explicit user request for pasted footage. The code_only restriction always wins.
@@ -58,4 +60,4 @@ For motion, use assets/layers.cjs for a per-worker cache. Build a single memo wi
 
 For a new cast with artist-supplied poses, pin each pose at the same hip and neck and mark its contact frames before reuse. Retain a separate 48 fps clock for the camera and attached effects. For foreground feet, hands or physical contact, solve the joint and prop path at output frequency. Time spent designing new poses and time spent encoding are separate measurements.
 
-The contact test covers the bundled run cycle only. For another gait, update the anchors, limb lengths and assertions with it. For a new film, compare the actual impact frames and shadow to the planned event on both sides of each cut. A successful decode establishes timing only.
+The original contact test covers the bundled run cycle. For the Hybrid profile and depth turn run both checks in assets/pencil/hybrid. For another gait, update the anchors, limb lengths and assertions with it. For a new film, compare the actual impact frames and shadow to the planned event on both sides of each cut. A successful decode establishes timing only.

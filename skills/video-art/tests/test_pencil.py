@@ -39,6 +39,7 @@ def project(root, mode):
     d = prepare(root, mode)
     d["styles"] = {"pencil-1B": {references("pencil-1B")[0].name: "Muted river wash"}}
     d["fps"] = 24
+    d["pencil_method"] = "pure-code"  # legacy drawing with no generated assets
     file = root / "Inventory.md"
     file.write_text(file.read_text().replace("sky", "human"))
     t = np.arange(25) / 24

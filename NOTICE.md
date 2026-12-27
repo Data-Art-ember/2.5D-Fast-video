@@ -53,3 +53,7 @@ The optional WebGL renderer uses [Three.js](https://threejs.org/) under the MIT 
 The numerical reference files in [assets/motion](skills/video-art/assets/motion/README.md) include provenance and changes. The shoulder and wrist traces in row.json are adapted from [Man on rowboat by Editor](https://commons.wikimedia.org/wiki/File:Man_on_rowboat.webm), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The traces retain that license. No original footage or Google model weights are included.
 
 The 13 stills under skills/video-art/references/frames are visual examples extracted from the project films Huế V8 and Vietnam in Verse V6. They are excluded from the code licence. External artist studies are linked only. See skills/video-art/assets/motion/README.md for the sources of the derived joint signals.
+
+## Pencil motion
+
+The [walking samples and planar spring adaptation](skills/video-art/assets/pencil/hybrid/) derive from [Anime Pilot](https://github.com/andrewtdiz/anime-pilot/tree/acd77b1dc71295ae664a1c0c40779b85bf34cda2), copyright 2026 Andrew DiZenzo, under the [MIT licence](skills/video-art/assets/pencil/hybrid/LICENSE-anime-pilot.txt). The walking signal is sampled at 192 Hz, retimed and projected onto the local rig. The kit uses no Anime Pilot model, Three.js runtime or external character meshes. The summer study includes project code only. Supply your own stills, sound and optional material maps.

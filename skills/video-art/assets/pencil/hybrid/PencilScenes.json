@@ -1,0 +1,13 @@
+{
+  "style": "1B",
+  "direction": "Original Vietnamese summer. Fine graphite, warm ivory paper, pale washes. Match shadows falling to the right. Landscape plates, aim for 2K. No writing.",
+  "cast": {"girl": "Young adult woman with dark chin-length bob, ochre hooded jacket tapering gently at the waist, denim shorts and ivory sneakers. Relaxed straight back."},
+  "profiles": ["girl"],
+  "props": {"train": "Long silver local train with blue trims, full side view, nose on left, no track. Leave white margins."},
+  "shots": [
+    {"id":"A", "plate":"alley", "view":"Old doors, bicycle and trees. Side view, space for a horizontal pan. Continuous level path.", "layers":["doors","girl","leaves"], "actions":{"girl":["walk","secondary"],"leaves":["wind"]}},
+    {"id":"B", "plate":"crossing", "view":"Level crossing looking into a narrow Vietnamese lane. Empty rails across the lower third, street vanishing near centre. Paint signal housing and post at right. Leave arm clear for code.", "layers":["street","train","barrier","girl"], "actions":{"girl":["walk","idle","turn","run"],"train":["mechanism"],"barrier":["mechanism"]}},
+    {"id":"C", "plate":"river", "view":"Truss bridge in the distance, calm river, footpath in profile. Leave room for reeds on the two edges.", "layers":["water","girl","reeds"], "actions":{"girl":["run","walk","idle"],"reeds":["wind"]}},
+    {"id":"D", "plate":"wave", "view":"Waist-up three-quarter view, looking back, palm raised beside face, five distinct fingers against sky. River at left.", "closeup":true, "layers":["river","girl"], "actions":{"girl":["wave","secondary"]}}
+  ]
+}

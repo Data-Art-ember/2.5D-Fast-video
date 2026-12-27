@@ -52,7 +52,9 @@ The cover pairs the film with its motion diagram. White marks fixed areas, gold 
 
 [Pick a style and copy a prompt](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#pencil) · [15 reference plates](skills/video-art/references/pencil_art_direction_lookdev.md) · [Explore the scene code](skills/video-art/assets/sky/)
 
-Pencil is part of video-art. Ask for a pencil film and the assistant shows you eight styles. Name one or delegate the choice to go straight into Auto. Director pauses for your approval of the artwork and plan, then the motion. Pair any medium with any framing. [Getting started and dependencies](skills/video-art/references/pencil.md#english)
+**[Pencil Hybrid](skills/video-art/references/pencil-hybrid.md) is the default in Auto and Director.** Pick one of eight looks or let the assistant choose. It reuses approved artwork and creates missing backgrounds, character views and props with Codex image generation first. Google Flow Images is the fallback. Code animates foot contact, hair and fabric at 48 fps. Start with just a story in video-art.
+
+Auto checks the work as it goes. Director pauses for your approval of the drawings and plan, then of the motion. Choose **Pure Code** to draw everything in code or **Sprite** to work with pose sheets. [See the drawing and motion guide](skills/video-art/references/pencil.md#english).
 
 > $video-art Director · Pencil 1B. Draw a 15-second tracking shot of a girl running along the riverbank. Keep her shoes planted on each stride. Let her hair and the reeds catch the same breeze.
 

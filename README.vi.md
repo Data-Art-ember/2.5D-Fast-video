@@ -52,7 +52,9 @@ Trong hình trên, bên trái là phim, bên phải là sơ đồ. Màu trắng 
 
 [Chọn kiểu vẽ và sao chép lệnh](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#pencil) · [15 ảnh tham khảo](skills/video-art/references/pencil_art_direction_lookdev.md) · [Mở mã dựng cảnh](skills/video-art/assets/sky/)
 
-Pencil nằm trong video-art. Khi bạn chọn vẽ chì, trợ lý đưa tám mẫu để bạn chọn một lần. Nếu đã chỉ định kiểu vẽ hoặc muốn giao trọn phim, bạn có thể vào thẳng Auto. Với Director, bạn duyệt tranh và phương án trước, rồi duyệt chuyển động. Mọi góc máy đều phối được với nét chì. [Hướng dẫn và công cụ cần dùng](skills/video-art/references/pencil.md)
+**[Pencil Hybrid](skills/video-art/references/pencil-hybrid.md) là mặc định trong Auto và Director.** Bạn chọn một trong tám nét vẽ hoặc giao trợ lý chọn. Trợ lý dùng lại tranh bạn đã duyệt. Nếu thiếu nền, nhân vật hay đạo cụ, trợ lý ưu tiên tạo ảnh bằng Codex và dùng Google Flow Images dự phòng. Mã điều khiển từng bước chân, tóc và tà áo ở 48 khung hình mỗi giây. Bạn có thể dựng từ đầu ngay trong video-art.
+
+Auto tự kiểm tra từng bước. Với Director, bạn duyệt tranh và đường đi trước, rồi duyệt chuyển động. Chọn **Pure Code** khi muốn vẽ toàn bộ bằng mã, hoặc **Sprite** khi có bảng tư thế. [Xem cách chuẩn bị tranh và kiểm tra chuyển động](skills/video-art/references/pencil.md)
 
 > $video-art Director · Pencil 1B. Dựng 15 giây cô gái chạy bên bờ sông. Giữ chân bám mặt đường, cho tóc và cỏ lau bay cùng chiều gió.
 

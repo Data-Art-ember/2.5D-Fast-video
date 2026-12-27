@@ -67,6 +67,9 @@ def fingerprint(root, d):
     from videoart.casting import is_pencil
     if is_pencil(d):
         from preflight import references
+        from pencil_queue import asset_paths
+        paths.update(asset_paths(root, d))
+        runtime.update((skill / "assets/pencil/hybrid").glob("*.json"))
         paths.update(p for p in root.rglob("*.cjs") if "node_modules" not in p.parts)
         runtime.update((skill / "assets").rglob("*.cjs"))
         runtime.update((skill / "assets/engine").rglob("*.py"))
@@ -154,6 +157,12 @@ def next_step(root, plan):
     movement_plan.contract(root, plan, data)
     work_plan.verify_work(root, plan, data)
     for stage in ("plan", "motion", "art", "final"):
+        if stage == "motion":
+            from pencil_probe import verify_tests
+            try:
+                verify_tests(root, plan, key)
+            except (ValueError, KeyError, OSError) as e:
+                return f"Run pencil_probe.py: {e}"
         stamp = key
         if stage != "plan":
             try:
@@ -175,7 +184,7 @@ def next_step(root, plan):
     return "Verify delivery with review_gate.py before handing over."
 
 
-def before(root, d, stage):
+def approved_plan(root, d, stage):
     need(d == read(root / "MotionPlan.json"), "Reload changed MotionPlan.json")
     objects = story(root, d)
     ready(root, d, stage)
@@ -185,6 +194,15 @@ def before(root, d, stage):
     key = fingerprint(root, d)
     print("Plan SHA256", key, flush=True)
     verify(root, d, "plan", key, objects)
+    return key
+
+
+def before(root, d, stage):
+    from pencil_probe import verify_tests
+    key = approved_plan(root, d, stage)
+    verify_tests(root, d, key)
+    objects = story(root, d)
+    effects = decisions(root, d)
     for prev in ["motion", "art", "final"]:
         if prev == stage:
             break
@@ -271,6 +289,9 @@ def finish(root):
             ]
         },
     )
+    from pencil_probe import targets
+    if targets(d):
+        receipt["files"]["PencilTests.json"] = digest(root / "PencilTests.json")
     if "proof" in rec:
         for stage in ("motion", "art", "final"):
             receipt["files"][stage + ".proof.json"] = digest(

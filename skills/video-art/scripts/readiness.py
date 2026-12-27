@@ -58,6 +58,11 @@ def ready(root, plan, stage):
         need((root / file).is_file(), "Missing dependency " + file)
     for name in (
         "videoart",
+        "pencil_probe",
+        "pencil_queue",
+        "pencil_sprites",
+        "pencil_assets",
+        "style",
         "pose_input",
         "story",
         "review_gate",
