@@ -15,7 +15,11 @@
     const top=parseFloat(getComputedStyle(root).scrollPaddingTop)
     const edge=top+Math.max(25,Math.min(126,(innerHeight-top)*.19))
     let ix=Math.max(0,sections.findLastIndex(s=>s.getBoundingClientRect().top<=edge))
-    if(innerHeight+scrollY>root.scrollHeight-3)ix=links.length-1
+    // On tall screens two links can land at the same bottom scroll position.
+    if(innerHeight+scrollY>root.scrollHeight-3){
+      const target=links.findIndex(a=>a.hash===location.hash)
+      ix=target>=0&&sections[target].getBoundingClientRect().top>=top-2?target:links.length-1
+    }
     if(ix===current)return
     links[current]?.removeAttribute('aria-current')
     const link=links[ix]
@@ -47,6 +51,7 @@
     }
   })
   compact.addEventListener('change',()=>show(false))
+  addEventListener('hashchange',refresh)
   addEventListener('scroll',refresh,{passive:true})
   addEventListener('resize',refresh)
   addEventListener('pageshow',refresh)
