@@ -2,7 +2,7 @@
 
 [Tiếng Việt](README.vi.md) · [**Explore the film gallery**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#gallery) · [Download the skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
-Animate a landscape from a photograph or draw a story from scratch. [Try eight Pencil styles](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#pencil) and watch [Swimming in the Sky](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en).
+Animate a landscape from a photograph or draw a story from scratch. [Try eight Pencil styles](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#pencil) then watch [Swimming in the Sky](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en) and [The Road to Summer](https://data-art-ember.github.io/2.5D-Fast-video/films/duong-ve-mua-he.html?lang=en).
 
 | [![Tà Xùa](docs/stills/ta-xua.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=en) | [![Hội An](docs/stills/hoi-an.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=en) | [![Swimming in the Sky](docs/stills/boi-giua-troi.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en) | [![Seven Royal Tombs](docs/stills/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=en) |
 |:--:|:--:|:--:|:--:|
@@ -46,11 +46,12 @@ The cover pairs the film with its motion diagram. White marks fixed areas, gold 
 
 ## Pencil · One scene, eight styles
 
-[![Swimming in the Sky · Hội An](docs/stills/boi-giua-troi.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en)
+| [![Swimming in the Sky · Hội An](docs/stills/boi-giua-troi.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en) | [![The Road to Summer · Pencil 8A](docs/stills/duong-ve-mua-he.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/duong-ve-mua-he.html?lang=en) |
+|:--|:--|
+| **[Swimming in the Sky · 52 seconds](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en)** | **[The Road to Summer · 45 seconds](https://data-art-ember.github.io/2.5D-Fast-video/films/duong-ve-mua-he.html?lang=en)** |
+| A red fish swims off the page. Follow the chase through Hội An, scrub through 30 frames of the turn and compare two versions of the cat’s swipe. | As the last carriage disappears, she turns down a lane and runs to the river. Reveal the joint diagram, scrub through 36 poses and slow down the wave. |
 
-**[Swimming in the Sky · 52 seconds](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en)**. A red fish swims off the page. Follow the chase through Hội An, scrub through 30 frames of the turn and compare two versions of the cat’s swipe.
-
-[Pick a style and copy a prompt](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#pencil) · [15 reference plates](skills/video-art/references/pencil_art_direction_lookdev.md) · [Explore the scene code](skills/video-art/assets/sky/)
+[Pick a style and copy a prompt](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#pencil) · [15 reference plates](skills/video-art/references/pencil_art_direction_lookdev.md) · [Swimming in the Sky code](skills/video-art/assets/sky/) · [The Road to Summer code](skills/video-art/assets/pencil/hybrid/)
 
 **[Pencil Hybrid](skills/video-art/references/pencil-hybrid.md) is the default in Auto and Director.** Pick one of eight looks or let the assistant choose. It reuses approved artwork and creates missing backgrounds, character views and props with Codex image generation first. Google Flow Images is the fallback. Code animates foot contact, hair and fabric at 48 fps. Start with just a story in video-art.
 

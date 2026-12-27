@@ -2,7 +2,7 @@
 
 [English](README.md) · [**Khám phá thư viện phim**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#gallery) · [Tải skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
-Dựng phim phong cảnh từ ảnh hoặc vẽ hoạt hình từ một câu chuyện. [Thử tám kiểu vẽ Pencil](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#pencil) và xem [Bơi giữa trời](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi).
+Dựng phim phong cảnh từ ảnh hoặc vẽ hoạt hình từ một câu chuyện. [Thử tám kiểu vẽ Pencil](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#pencil) rồi xem [Bơi giữa trời](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi) và [Đường về mùa hè](https://data-art-ember.github.io/2.5D-Fast-video/films/duong-ve-mua-he.html?lang=vi).
 
 | [![Tà Xùa](docs/stills/ta-xua.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/ta-xua.html?lang=vi) | [![Hội An](docs/stills/hoi-an.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/hoi-an.html?lang=vi) | [![Bơi giữa trời](docs/stills/boi-giua-troi.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi) | [![Bảy lăng Huế](docs/stills/tombs.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/tombs.html?lang=vi) |
 |:--:|:--:|:--:|:--:|
@@ -46,11 +46,12 @@ Trong hình trên, bên trái là phim, bên phải là sơ đồ. Màu trắng 
 
 ## Pencil · Một cảnh, tám nét vẽ
 
-[![Bơi giữa trời · Hội An](docs/stills/boi-giua-troi.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi)
+| [![Bơi giữa trời · Hội An](docs/stills/boi-giua-troi.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi) | [![Đường về mùa hè · Pencil 8A](docs/stills/duong-ve-mua-he.jpg)](https://data-art-ember.github.io/2.5D-Fast-video/films/duong-ve-mua-he.html?lang=vi) |
+|:--|:--|
+| **[Bơi giữa trời · 52 giây](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi)** | **[Đường về mùa hè · 45 giây](https://data-art-ember.github.io/2.5D-Fast-video/films/duong-ve-mua-he.html?lang=vi)** |
+| Một con cá đỏ bơi khỏi trang giấy. Theo chân cô gái qua phố Hội, kéo qua 30 khung hình khi cá quay đầu và so cú vồ của mèo ở hai bản dựng. | Toa cuối vừa khuất, cô gái quay vào hẻm rồi chạy ra bờ sông. Bật sơ đồ khớp, kéo qua 36 tư thế và xem chậm cái vẫy tay. |
 
-**[Bơi giữa trời · 52 giây](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi)**. Một con cá đỏ bơi khỏi trang giấy. Theo chân cô gái qua phố Hội, kéo qua 30 khung hình khi cá quay đầu và so cú vồ của mèo ở hai bản dựng.
-
-[Chọn kiểu vẽ và sao chép lệnh](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#pencil) · [15 ảnh tham khảo](skills/video-art/references/pencil_art_direction_lookdev.md) · [Mở mã dựng cảnh](skills/video-art/assets/sky/)
+[Chọn kiểu vẽ và sao chép lệnh](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#pencil) · [15 ảnh tham khảo](skills/video-art/references/pencil_art_direction_lookdev.md) · [Mã Bơi giữa trời](skills/video-art/assets/sky/) · [Mã Đường về mùa hè](skills/video-art/assets/pencil/hybrid/)
 
 **[Pencil Hybrid](skills/video-art/references/pencil-hybrid.md) là mặc định trong Auto và Director.** Bạn chọn một trong tám nét vẽ hoặc giao trợ lý chọn. Trợ lý dùng lại tranh bạn đã duyệt. Nếu thiếu nền, nhân vật hay đạo cụ, trợ lý ưu tiên tạo ảnh bằng Codex và dùng Google Flow Images dự phòng. Mã điều khiển từng bước chân, tóc và tà áo ở 48 khung hình mỗi giây. Bạn có thể dựng từ đầu ngay trong video-art.
 

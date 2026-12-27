@@ -35,6 +35,7 @@
 .poster video{z-index:1;opacity:0}
 .poster video.ready{opacity:1}
 .poster::before{content:"";position:absolute;z-index:2;background:linear-gradient(0deg,#060707dc,transparent 50%),linear-gradient(215deg,#0005,transparent 26%)}
+.poster[data-id=duong-ve-mua-he]::before{background:linear-gradient(15deg,#100e0cf2,transparent 54%),linear-gradient(215deg,#140f097d,transparent 31%)}
 .poster-copy,.duration,.corner{z-index:3}
 .poster-copy{left:7%;bottom:7%;right:6%;display:grid;gap:7px}
 .poster-copy strong{font:400 clamp(27px,2.18vw,43px)/1.06 var(--display);letter-spacing:-.012em;max-width:100%;text-wrap:balance}
@@ -99,16 +100,17 @@
 .pull label{white-space:nowrap}
 #pull{flex:1;min-width:0;height:40px;margin:0;accent-color:var(--gold);cursor:pointer}
 
-/* The two essays share the last row on wide screens. */
+/* Keep the closing row full and the two Pencil studies paired. */
 @media(min-width:1101px){
- #films[data-selection=all] [data-type=studio],#films[data-selection=studio] .poster{grid-column:span 2;aspect-ratio:2.36}
+ #films[data-selection=all] [data-id=workshop],#films[data-selection=studio] .poster{grid-column:span 2;aspect-ratio:2.36}
  #films[data-selection=heritage] :is([data-id=hoi-an],[data-id=bridge]),#films[data-selection=nature] :is([data-id=ta-xua],[data-id=poetry],[data-id=trang-an]){grid-column:span 2;aspect-ratio:2.36}
 }
 @media(min-width:701px) and (max-width:1100px){
- #films[data-selection=all] [data-id=workshop],#films[data-selection=nature] [data-id=ta-xua],#films[data-selection=studio] [data-id=making]{grid-column:span 2;aspect-ratio:2.36}
+ #films[data-selection=pencil]{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #films[data-selection=nature] [data-id=ta-xua],#films[data-selection=studio] [data-id=making]{grid-column:span 2;aspect-ratio:2.36}
 }
 @media(max-width:700px){
- #films[data-selection=nature] [data-id=trang-an]{grid-column:span 2;aspect-ratio:1.8}
+ #films[data-selection=all] [data-id=workshop],#films[data-selection=nature] [data-id=trang-an]{grid-column:span 2;aspect-ratio:1.8}
 }
 .panel{padding-block:clamp(70px,7.8vw,135px)}
 #workflow,#install{background:#1b1d1a}
