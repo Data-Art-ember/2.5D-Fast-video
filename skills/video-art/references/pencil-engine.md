@@ -12,6 +12,10 @@ Supply your own CommonJS timeline with exports.seconds, exports.cuts (increasing
 
 ## What can be reused
 
+**Rà khung hình chớp.** Khi chạy `scripts/qc.py`, thêm `--cuts 96 240` nếu cảnh mới bắt đầu ở khung 96 và 240, đếm từ 0. Xem lại ba khung liên tiếp quanh mỗi mốc trong `flash_candidates`. Mục `fraction` cho biết tỷ lệ điểm ảnh sáng hơn hoặc tối hơn cả hai khung bên cạnh trên 42 mức xám ở ảnh thu nhỏ. Cánh chim bay nhanh cũng có thể tạo tín hiệu này.
+
+**Review one-frame flashes.** Pass `--cuts 96 240` for shots starting at zero-based frames 96 and 240. The scan skips windows across cuts and lists up to ten candidates by affected area. Inspect the adjacent frames around each hit. The 224 × 126 scan can miss small details or flag fast motion. Candidates are review cues and do not change the exit status.
+
 * assets/engine/Chay/scene.cjs is a complete 1B run example. Its local clock covers 0–10 seconds. Reset shot-local time or regenerate wind samples for longer takes. The 1B actor needs a new pose plan for other actions. Do not claim an automatic character generator.
 * assets/pencil/pen.cjs and engine/src/graphite.cjs provide pressure, wash, hatch and grain. The 2× paper process requires a 2688 × 1512 canvas. Call paper(canvas,0) for full color or paper(canvas,1) for dark stock. Omitting the second argument preserves the fixed 1B demonstration accent mask.
 * Prefer one cached canvas per static depth, fractional panning, reused clipping tiles and cloth details. Recompute only dynamic contours and contacts. Pipe RGB to FFmpeg. A worker precomputes stock once per take. Adjacent frames share geometry seeds. Cache rigid details in local coordinates and animate their anchors.
