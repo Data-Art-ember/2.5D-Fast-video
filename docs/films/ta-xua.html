@@ -13,7 +13,7 @@
 <link href="../mark.svg" rel="icon"/>
 <link href="../style.css?v=gallery1" rel="stylesheet"/>
 <link href="../studies.css" rel="stylesheet"/>
-<link href="../film.css?v=fit1" rel="stylesheet"/>
+<link href="../film.css?v=review2" rel="stylesheet"/>
 <script src="../locale.js"></script>
 
 <link href="../experiments.css?v=fit1" rel="stylesheet"/>
@@ -34,6 +34,7 @@
 <a href="#clouds"><span lang="vi">Mây tràn qua đèo</span><span lang="en">A slow spill of cloud</span></a>
 <a href="#grass"><span lang="vi">Gió đi qua đồi lau</span><span lang="en">Wind through silver grass</span></a>
 <a href="#check"><span lang="vi">Kiểm tra bản dựng</span><span lang="en">Checking the cut</span></a>
+<a href="#motion-review"><span lang="vi">Đo lại sau khi sửa</span><span lang="en">After the edit</span></a>
 <a href="#tools"><span lang="vi">Công cụ đã dùng</span><span lang="en">Tools and techniques</span></a>
 </nav>
 <button aria-pressed="false" class="loop-control" hidden=""></button>
@@ -99,7 +100,24 @@
 </section>
 <section class="chapter" id="check">
 <h2><span lang="vi">Kiểm tra bản dựng</span><span lang="en">Checking the cut</span></h2>
-<p><span lang="vi">Ở giây thứ 7, hãy nhìn vành ly khi cổ tay dịch chuyển. Trợ lý đã kiểm tra 86 khung hình để tìm chỗ làn hơi ăn vào men ly. Với mây, trợ lý trừ chuyển động của máy quay trước khi đo. So với bản đầu, mây ở giữa thung lũng trong cảnh cuối trôi ngang nhanh hơn khoảng 29%. Tốc độ mây tràn đèo gần như giữ nguyên.</span><span lang="en">At 00:07, follow the cup rims as the wrists move. The agent checked 86 frames for gaps where steam had eaten into the glaze. For the clouds it first subtracted camera motion. In the last valley view the central cloud bank drifts sideways about 29% faster than in the first cut. The spill over the ridge barely changed.</span></p>
+<p><span lang="vi">Ở giây thứ 7, hãy nhìn vành ly khi cổ tay dịch chuyển. Trợ lý đã kiểm tra 86 khung hình để tìm chỗ làn hơi ăn vào men ly. Với mây, trợ lý trừ chuyển động của máy quay trước khi đo. So với bản đầu, mây ở giữa thung lũng trong cảnh cuối trôi ngang nhanh hơn khoảng 29%.</span><span lang="en">At 00:07, follow the cup rims as the wrists move. The agent checked 86 frames for gaps where steam had eaten into the glaze. For the clouds it first subtracted camera motion. In the last valley view the central cloud bank drifts sideways about 29% faster than in the first cut.</span></p>
+</section>
+<section class="chapter" id="motion-review">
+<h2><span lang="vi">Đo lại sau khi sửa</span><span lang="en">After the edit</span></h2>
+<p><span lang="vi">Sau khi phim ra mắt, trợ lý đo lại những cảnh từng có lỗi. Mở từng cảnh để so hai bản rồi xem lại đoạn phim đã phát hành.</span><span lang="en">After release, the agent revisited shots with known issues. Open a shot to compare the measurements and replay the released cut.</span></p>
+<details open><summary><img loading="lazy" alt="" src="../frames/ta-xua-7.jpg"><span lang="vi">Làn hơi có lấn vào vành ly?</span><span lang="en">Does steam cross the rim?</span></summary>
+<p><span lang="vi">Ở bản cũ, lớp tách hình thừa một mảng trên mỗi miệng ly và thiếu một phần vành ly trái. Cả ba cảnh báo đều hết ở Chân Trời V2. Bạn vẫn cần xem hơi bốc lên để đánh giá độ tự nhiên.</span><span lang="en">The old foreground mask extended above both cups and missed part of the left rim. All three warnings cleared in Chân Trời V2. Watch the wisps rise to judge how natural they feel.</span></p>
+<button class="jump" data-jump="7"><span lang="vi">Xem từ</span><span lang="en">Play from</span> <time>00:07</time></button></details>
+<details><summary><img loading="lazy" alt="" src="../frames/ta-xua-14.jpg"><span lang="vi">Mây đổ qua đèo nhanh đến đâu?</span><span lang="en">How fast does cloud spill over the ridge?</span></summary>
+<p><span lang="vi">Khi căn hai bản theo cùng góc máy, tốc độ ở phần mây trôi nhanh giảm từ 38,86 xuống 5,64 pixel mỗi giây. Phép đo lấy nhóm 10% chuyển động nhanh nhất trong vùng, theo dõi mốc bắt đầu của nhóm này qua từng cặp hình rồi lấy trung vị, quy về chiều cao 1.080 pixel.</span><span lang="en">With the two views aligned, local cloud speed fell from 38.86 to 5.64 pixels per second. For each frame pair, the test found the speed at the start of the fastest 10% of motion in the crop. It reports the median of those speeds at 1080 pixels high.</span></p>
+<button class="jump" data-jump="14"><span lang="vi">Xem từ</span><span lang="en">Play from</span> <time>00:14</time></button></details>
+<details><summary><img loading="lazy" alt="" src="../frames/ta-xua-17.jpg"><span lang="vi">Gió lay cỏ hay lay cả lối đi?</span><span lang="en">Does the ground move with the grass?</span></summary>
+<p><span lang="vi">Sau khi trừ chuyển động chung của cảnh, phần biến dạng trên lối đất giảm từ 1,64 xuống 0,72 pixel mỗi giây. Bản sửa nằm dưới mốc 1 pixel mỗi giây đặt riêng cho lối đi này.</span><span lang="en">After subtracting the motion shared by the scene, distortion on the path fell from 1.64 to 0.72 pixels per second. The revised shot falls below the limit of 1 pixel per second set for this path.</span></p>
+<button class="jump" data-jump="17"><span lang="vi">Xem từ</span><span lang="en">Play from</span> <time>00:17</time></button></details>
+<details class="method"><summary><span lang="vi">Cách đo và dự tính công việc</span><span lang="en">How the checks and estimates work</span></summary>
+<p><span lang="vi">Nhận diện đối tượng giúp chọn vùng cần theo dõi. Trong lần thử này, trợ lý chọn trước vùng vành ly, mây và lối đất theo ghi chú dựng phim. Lấy ý tưởng từ Nanolize, trợ lý so các khung liên tiếp để xem phần nào di chuyển và phần nào cần đứng yên.</span><span lang="en">Object recognition helps locate what to track. For this replay, the agent used edit notes to preselect the cup rims, clouds and path. Inspired by Nanolize, the test compares consecutive frames to see what moves and what stays still.</span></p>
+<p><span lang="vi">Lấy ý tưởng từ agent-opt, trợ lý chạy lại cùng phép đo trên các bản cũ và mới ở cả Auto và Director. Các mốc chỉ áp dụng cho góc máy đã chọn.</span><span lang="en">Inspired by agent-opt, the agent repeated the same checks on earlier and later cuts in both Auto and Director. The thresholds apply only to the selected views.</span></p>
+<p><span lang="vi">Trong lần lập kế hoạch thử cho bản Tà Xùa, OR-Tools chia khâu chuẩn bị thành hai hàng đợi với số khung dự kiến là 489 / 495. Chưa đo thời gian tiết kiệm được.</span><span lang="en">In a separate planning exercise for Tà Xùa, OR-Tools split preparation into two queues with estimated frame counts of 489 / 495. Time savings have yet to be measured.</span></p></details>
 </section>
 <section class="chapter" id="tools">
 <h2><span lang="vi">Công cụ đã dùng</span><span lang="en">Tools and techniques</span></h2>

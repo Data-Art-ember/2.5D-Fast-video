@@ -15,7 +15,7 @@
 <link rel="preload" as="image" href="stills/panorama.jpg">
 
 <link rel="stylesheet" href="style.css?v=gallery1">
-<link rel="stylesheet" href="home.css?v=fit1">
+<link rel="stylesheet" href="home.css?v=review1">
 <script src="locale.js"></script>
 <link rel="stylesheet" href="boards/editor.css?v=1">
 </head>
@@ -76,6 +76,29 @@
     </div>
     <div id="tool-list"></div>
   </div>
+  <div class="replay" id="motion-review">
+    <h3><span lang="vi">Xem lại hai cảnh <em>đã sửa</em></span><span lang="en">Revisiting two <em>revised shots</em></span></h3>
+    <p><span lang="vi">Liệu quy trình mới có phát hiện được lỗi trong bản dựng cũ? Phép thử này diễn ra sau khi phim ra mắt. Các vùng đo và ngưỡng cảnh báo được chọn riêng cho từng góc máy.</span><span lang="en">Could the new checks catch familiar problems in earlier cuts? This test took place after release. Each shot had its own sampling regions and warning thresholds.</span></p>
+    <div class="replay-scenes">
+      <a data-local href="films/ta-xua.html#motion-review">
+        <img loading="lazy" src="boards/ta-xua/06.jpg" width="1280" height="720" alt="">
+        <span lang="vi">Tà Xùa · Lối mòn giữa đồi lau</span><span lang="en">Tà Xùa · The hillside trail</span> ↗
+        <p><span lang="vi">Gió lay ngọn lau, kéo cả lối đất cong theo. Sau khi loại chuyển động của máy quay, độ biến dạng đo được trên lối đất giảm từ 1,64 xuống 0,72 pixel mỗi giây ở bản sửa.</span><span lang="en">As the grass swayed, the trail bent with it. After accounting for camera motion, the measured distortion on the trail fell from 1.64 to 0.72 pixels per second in the revised cut.</span></p>
+      </a>
+      <a data-local href="films/fansipan.html#motion-review">
+        <img loading="lazy" src="boards/fansipan/05.jpg" width="1280" height="720" alt="">
+        <span lang="vi">Fansipan · Bước chân trên cầu</span><span lang="en">Fansipan · Crossing the bridge</span> ↗
+        <p><span lang="vi">Trong gần bốn giây trên cầu, thân người ở bản V3 cử động rõ hơn ở Hybrid V2. Tà áo che chân trong cả hai bản nên chưa thể xác định bàn chân có trượt hay không.</span><span lang="en">Across nearly four seconds on the bridge, the walker’s torso changed shape more in V3 than in Hybrid V2. The robe hid the feet in both cuts, so the checks couldn’t establish whether they slipped.</span></p>
+      </a>
+    </div>
+    <details>
+      <summary><span lang="vi">Các phép thử cho biết điều gì?</span><span lang="en">What did the tests show?</span></summary>
+      <p><span lang="vi">Trên hai phim, Auto và Director cho cùng kết quả. Trong 31 phép đo ở mỗi chế độ, 22 nằm trong ngưỡng, 7 có cảnh báo và 2 thiếu dữ liệu về bàn chân. Một lỗi có thể gây nhiều cảnh báo.</span><span lang="en">Auto and Director returned the same results across the two films. Of 31 measurements per mode, 22 were in range, seven raised warnings and two lacked evidence of foot contact. One issue can trigger several warnings.</span></p>
+      <p><span lang="vi">Phép thử lấy ý tưởng từ agent-opt của Microsoft, so sánh hai cách kiểm trên cùng dữ liệu. Với mỗi bộ trong hai bộ hình mô phỏng, bật tắt hiệu ứng để so sánh giúp phân loại đúng 2/5 trường hợp. Đo hướng và tốc độ giúp phân loại đúng 5/5. Kết quả này chỉ áp dụng cho bài thử đó.</span><span lang="en">A test inspired by Microsoft’s agent-opt compared both methods on identical inputs. On each of two synthetic sets, switching the effect on and off correctly classified 2 of 5 cases. Checking direction and speed classified all 5 correctly. These results apply only to the controlled test.</span></p>
+      <p><span lang="vi">Trong bài thử lập lịch, OR-Tools chia khung hình dự kiến cho hai nhóm xử lý song song. Tà Xùa có 489 và 495 khung. Bản Fansipan dài 35 giây có 426 và 414 khung. Chưa có số đo về thời gian tiết kiệm khi dựng cả phim.</span><span lang="en">In a scheduling test, OR-Tools split the planned preparation work between two workers. The estimates were 489 and 495 frames for Tà Xùa, and 426 and 414 for the 35-second Fansipan cut. Full-film time savings haven’t been measured.</span></p>
+      <a href="https://github.com/Data-Art-ember/2.5D-Fast-video/blob/main/benchmark/motion-review.md"><span lang="vi">Đọc kết quả từng cảnh</span><span lang="en">Read the shot-by-shot results</span> ↗</a>
+    </details>
+  </div>
 </section>
 <section id="install" class="panel" aria-labelledby="install-title">
  <div class="wrap split">
@@ -102,7 +125,7 @@
   <video playsinline controls preload="none"></video>
   <a data-local id="screen-more"><span lang="vi">Khám phá cách dựng phim ↗</span><span lang="en">Explore how it was made ↗</span></a>
 </dialog>
-<script src="collection.js"></script><script src="ui.js"></script><script src="home.js"></script><script src="process.js?v=story1"></script>
+<script src="collection.js"></script><script src="ui.js"></script><script src="home.js"></script><script src="process.js?v=review2"></script>
 <script src="boards/fansipan.js?v=1"></script>
 <script src="boards/path.js?v=1"></script>
 <script src="boards/editor.js?v=1"></script>

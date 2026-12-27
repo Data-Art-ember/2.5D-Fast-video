@@ -6,11 +6,11 @@ const steps = [
    ['Trợ lý vẽ đường đi trên ảnh để bạn chỉnh trước khi dựng phim. Thử kéo mũi tên trên cầu đá rồi bấm Chạy thử.',
     'The agent maps movement on a still so you can adjust it before rendering. Drag the arrow on the bridge, then press Preview.']],
   [['Chọn kỹ thuật cho từng cảnh','Choose the tools for each shot'],
-   ['Với từng góc máy, trợ lý chọn phần giữ từ ảnh, phần cần dựng khối, cách tạo chuyển động cho từng người và hiệu ứng thời tiết. Kế hoạch lưu cả lý do bỏ qua một kỹ thuật để có thể tiếp tục khi phiên làm việc bị ngắt. Một lượt kiểm tra độc lập đối chiếu kế hoạch với ảnh và các giới hạn bạn đặt ra.',
-    'For each shot the assistant records which parts need geometry, how each person moves, which effects belong and why others are skipped. Work can resume from this plan. An independent review compares the plan with your images and constraints.']],
+   ['Trợ lý nhìn kỹ ảnh để nhận diện từng vật và chọn cách dựng. Trên đồi lau, ngọn cỏ đón gió, gốc bám đất, còn lối mòn phải giữ nguyên hình. Một lượt kiểm tra độc lập đối chiếu các lựa chọn với ảnh và yêu cầu của bạn.',
+    'The assistant identifies objects in the picture and chooses how to animate each one. On a grassy ridge, the tips catch the wind, the roots stay planted and the trail must hold its shape. An independent review checks these choices against your picture and brief.']],
   [['Dựng thử chuyển động','Test the movement'],
-   ['Thử đoạn khó ở kích thước xuất. Xem ở tốc độ thật để phát hiện bàn chân trượt, vạt áo bị cắt hay ngọn núi bị kéo theo mây. Sau đó dựng bản chuyển động của cả phim.',
-    'Test the hardest passage at delivery size and normal speed. Check for sliding feet, clipped sleeves or mountains that shift with the clouds, then build a motion pass for the whole film.']],
+   ['Trợ lý dựng thử đoạn khó ở kích thước xuất, đo hướng và tốc độ từng vùng, rồi xem ở tốc độ thật. Nếu lối mòn cũng uốn theo gió, trợ lý sửa vùng đó và kiểm lại cả phần cỏ đã làm tốt trước khi dựng toàn phim.',
+    'The assistant renders a tricky passage at delivery size, measures direction and speed in each region and watches at normal speed. If the trail bends in the breeze, the assistant fixes it and checks the grass again before rendering the full film.']],
   [['Hoàn thiện hình và tiếng','Finish the picture and sound'],
    ['Khi chuyển động đã ổn, trợ lý tinh chỉnh vật liệu, màu, ánh sáng và chuyển cảnh. Tiếng nền, tiếng động theo hành động và nhạc được phép sử dụng được ghép theo nhịp phim.',
     'Once the motion works, the assistant refines surfaces, colour, light and transitions. Ambient sound, individual cues and music cleared for the film follow the edit.']],
@@ -61,6 +61,18 @@ const toolsList = [
   ['water',['Nước, chim và vải','Water, birds and cloth'],'Three.js · WebGL · OpenGL · GLSL', 'trang-an','media/trang-egrets.webp',
    ['Trong Tràng An, Three.js dựng mái chèo trong không gian 3D. WebGL tạo sóng ngay nơi mái chèo chạm nước. Cánh chim gập theo từng khớp. Tà áo chia thành ô nhỏ để đón gió. Với cảnh nhiều chi tiết, OpenGL và GLSL giúp xử lý ánh sáng và chuyển động trên GPU.',
     'In Tràng An, Three.js positions each oar in 3D. WebGL starts ripples where the blade touches the water. Wings fold joint by joint. Cloth is divided into small cells that respond to gusts. For detailed scenes, OpenGL and GLSL can process light and motion on the GPU.']],
+  ['objects',['Nhận diện đối tượng','Object recognition'],'Inventory · MotionPlan','ta-xua','frames/ta-xua-7.jpg',
+   ['Hãy nhìn hai ly cà phê ở Tà Xùa. Khi lập kịch bản, trợ lý đánh dấu từng vật, ghi lại vị trí và cách vật đó chuyển động. Ly đi theo bàn tay, vành ly phải liền nét, còn hơi nóng được phép đổi hình. Mỗi phần cần một cách kiểm riêng.',
+    'Look at the two cups in Tà Xùa. As the agent plans a shot, it identifies each object, records its position and decides how it should move. A cup follows the hand, its rim must stay intact and the steam can change shape. Each calls for a different check.']],
+  ['proof',['Mây trôi hay máy quay đang lia?','Moving clouds or a camera pan?'],'Nanolize · OpenCV','ta-xua','boards/ta-xua/04.jpg',
+   ['Lấy cảm hứng từ cách kiểm chuyển động của NVIDIA Nanolize, video-art dùng OpenCV để so từng cặp hình liên tiếp. Sau khi trừ phần dịch chuyển do máy quay, trợ lý đo xem mây có trôi đúng hướng và đúng nhịp đã định hay không. Để biết mây trông có tự nhiên không, vẫn cần xem cả đoạn ở tốc độ thật.',
+    'Inspired by NVIDIA’s Nanolize, video-art uses OpenCV to compare consecutive frames. The assistant accounts for camera movement, then checks whether the clouds drift in the intended direction and at the planned speed. Watching the passage at normal speed still matters for judging how natural it feels.']],
+  ['regression',['Bản sửa có tốt hơn?','Did the edit help?'],'Microsoft · agent-opt','fansipan','frames/fansipan-23.jpg',
+   ['Lấy ý tưởng từ agent-opt, trợ lý giữ lại những cảnh từng có lỗi và chạy cùng phép kiểm trên cả hai bản. Trên cầu đá Fansipan, người đi ngang đã cử động thân trên rõ hơn. Tà áo che mất bàn chân nên vẫn cần một góc khác để kiểm tra bước chân.',
+    'Borrowing an idea from agent-opt, the agent saves examples of past issues and runs the same check on both cuts. On the Fansipan bridge, the walker’s upper body moves more in the revised shot. The robe hides the feet, so judging foot placement would take another angle.']],
+  ['planning',['Chia việc trước khi dựng','Planning the render'],'Google OR-Tools · CP-SAT','fansipan','boards/fansipan/05.jpg',
+   ['Cảnh đơn giản dùng cách chọn sẵn có. Khi nhiều phương án cùng đạt yêu cầu hoặc nhiều cảnh phải chia sẻ tài nguyên, trợ lý đo thử từng phương án. Nếu có đủ số liệu và bộ giải OR-Tools, trợ lý dùng nó để tìm lịch dựng phù hợp với thời hạn, bộ nhớ và ngân sách.',
+    'Simple shots use the built-in selector. When several options meet the brief or shots share resources, the assistant tests short samples. With enough measurements and OR-Tools available, it looks for a schedule that fits the deadline, memory limit and budget.']],
   ['rendering',['Kết xuất và kiểm tra','Rendering and checks'],'Python · NumPy · FFmpeg · CPU / GPU', 'rice','drawings/rice-lines.webp',
    ['Python điều phối dựng hình và NumPy xử lý các điểm ảnh. FFmpeg ghép khung hình, trộn âm và xuất MP4. Trên Apple M2, thử 180 khung ruộng lúa ở 1920 × 1280 cho kết quả 73,62 ms mỗi khung với CPU và 55,37 ms khi có GPU, trước khi nén.',
     'Python schedules the frames, NumPy handles pixels and FFmpeg assembles the picture and sound into an MP4. In a 180-frame test of the rice terraces at 1920 × 1280 on an Apple M2, each frame took 73.62 ms on CPU and 55.37 ms with GPU assistance, before encoding.']]
@@ -96,7 +108,8 @@ function demo(i){
   $('#layers').hidden=!!still
   $('#example').hidden=!still
   if(still)$('#example img').src=still
-  link.href=linkFilm(id)
+  const toReview=['objects','proof','regression','planning'].includes(toolsList[i][0])
+  link.href=linkFilm(id)+(toReview?'#motion-review':'')
   link.innerHTML=both(['Khám phá phim '+film.title[0],'Explore '+film.title[1]])+' '+icon('open')
 }
 $$('details',list).forEach((item,i)=>item.addEventListener('toggle',()=>{if(item.open)demo(i)}))

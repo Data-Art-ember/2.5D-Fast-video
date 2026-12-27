@@ -222,3 +222,14 @@ body[data-film] footer{background:#191b19}
  h1{font-size:32px;margin:8px 0 10px}
  .cue-label{margin-block:9px 5px}
 }
+
+/* Shot comparisons in the post-release journal. */
+#motion-review details{margin-top:24px}
+#motion-review summary{display:flex;align-items:center;gap:clamp(12px,2vw,24px);font-size:clamp(16px,1.4vw,21px);line-height:1.5}
+#motion-review summary::-webkit-details-marker{display:none}
+#motion-review summary::after{content:"+";margin-left:auto;color:var(--gold);font-size:24px}
+#motion-review details[open] summary::after{content:"−"}
+#motion-review summary:hover{color:var(--gold)}
+#motion-review summary img{width:clamp(78px,17%,145px);aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+#motion-review details p{margin-top:13px}
+#motion-review .method summary{color:var(--gold);font-size:16px;min-height:44px}

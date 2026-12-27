@@ -13,7 +13,7 @@
 <link href="../mark.svg" rel="icon"/>
 <link href="../style.css?v=gallery1" rel="stylesheet"/>
 <link href="../studies.css" rel="stylesheet"/>
-<link href="../film.css?v=fit1" rel="stylesheet"/>
+<link href="../film.css?v=review2" rel="stylesheet"/>
 <script src="../locale.js"></script>
 
 <link href="../experiments.css?v=fit1" rel="stylesheet"/>
@@ -34,6 +34,7 @@
 <a href="#crossing"><span lang="vi">Bước chân sau lan can</span><span lang="en">A walk behind the railing</span></a>
 <a href="#silk-light"><span lang="vi">Ánh nắng xuyên qua lụa</span><span lang="en">Light through silk</span></a>
 <a href="#check"><span lang="vi">Kiểm tra bản dựng</span><span lang="en">Checking the cut</span></a>
+<a href="#motion-review"><span lang="vi">Đo lại sau khi sửa</span><span lang="en">After the edit</span></a>
 <a href="#tools"><span lang="vi">Công cụ đã dùng</span><span lang="en">Tools and techniques</span></a>
 </nav>
 <button aria-pressed="false" class="loop-control" hidden=""></button>
@@ -101,6 +102,23 @@
 <section class="chapter" id="check">
 <h2><span lang="vi">Kiểm tra bản dựng</span><span lang="en">Checking the cut</span></h2>
 <p><span lang="vi">Ở 00:23–00:27, trợ lý dùng 96 khung liên tiếp, từ khung 8 đến 103 của đoạn diễn. Hãy theo mép áo lúc đi qua chóp trụ. Tà áo dài che bàn chân nên đoạn này chỉ cho phép kiểm tra dáng đi và thứ tự che khuất.</span><span lang="en">For 00:23–00:27 the agent used 96 consecutive frames, numbers 8 through 103 of the take. Follow the hem over each post cap. The robe hides the feet, so this view can show gait and overlap but cannot confirm each footfall.</span></p>
+</section>
+<section class="chapter" id="motion-review">
+<h2><span lang="vi">Đo lại sau khi sửa</span><span lang="en">After the edit</span></h2>
+<p><span lang="vi">Sau khi phim ra mắt, trợ lý đo lại những cảnh từng có lỗi. Mở từng cảnh để so hai bản rồi xem lại đoạn phim đã phát hành.</span><span lang="en">After release, the agent revisited shots with known issues. Open a shot to compare the measurements and replay the released cut.</span></p>
+<details open><summary><img loading="lazy" alt="" src="../frames/fansipan-23.jpg"><span lang="vi">Thân người có đổi dáng theo bước đi?</span><span lang="en">Does the body shift with each step?</span></summary>
+<p><span lang="vi">Trong gần 4 giây, sau khi trừ quãng người đi ngang, điểm thay đổi dáng thân trên tăng từ 0,058 ở Hybrid V2 lên 0,123 ở V3. Bản sửa vượt mốc tối thiểu 0,075 đặt cho góc máy này. Tà áo che chân ở cả hai bản nên chưa thể kết luận bàn chân có trượt hay không.</span><span lang="en">Across nearly four seconds, after subtracting sideways travel, the score for changes in torso shape rose from 0.058 in Hybrid V2 to 0.123 in V3. The revision clears the minimum of 0.075 set for this view. The robe hides foot contact in both cuts, so the test cannot tell whether the feet slide.</span></p>
+<button class="jump" data-jump="23"><span lang="vi">Xem từ</span><span lang="en">Play from</span> <time>00:23</time></button></details>
+<details><summary><img loading="lazy" alt="" src="../frames/fansipan-8.jpg"><span lang="vi">Mạch đá có bị cong?</span><span lang="en">Do the paving joints bend?</span></summary>
+<p><span lang="vi">Sau khi bù chuyển động máy quay, nền sân nằm trong ngưỡng ở cả V2 và V3. Bản Hybrid đầu không còn đủ hình liên tiếp để đo lại lỗi cũ trên sân.</span><span lang="en">After compensating for camera movement, the paving stayed within tolerance in both V2 and V3. Too few consecutive frames remain from the first Hybrid cut to retest the original courtyard issue.</span></p>
+<button class="jump" data-jump="8"><span lang="vi">Xem từ</span><span lang="en">Play from</span> <time>00:08</time></button></details>
+<details><summary><img loading="lazy" alt="" src="../frames/fansipan-32.jpg"><span lang="vi">Tay áo trái có lệch giữa hai bản?</span><span lang="en">Does the left cuff shift between cuts?</span></summary>
+<p><span lang="vi">Sau khi căn lại 3 giây mở đầu, sai lệch ở vùng tay áo trái nằm trong ngưỡng khi so 69 hình của V3 với V2. Bản Hybrid đầu thiếu chuỗi hình cần thiết để kiểm tra lại cổ tay.</span><span lang="en">After accounting for the three-second opening, the left cuff stayed within tolerance across 69 frames compared between V3 and V2. The first Hybrid cut lacks the sequence needed to retest the wrist.</span></p>
+<button class="jump" data-jump="32"><span lang="vi">Xem từ</span><span lang="en">Play from</span> <time>00:32</time></button></details>
+<details class="method"><summary><span lang="vi">Cách đo và dự tính công việc</span><span lang="en">How the checks and estimates work</span></summary>
+<p><span lang="vi">Nhận diện đối tượng giúp chọn vùng cần theo dõi. Trong lần thử này, trợ lý chọn trước vùng thân người, chân và tay áo theo ghi chú dựng phim. Lấy ý tưởng từ Nanolize, trợ lý so các khung liên tiếp để xem phần nào di chuyển và phần nào cần đứng yên.</span><span lang="en">Object recognition helps locate what to track. For this replay, the agent used edit notes to preselect the torso, feet and cuff. Inspired by Nanolize, the test compares consecutive frames to see what moves and what stays still.</span></p>
+<p><span lang="vi">Lấy ý tưởng từ agent-opt, trợ lý chạy lại cùng phép đo trên các bản cũ và mới ở cả Auto và Director. Các mốc chỉ áp dụng cho góc máy đã chọn.</span><span lang="en">Inspired by agent-opt, the agent repeated the same checks on earlier and later cuts in both Auto and Director. The thresholds apply only to the selected views.</span></p>
+<p><span lang="vi">Trong lần lập kế hoạch thử cho bản Fansipan dài 35 giây, OR-Tools chia khâu chuẩn bị thành hai hàng đợi với số khung dự kiến là 426 / 414. Chưa đo thời gian tiết kiệm được.</span><span lang="en">In a separate planning exercise for the 35-second Fansipan cut, OR-Tools split preparation into two queues with estimated frame counts of 426 / 414. Time savings have yet to be measured.</span></p></details>
 </section>
 <section class="chapter" id="tools">
 <h2><span lang="vi">Công cụ đã dùng</span><span lang="en">Tools and techniques</span></h2>
