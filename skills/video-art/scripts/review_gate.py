@@ -1,14 +1,21 @@
 """Bind approval and screening evidence to project inputs and encoded bytes."""
 
-import json, hashlib, sys, subprocess
+import hashlib
+import json
+import subprocess
+import sys
 from pathlib import Path
+
 import cv2 as cv
-from story import need, complete, story
-from media_digest import digest
-from techniques import FILE, decisions
+import movement_plan
+import work_plan
 from effect_probe import verify_effects
 from flow_link import inputs as flow_inputs
+from media_digest import digest
+from motion_proof import inspect, verify_proof
 from readiness import ready, size_arg, verify_probes
+from story import complete, need, story
+from techniques import FILE, decisions
 
 
 def read(p):
@@ -28,6 +35,12 @@ def fingerprint(root, d):
     paths.update(root.glob("*.py"))
     if (root / FILE).is_file():
         paths.add(root / FILE)
+    checks = root / movement_plan.FILE
+    if checks.is_file():
+        paths.add(checks)
+        paths.update(movement_plan.references(root, read(checks)))
+    if "allocation" in d:
+        paths.add(root / work_plan.FILE)
     for actor in d["actors"]:
         if "flow" in actor:
             paths.update(flow_inputs(root, actor))
@@ -96,6 +109,13 @@ def verify(root, d, stage, key, objects):
             "Review each layer",
         )
     else:
+        if (root / movement_plan.FILE).is_file():
+            manual = read(root / movement_plan.FILE)["manual"]
+            findings = item.get("manual", {})
+            need(
+                set(manual) == set(findings) and all(map(complete, findings.values())),
+                "Review every manual motion risk at 1x",
+            )
         need(
             item["speed"] == 1 and len(item["shots"]) == len(d["timeline"]["shots"]),
             "Review at 1x",
@@ -120,6 +140,8 @@ def next_step(root, plan):
     print("Plan SHA256", key)
     objects = story(root, plan)
     data = decisions(root, plan)
+    movement_plan.contract(root, plan, data)
+    work_plan.verify_work(root, plan, data)
     for stage in ("plan", "motion", "art", "final"):
         stamp = key
         if stage != "plan":
@@ -131,6 +153,7 @@ def next_step(root, plan):
                 )
                 verify_probes(plan["actors"], rec.get("probes", {}))
                 verify_effects(data, rec.get("effects", {}))
+                verify_proof(root, plan, data, stage, rec)
                 stamp = rec["sha256"]
             except (OSError, ValueError, KeyError, TypeError) as e:
                 return f"Next render or repair: {stage} ({e})"
@@ -146,6 +169,8 @@ def before(root, d, stage):
     objects = story(root, d)
     ready(root, d, stage)
     effects = decisions(root, d)
+    movement_plan.contract(root, d, effects)
+    work_plan.verify_work(root, d, effects)
     key = fingerprint(root, d)
     print("Plan SHA256", key, flush=True)
     verify(root, d, "plan", key, objects)
@@ -157,6 +182,7 @@ def before(root, d, stage):
         need(rec["inputs"] == key and rec["sha256"] == digest(film), "Stale " + prev)
         verify_probes(d["actors"], rec.get("probes", {}))
         verify_effects(effects, rec.get("effects", {}))
+        verify_proof(root, d, effects, prev, rec)
         verify(root, d, prev, rec["sha256"], objects)
     return key
 
@@ -164,13 +190,19 @@ def before(root, d, stage):
 def record(root, stage, out, key, probes=None, effects=None):
     data = dict(inputs=key, file=str(out), sha256=digest(out), probes=probes or {})
     data["effects"] = effects or {}
+    plan = read(root / "MotionPlan.json")
+    if movement_plan.required(plan) or (root / movement_plan.FILE).exists():
+        selected = decisions(root, plan)
+        data["proof"] = inspect(root, plan, selected, stage, out, key, data["sha256"])
     (root / (stage + ".render.json")).write_text(json.dumps(data, indent=2))
+    if "proof" in data:
+        verify_proof(root, plan, selected, stage, data)
     print(stage, data["sha256"])
 
 
 def finish(root):
-    from sync_qc import audit
     from preflight import check
+    from sync_qc import audit
 
     check(root)
     d = read(root / "MotionPlan.json")
@@ -228,6 +260,11 @@ def finish(root):
             ]
         },
     )
+    if "proof" in rec:
+        for stage in ("motion", "art", "final"):
+            receipt["files"][stage + ".proof.json"] = digest(
+                root / (stage + ".proof.json")
+            )
     (root / "Delivery.json").write_text(json.dumps(receipt, indent=2))
     print("Delivery checks complete", rec["sha256"])
 

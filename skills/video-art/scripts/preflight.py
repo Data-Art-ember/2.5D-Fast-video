@@ -1,9 +1,10 @@
 """Skill-local review before rendering. No global hooks, downloads or project execution."""
 
-from pathlib import Path
 import json
+from pathlib import Path
+
 import numpy as np
-from videoart import profile, check_stride
+from videoart import check_stride, profile
 
 ROOT = Path(__file__).resolve().parents[1] / "references"
 
@@ -137,9 +138,13 @@ def check(folder):
             "Need timeline and fps",
         )
         story(folder, d)
+        from movement_plan import contract
         from techniques import decisions
+        from work_plan import verify_work
 
-        decisions(folder, d)
+        effects = decisions(folder, d)
+        contract(folder, d, effects)
+        verify_work(folder, d, effects)
         from motion_audit import audit
 
         report = audit(folder, actors)

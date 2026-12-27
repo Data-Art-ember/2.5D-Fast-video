@@ -16,6 +16,8 @@ Nếu người dùng muốn chạy một lần ra phim, agent tự hoàn thành 
 | Người có hành động đọc rõ | Ưu tiên phần diễn đã tách và được phép theo [phương án B](composite-b.md), kể cả bước chân nhỏ còn nhận ra. Giữ đồng hồ chung cho người tương tác | So vệt tay, chân và vật cầm ở cỡ xuất. Tránh áp thêm xương lên chuyển động đã có |
 | Người xa hoặc cần điều khiển khớp, yêu cầu chỉ dùng code | Thử mẫu khớp đúng hành động, kể cả visitor cho đi bộ. Nếu thiếu và có nguồn phù hợp, [đo MoCap rồi dùng GNM](measured-motion.md). Khóa điểm trụ và kiểm khớp thật sự ảnh hưởng hình | Tách nguồn đo mới, mẫu lưu, khớp giải từ dữ liệu và mã hỗ trợ. Không gọi mọi tệp XYZ là MoCap. Tôn trọng yêu cầu loại GNM, MoCap hoặc hình từ clip |
 
+Đọc [cách đặt vùng kiểm tra](motion-control.md). Nếu một vùng vừa có gốc cỏ vừa có lối đất, bổ sung nhiều thuộc tính trong MotionPlan.json. Tạo ô kiểm riêng cho từng ly, tách ngọn khỏi gốc và lấy mốc theo máy cho mây. Chốt ngưỡng trước khi so phương án. Đoạn bên dưới hướng dẫn phần Techniques.json, cần làm tiếp MotionChecks.json cho cả hai chế độ.
+
 ## Lập bảng ngay sau kiểm kê
 
 Trong Inventory.md, dùng loại cụ thể khi có thể. Ví dụ `reeds`, `grass`, `tree`, `cloud`, `cloudfall`, `steam`, `material`, `tiled`, `terrain`. Giữ `human` và `animal` cho từng vai chuyển động. Tách hai ly thành hai mã nếu cần kiểm độc lập. Cảnh tĩnh giữ nguyên. Từng người chuyển động cần khai `moving: true`, `clear` theo kích thước thật và `source_review` nêu căn cứ chọn hoặc bỏ lớp diễn, mẫu, MoCap và GNM. Có thể khai cờ trong cấu hình flow của vai.

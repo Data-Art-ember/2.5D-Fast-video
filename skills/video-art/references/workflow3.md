@@ -14,6 +14,10 @@ Review all six entries per shot in Techniques.json. Assign in-shot IDs or docume
 
 After interruption, run `python S/scripts/techniques.py P` without --init to locate the next unfinished stage. Resume from files, honor Director approvals, repair missing or stale inputs, and run the actual gate. Never mark completion from a status line alone.
 
+### Motion checks for both modes
+
+Follow [motion control](motion-control.md) and [budgeting and regression](planning-and-regression.md). For multiple shots or at least 15 seconds, complete MotionChecks.json alongside Techniques.json. Use `techniques.py P --checks` once on a copy if only the technique sheet exists. Calibrate each burst before testing variants. When measured choices compete, generate the preparation queue before acquiring or processing assets and include it in plan review. Preflight checks the contracts. The encoded motion, art and final passes each require a matching proof report. For every manual risk, document what was visible in `manual` under the same key in each playback review. A failed or uncertain measurement blocks progression. Preserve all independent reviews and Director approvals. Recheck archived mistakes with agent_opt.py when changing these rules.
+
 ## Open-ended inventory and visual review
 
 Create ArtDirection.md and Prompt.md at intake. Open the style examples and every actual plate. After selecting stills create Inventory.md before choosing motion libraries. Scan a 3×3 grid, edges, occlusions and the output crop. Inventory rows use literal pipes, no pipes inside fields. IDs must be unique across shots. Use a shared continuity key in timeline.bank for recurring characters. Only moving humans and animals use the reserved tags human and animal. Any other subject or intentionally fixed element uses a descriptive tag of your choice. Explain why fixed. Never hide individual people in a crowd label. Use normalised left,top,right,bottom enclosing the subject at the probe time.

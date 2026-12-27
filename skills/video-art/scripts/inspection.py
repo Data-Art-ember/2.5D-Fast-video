@@ -15,6 +15,12 @@ def build(root):
     from techniques import FILE
     effects = json.loads((root/FILE).read_text()) if (root/FILE).is_file() else {}
     actors = {a['id']: a for a in plan.get('actors', [])}
+    from movement_plan import FILE as checks_file
+    checks=json.loads((root/checks_file).read_text()) if (root/checks_file).is_file() else {}
+    from work_plan import FILE as allocation
+    queue={}
+    if "allocation" in plan and (root/allocation).is_file():
+        queue={j["shot"]:j for j in json.loads((root/allocation).read_text())["queue"]}
     titles, grid, images = [], [], {}
     start=0
     for s in shots:
@@ -60,12 +66,25 @@ def build(root):
             if name!='probe' and isinstance(value,list) and k in value]
         if fx:
             note=(' · '.join(fx)+(' · '+note if note else ''))
+        if shot in queue:
+            item=queue[shot]
+            note+=f" · {item['option']} · {item['cast'].get(k,'')} · Nhóm {item['worker']+1}"
+        for c in checks.get("checks",[]):
+            if c["id"]==k:
+                note+=f" · {c['role']} / {c['test']} {c['window']} s · {c['limits']}"
+        for name,reason in checks.get("manual",{}).items():
+            if name.startswith(k+"/"):
+                note+=f" · {name} · {reason}"
         route=actor.get('route',[])
         need(all(len(pt)==2 and all(0<=v<=1 for v in pt) for pt in route),'Invalid route')
         data.append([k,shot,kind,[x,y,r,b],label if label in anchor else label+' · '+anchor,
                      action,time,test,note,route])
     need(not prompts and images and set(images)=={a[1] for a in data},'Shot or ID mismatch')
     template=(Path(__file__).resolve().parents[1]/'assets/inspection.html').read_text()
+    if checks:
+        links="　".join(f'<a href="{k}.proof.html">{v}</a>' for k,v in
+            (("motion","Chuyển động"),("art","Màu và ánh sáng"),("final","Bản cuối")))
+        template=template.replace('<nav id="shots">','<p>Sau khi dựng　'+links+'</p><nav id="shots">')
     payload=json.dumps([data,titles,grid,list(images.values())],ensure_ascii=False)
     return template.replace('DATASET',payload.replace('<',r'\u003c'))
 

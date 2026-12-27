@@ -4,29 +4,13 @@ import argparse
 import json
 from pathlib import Path
 
+import movement_plan
 from motion_audit import actor_review
+from object_traits import SUGGEST, inventory
 from story import complete, need, rows
 from videoart.effects import EFFECTS
 
 FILE = "Techniques.json"
-# Exact, structured Inventory kinds. Never infer absence from prose or a filename.
-SUGGEST = {
-    "wind": {
-        "wind",
-        "grass",
-        "reeds",
-        "tree",
-        "cloud",
-        "cloudfall",
-        "atmosphere",
-        "steam",
-    },
-    "reeds": {"reeds", "grass"},
-    "clouds": {"cloud", "cloudfall", "atmosphere"},
-    "steam": {"steam"},
-    "matsynth": {"material", "terrain", "surface", "stone", "wood", "tiled"},
-    "synth6k": {"cloud", "cloudfall", "atmosphere", "tiled", "repeat"},
-}
 
 
 def required(plan):
@@ -41,14 +25,14 @@ def required(plan):
 def draft(root, plan):
     data = {}
     begin = 0
-    objects = list(rows(root / "Inventory.md"))
+    objects = inventory(root, plan)
     for shot in plan["timeline"]["shots"]:
         end = shot["end"]
         key = shot["id"]
         row = {"probe": [round(begin + (end - begin) * u, 6) for u in (0.29, 0.72)]}
         for name, kinds in SUGGEST.items():
             row[name] = [
-                k for k, s, kind, *_ in objects if s == key and kind in kinds
+                k for k, (s, tags, _) in objects.items() if s == key and tags & kinds
             ] or ""
         data[key] = row
         begin = end
@@ -114,6 +98,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", type=Path)
     parser.add_argument(
+        "--checks",
+        action="store_true",
+        help="Draft missing motion checks for an existing project",
+    )
+    parser.add_argument(
         "--init",
         action="store_true",
         help="Create a draft once. Empty decisions require visual review.",
@@ -137,6 +126,20 @@ def main():
         data = decisions(root, plan)
         if not data:
             print("No effect plan on this older short. Use --init for a new project.")
+    if args.checks or (args.init and required(plan)):
+        checks = root / movement_plan.FILE
+        if checks.exists():
+            if args.checks:
+                parser.error("Keep the current MotionChecks.json. Edit it in place.")
+        else:
+            with checks.open("x") as f:
+                json.dump(
+                    movement_plan.draft_checks(root, plan, data),
+                    f,
+                    indent=2,
+                    ensure_ascii=False,
+                )
+            print("Review regions, calibrate limits and fill missing values:", checks)
     for key, row in data.items():
         print(
             key,
@@ -151,7 +154,18 @@ def main():
                 for name in EFFECTS
             ),
         )
-    if not args.init:
+    if not (args.init or args.checks):
+        if "allocation" in plan:
+            from work_plan import FILE as work_file
+            from work_plan import schedule, specification, verify_work
+
+            path = root / work_file
+            if not path.exists():
+                selected = schedule(specification(root, plan, data))
+                with path.open("x") as f:
+                    json.dump(selected, f, indent=2, ensure_ascii=False)
+            verify_work(root, plan, data)
+            print("Preparation queue:", path)
         for name in ("ArtDirection.md", "Prompt.md", "Doi-chieu.html", "scene.py"):
             if not (root / name).is_file():
                 print("Next: complete", name)
