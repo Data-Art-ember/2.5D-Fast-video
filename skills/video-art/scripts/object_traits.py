@@ -28,7 +28,8 @@ SUGGEST = {
     "matsynth": MATERIAL,
     "synth6k": CLOUD | {"tiled", "repeat"},
 }
-TRAITS = WIND | MATERIAL | {"fixed", "repeat", "edge", "walk", "other"}
+PHYSIKA = {"cloth": "cloth", "incense": "incense", "flame": "lamp", "liquid": "water"}
+TRAITS = set(PHYSIKA) | WIND | MATERIAL | {"fixed", "repeat", "edge", "walk", "other"}
 # Candidate cues for mixed objects. Keep natural language judgements with the reviewer.
 CUES = {
     "reeds": ("bông lau", "cỏ lau", "đồi lau", "reeds", "plumes"),

@@ -73,6 +73,14 @@ def request(root, actor):
         result.update(
             frame=spec["frame"], frame_sha256=digest(local(root, spec["frame"]))
         )
+    if "screen" in spec:
+        from flow_solo import COLORS
+
+        require(
+            spec["screen"] in COLORS and "frame" in spec and actor["driver"] == "plate",
+            "V10 needs green or blue, an RGBA frame and plate",
+        )
+        result["screen"] = spec["screen"]
     return result
 
 
@@ -130,6 +138,11 @@ def collect(root, plan, batch, seconds):
         len({"frame" in s["request"] for s in slots}) == 1,
         "Supply all start frames or none",
     )
+    if any("screen" in s["request"] for s in slots):
+        require(
+            len(slots) == 1 and len(ids) == 1,
+            "Use one dedicated V10 batch per performance",
+        )
     return slots
 
 
@@ -181,6 +194,16 @@ def prompt(board):
     text = [
         f"One continuous {board['seconds']}-second video. Fixed camera, natural real-time motion."
     ]
+    req = cells[0]["request"]
+    if "screen" in req:
+        text.extend(
+            [
+                f"Uniform seamless chroma {req['screen']} from first to last frame. No floor, shadows, scenery, camera movement, cuts, text or music.",
+                "Preserve the full subject, identity, clothing, lighting, scale and artwork style. Keep feet, fingers, hair, fabric and props fully inside with generous margins.",
+                req["prompt"],
+            ]
+        )
+        return " ".join(text)
     if len(cells) > 1:
         text.append(
             f"Static split screen, {cols} equal columns and {rows} equal rows from the first frame to the last. "
@@ -216,6 +239,15 @@ def prepare(root, batch, width, height, seconds, columns=None):
         for slot in board["cells"]:
             l, t, r, b = slot["box"]
             with Image.open(local(root, slot["request"]["frame"])) as im:
+                if "screen" in slot["request"]:
+                    from flow_solo import start as solo
+
+                    start = solo(
+                        ImageOps.exif_transpose(im),
+                        (width, height),
+                        slot["request"]["screen"],
+                    )
+                    break
                 sample = ImageOps.contain(
                     ImageOps.exif_transpose(im).convert("RGB"),
                     (r - l, b - t),

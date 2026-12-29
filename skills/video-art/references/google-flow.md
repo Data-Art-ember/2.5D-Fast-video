@@ -1,5 +1,7 @@
 # Google Flow và code · một video, nhiều ô diễn cùng lúc
 
+Trước khi chia ô, xét cỡ vai ở cuối cú máy. Với một vai chính diễn phức tạp, dùng [V10 phông trơn](flow-v10.md). Các hướng dẫn chia nhiều ô dưới đây dành cho nhóm vai độc lập.
+
 Đọc [phương án B](composite-b.md) và chạy `python S/scripts/flow_grid.py route P` trước. Mọi kế hoạch mới dùng `motion_policy` bằng B trừ khi có yêu cầu khác.
 
 Dùng sau khi chốt góc máy, kiểm kê từng vai và viết tầng 8. Agent làm từ khâu chọn vai đến ghép thử, người dùng duyệt theo chế độ đã chọn. Các lệnh ở đây chạy trên máy. Chỉ bước tạo clip trên giao diện Google Flow dùng Computer Use và có thể tốn lượt.

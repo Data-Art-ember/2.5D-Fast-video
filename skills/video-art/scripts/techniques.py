@@ -112,6 +112,21 @@ def main():
     plan = json.loads((root / "MotionPlan.json").read_text())
     for a in plan["actors"]:
         print(json.dumps(actor_review(root, a, plan), ensure_ascii=False))
+    if (root / "Inventory.md").is_file():
+        from object_traits import PHYSIKA
+
+        for name, (shot, tags, _) in inventory(root, plan).items():
+            for tag in sorted(tags & PHYSIKA.keys()):
+                print(
+                    json.dumps(
+                        dict(
+                            shot=shot,
+                            id=name,
+                            physika_probe=PHYSIKA[tag],
+                            guide="references/physika.md",
+                        )
+                    )
+                )
     path = root / FILE
     if args.init:
         if path.exists():

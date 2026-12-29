@@ -37,7 +37,10 @@ def main():
         plan = read(a.project / "MotionPlan.json")
         for actor in plan["actors"]:
             result = route(actor, plan)
-            print(json.dumps({"id": actor["id"], "route": result}))
+            row = {"id": actor["id"], "route": result}
+            if result == "flow_cutout" and actor.get("flow", {}).get("screen"):
+                row["prepare"] = "V10 solo"
+            print(json.dumps(row))
         return
     if a.command == "prepare":
         print(prepare(a.project, a.batch, *a.size, a.seconds, a.columns))
