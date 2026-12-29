@@ -5,6 +5,8 @@ description: "Create Pencil Hybrid animation, graphite, chalk or sketchbook film
 
 # Video Art
 
+[Hướng dẫn sử dụng và sơ đồ từ tranh đến phim](HDSD.md) · Mở khi cần tra nhanh kỹ thuật, chế độ duyệt hoặc cách tiếp tục dự án. Cập nhật sơ đồ khi thay đổi quy trình.
+
 ## Auto · một yêu cầu đến bản phim đã kiểm
 
 Khi được giao dựng trọn phim, mặc định tự điều phối đến bản cuối. Đọc [Chân Trời V2](references/ta-xua.md) trước kiểm kê. Agent tự tìm các kỹ thuật phù hợp từng cảnh dù người dùng không nêu tên. Sau Inventory.md và MotionPlan.json, chạy `python S/scripts/techniques.py P --init` một lần. Tự hoàn thiện Techniques.json, thử Matsynth, Synth-6K B5, gió chung, lau, mây và hơi nóng theo vùng nhìn thấy. Với từng người, xét nguồn sẵn có, MoCap và GNM theo phương án B và các giới hạn đã giao. Ghi lý do bỏ qua. Khi tiếp tục phiên dài chạy `python S/scripts/techniques.py P` để tìm bước tiếp theo. Tự kiểm, sửa và tiếp tục qua motion, art, final. Tôn trọng các mốc duyệt người dùng yêu cầu và giới hạn chia sẻ dữ liệu. Chỉ nhận đã dùng kỹ thuật khi có nguồn và thử nghiệm trên hình.

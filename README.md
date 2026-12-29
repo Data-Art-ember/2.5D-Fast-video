@@ -1,5 +1,7 @@
 # 2.5D-Fast-video
 
+[Video Art user guide and workflow diagrams (Vietnamese)](skills/video-art/HDSD.md)
+
 [Tiếng Việt](README.vi.md) · [**Explore the film gallery**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#gallery) · [Download the skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
 Animate a landscape from a photograph or draw a story from scratch. [Try eight Pencil styles](https://data-art-ember.github.io/2.5D-Fast-video/?lang=en#pencil) then watch [Swimming in the Sky](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=en) and [The Road to Summer](https://data-art-ember.github.io/2.5D-Fast-video/films/duong-ve-mua-he.html?lang=en).

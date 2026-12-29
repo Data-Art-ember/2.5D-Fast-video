@@ -1,5 +1,7 @@
 # 2.5D-Fast-video
 
+[Hướng dẫn sử dụng Video Art · Sơ đồ từ tranh đến phim và ví dụ V10](skills/video-art/HDSD.md)
+
 [English](README.md) · [**Khám phá thư viện phim**](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#gallery) · [Tải skill](https://raw.githubusercontent.com/Data-Art-ember/2.5D-Fast-video/main/docs/video-art.zip)
 
 Dựng phim phong cảnh từ ảnh hoặc vẽ hoạt hình từ một câu chuyện. [Thử tám kiểu vẽ Pencil](https://data-art-ember.github.io/2.5D-Fast-video/?lang=vi#pencil) rồi xem [Bơi giữa trời](https://data-art-ember.github.io/2.5D-Fast-video/films/boi-giua-troi.html?lang=vi) và [Đường về mùa hè](https://data-art-ember.github.io/2.5D-Fast-video/films/duong-ve-mua-he.html?lang=vi).
