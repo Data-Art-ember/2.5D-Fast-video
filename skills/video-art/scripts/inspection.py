@@ -89,6 +89,23 @@ def build(root):
         if shot in queue:
             item=queue[shot]
             note+=f" · {item['option']} · {item['cast'].get(k,'')} · Nhóm {item['worker']+1}"
+            for tag, sources in item.get('physics',{}).items():
+                if k in sources:
+                    from videoart.effects import LOCAL,PHYSIKA
+                    source=sources[k]
+                    label=LOCAL[tag] if source=='local' else 'Physika '+PHYSIKA[tag]
+                    note+=f" · {tag} → {label}"
+                    why=item.get('physics_review',{}).get(tag,{}).get(k)
+                    if why:
+                        note+=' · '+why
+            if 'quality' in item:
+                q=item['quality']
+                note+=f" · Cảnh {shot} · Chân thực {q['realism']}/5 · Mượt {q['smoothness']}/5 · {item['pilot']}"
+        for name, skip in effects.get(shot,{}).get("omitted",{}).items():
+            if k in skip:
+                note+=f" · Bỏ {name} · {skip[k]}"
+        for tag, reason in plan.get('exclude_traits',{}).get(k,{}).items():
+            note+=f" · Loại {tag} · {reason}"
         for c in checks.get("checks",[]):
             if c["id"]==k:
                 note+=f" · {c['role']} / {c['test']} {c['window']} s · {c['limits']}"

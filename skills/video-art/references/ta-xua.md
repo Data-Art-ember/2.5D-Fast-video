@@ -12,6 +12,9 @@ Nếu người dùng muốn chạy một lần ra phim, agent tự hoàn thành 
 | Vân có thể lộ ô lặp, mây phủ rộng | Thử Synth-6K B5 trên mẫu chi tiết sạch. Với vật liệu, trộn các kênh bằng cùng trọng số. Giữ nguyên hạt giống khi máy di chuyển | So với lát lặp thường ở cùng tốc độ, kiểm đường ghép, độ tương phản và dịch đúng một bước ô. B5 xử lý lặp không gian. Gió điều khiển vận tốc |
 | Cành, cỏ, lau, sương, hơi | Dùng một đồng hồ gió theo giây phim. Chiếu hướng gió sang góc máy mới. Cành dùng Branches, lúa dùng Grain. Với bông rõ, tách ảnh bông khỏi nền, bù phần khuất và dùng Reeds bẻ từng lưới | So cùng mốc khi gió tới, mạnh và lắng. Trừ máy, đo đá, gốc, đường và đầu ngọn riêng. Nếu cả bụi dợn cùng lúc, kiểm mặt nạ và neo trước |
 | Biển mây và mây tràn đèo | Tách hai vùng, loại núi và vật che. Cho mây xa trôi ngang, nâng hạ nhẹ. Giới hạn độ rơi ở vai đèo | Đo dịch ngang và dọc riêng. Nếu như nước đổ, giảm thành phần dọc ở đèo. Không tăng tốc cả cảnh |
+| Cờ treo, nhang, lửa đèn, dòng nước | So cloth.panel, smoke, fire, Water với [Physika](physika.md). Kiểm gió, độ sâu và vật liệu đi cùng. Dùng [lịch theo chất lượng](planning-and-regression.md) | Tắt từng mã ở hai mốc. Kiểm điểm neo, khói bật ra từ nguồn, ánh hắt và nhịp nước |
+| Người diễn phức tạp khi máy tiến gần | Khi không có clip phù hợp và được phép, dùng [Flow V10](flow-v10.md). Giữ clip có sẵn, GNM, MoCap, bảng nhiều ô và Pencil trong phạm vi phù hợp | So viền, bàn chân, đạo cụ, khớp và bóng ở cả cỡ xa và gần |
+| Cảnh nhiều lớp, nhiều khung | Dùng [cách tính trước của Nanolize](efficiency.md), [GPU](gpu.md) hoặc [WebGL](webgl.md) theo nhu cầu. Giữ lớp động trên thời gian thật | So với bản gốc cùng mốc và kiểm chuyển động liên tiếp sau khi tối ưu |
 | Ly nóng hoặc ấm trà | Mỗi miệng một đường bám theo tay. Kiểm màu gốc, viền ly và hơi dính vào mặt nạ. Thay hơi bị cắt cụt bằng hơi mềm có quán tính | So từng khung khó qua tay và vật che trên nền sáng, tối. Hơi phải bắt đầu ở miệng ly, tan dần, không bám theo đầu người |
 | Người có hành động đọc rõ | Ưu tiên phần diễn đã tách và được phép theo [phương án B](composite-b.md), kể cả bước chân nhỏ còn nhận ra. Giữ đồng hồ chung cho người tương tác | So vệt tay, chân và vật cầm ở cỡ xuất. Tránh áp thêm xương lên chuyển động đã có |
 | Người xa hoặc cần điều khiển khớp, yêu cầu chỉ dùng code | Thử mẫu khớp đúng hành động, kể cả visitor cho đi bộ. Nếu thiếu và có nguồn phù hợp, [đo MoCap rồi dùng GNM](measured-motion.md). Khóa điểm trụ và kiểm khớp thật sự ảnh hưởng hình | Tách nguồn đo mới, mẫu lưu, khớp giải từ dữ liệu và mã hỗ trợ. Không gọi mọi tệp XYZ là MoCap. Tôn trọng yêu cầu loại GNM, MoCap hoặc hình từ clip |
@@ -48,7 +51,7 @@ Ví dụ một hàng sau khi agent đã xem cảnh và thử vật liệu.
 }
 ```
 
-Dùng mã trong đúng góc. Hai mốc là giây tuyệt đối trong góc, tại lúc có thể đọc hiệu ứng, tránh che khuất và chuyển cảnh. Mỗi mục nhận danh sách mã hoặc lý do cụ thể ít nhất 12 ký tự. Nếu chỉ vài mã đủ điều kiện, ghi các ngoại lệ ở tầng 8. Khi thiếu bộ bản đồ, mẫu diễn hoặc quyền truy cập, thử tài nguyên hợp lệ sẵn có trước. Ghi phương án thay thế và kiểm tra. Không tự tải gói lớn hoặc coi thư viện có sẵn là đã sử dụng.
+Dùng mã trong đúng góc. Hai mốc là giây tuyệt đối trong góc, tại lúc có thể đọc hiệu ứng, tránh che khuất và chuyển cảnh. Mỗi mục nhận danh sách mã hoặc lý do cụ thể ít nhất 12 ký tự. Nếu chỉ vài mã đủ điều kiện, ghi các ngoại lệ ở tầng 8 và trong [omitted](motion-control.md). Khi thêm nhãn vật lý, thêm trường đúng tên cloth, incense, flame hoặc liquid cho riêng cảnh có nhãn đó. Khi thiếu bộ bản đồ, mẫu diễn hoặc quyền truy cập, thử tài nguyên hợp lệ sẵn có trước. Ghi phương án thay thế và kiểm tra. Không tự tải gói lớn hoặc coi thư viện có sẵn là đã sử dụng.
 
 ## Bằng chứng trong cảnh
 

@@ -11,7 +11,9 @@ from pathlib import Path
 
 from story import complete, need, rows
 from videoart.casting import route
-from videoart.effects import EFFECTS
+from videoart.effects import ALL_EFFECTS
+from pilot_review import layers, reviewed
+from schedule_fallback import greedy, fallback
 
 FILE = "WorkPlan.json"
 
@@ -57,6 +59,9 @@ def specification(root, plan, effects, frames=None):
             "Supply measured options for every shot",
         )
         spec = {k: config[k] for k in ("workers", "mb", "credits", "deadline")}
+        if "disk_mb" in config:
+            need(positive(config["disk_mb"]), "Set a positive disk budget in MiB")
+            spec["disk_mb"] = config["disk_mb"]
         spec["unit"] = "ms"
     need(
         positive(spec["workers"])
@@ -68,12 +73,14 @@ def specification(root, plan, effects, frames=None):
     )
     jobs = spec["jobs"] = []
     previous = 0
+    start = 0
     for s in shots:
         key = s["id"]
         people = by_shot[key]
         sources = sorted(a["motion_file"] for a in people if a.get("motion_file"))
         group = json.dumps(sources) if sources else "shot-" + key
         options = []
+        reasons = {}
         if frames is not None:
             end = round(s["end"] * plan["fps"])
             need(end > previous, "Subframe shot")
@@ -81,7 +88,7 @@ def specification(root, plan, effects, frames=None):
             previous = end
         else:
             needed = {
-                f for f in EFFECTS if isinstance(effects.get(key, {}).get(f), list)
+                f for f in ALL_EFFECTS if isinstance(effects.get(key, {}).get(f), list)
             }
             allowed = {a["id"]: routes(a, plan) for a in people}
             for opt in config["choices"][key]:
@@ -92,7 +99,8 @@ def specification(root, plan, effects, frames=None):
                 if any(v not in allowed[k] for k, v in opt["cast"].items()):
                     continue
                 need(
-                    complete(opt["pilot"])
+                    isinstance(opt.get("pilot"), str)
+                    and (complete(opt["pilot"]) or opt["pilot"].endswith(".json"))
                     and isinstance(opt["name"], str)
                     and opt["name"]
                     and positive(opt["time"])
@@ -100,32 +108,25 @@ def specification(root, plan, effects, frames=None):
                     and positive(opt["credits"], 0),
                     "Supply pilot evidence, milliseconds, MiB and credits for " + key,
                 )
+                need(
+                    positive(opt.get("disk_mb", 0), 0)
+                    and (not opt.get("disk_mb") or "disk_mb" in spec),
+                    "Check disk_mb budget",
+                )
                 options.append(opt)
             need(
                 options and len({o["name"] for o in options}) == len(options),
                 "No eligible or unique choices for " + key,
             )
-        jobs.append(dict(shot=key, group=group, options=options))
+            reasons = reviewed(
+                root, plan, key, start, s["end"], effects.get(key, {}), options, spec
+            )
+        job = dict(shot=key, group=group, options=options)
+        if reasons:
+            job["physics_review"] = reasons
+        jobs.append(job)
+        start = s["end"]
     return spec
-
-
-def greedy(spec):
-    """No solver needed for simple plans. Validate even when dependencies are absent."""
-    groups = defaultdict(list)
-    for i, j in enumerate(spec["jobs"]):
-        best = min(
-            range(len(j["options"])),
-            key=lambda x: tuple(j["options"][x][f] for f in ("credits", "time", "mb")),
-        )
-        groups[j["group"]].append((i, best, j["options"][best]["time"]))
-    loads = [0] * spec["workers"]
-    picks = []
-    for group in sorted(groups.values(), key=lambda rows: -sum(r[2] for r in rows)):
-        w = loads.index(min(loads))
-        for i, j, t in group:
-            loads[w] += t
-            picks.append([i, j, w])
-    return dict(status="HEURISTIC", picks=sorted(picks))
 
 
 def fingerprint(spec):
@@ -148,6 +149,7 @@ def receipt(spec, answer):
     peaks = loads.copy()
     group = {}
     credits = 0
+    disk = 0
     queue = []
     for i, j, w in answer["picks"]:
         need(
@@ -171,15 +173,24 @@ def receipt(spec, answer):
             )
         )
         loads[w] += opt["time"]
+        for field in ("quality", "pilot_sha256", "clip_sha256", "physics", "disk_mb"):
+            if field in opt:
+                queue[-1][field] = opt[field]
+        if "physics_review" in job:
+            queue[-1]["physics_review"] = job["physics_review"]
+        if "quality" in opt:
+            queue[-1]["pilot"] = opt["pilot"]
+        disk += opt.get("disk_mb", 0)
         peaks[w] = max(peaks[w], opt["mb"])
         credits += opt["credits"]
     need(
         max(loads) <= spec["deadline"]
+        and disk <= spec.get("disk_mb", 0)
         and credits <= spec["credits"]
         and sum(peaks) <= spec["mb"],
         "No safe schedule from this method. Check budget or enable OR-Tools.",
     )
-    return dict(
+    result = dict(
         spec=fingerprint(spec),
         status=answer["status"],
         unit=spec["unit"],
@@ -189,14 +200,23 @@ def receipt(spec, answer):
         mb=sum(peaks) if spec["unit"] == "ms" else None,
         queue=queue,
     )
+    if "disk_mb" in spec:
+        result["disk_mb"] = disk
+    ratings = [item["quality"].values() for item in queue if "quality" in item]
+    if ratings:
+        result["quality"] = {
+            "floor": min(map(min, ratings)),
+            "sum_min": sum(map(min, ratings)),
+            "total": sum(map(sum, ratings)),
+        }
+    return result
 
 
 def schedule(spec):
-    fallback = greedy(spec)
     if (len(spec["jobs"]) == 1 or spec["workers"] == 1) and all(
         len(j["options"]) == 1 for j in spec["jobs"]
     ):
-        return receipt(spec, fallback)
+        return receipt(spec, greedy(spec))
     default = Path.home() / ".local/share/video-art/planner/bin/python"
     python = os.environ.get(
         "VIDEOART_PLANNER_PYTHON", str(default) if default.is_file() else sys.executable
@@ -213,16 +233,24 @@ def schedule(spec):
         )
         if proc.returncode:
             if "No module named 'ortools'" in proc.stderr:
-                return receipt(spec, fallback)
+                return fallback(spec, receipt)
             raise RuntimeError(proc.stderr[-500:])
         result = json.loads(proc.stdout)
-        return receipt(spec, fallback if result["status"] == "UNKNOWN" else result)
+        return (
+            fallback(spec, receipt)
+            if result["status"] == "UNKNOWN"
+            else receipt(spec, result)
+        )
     except (FileNotFoundError, subprocess.TimeoutExpired):
-        return receipt(spec, fallback)
+        return fallback(spec, receipt)
 
 
 def verify_work(root, plan, effects):
     if "allocation" not in plan:
+        need(
+            not any(layers(row) for row in effects.values()),
+            "Measure local and Physika pilots, then add allocation for active physical layers",
+        )
         return
     path = root / FILE
     need(path.is_file(), "Run work_plan.py PROJECT first")

@@ -22,7 +22,7 @@ Nếu đã có `Techniques.json`, hoàn thiện bảng đó và chạy `python S
 
 ## Nhìn theo từng vùng
 
-Giữ ID, loại gốc và tọa độ trong Inventory.md. Một vùng có thể có nhiều vai trò. Ví dụ trong MotionPlan.json có thể thêm `"object_traits":{"E4":["steam","edge"],"WB3":["reeds","fixed"],"E1":["walk"]}`. Danh sách này bổ sung cho loại gốc và thay thế gợi ý từ câu mô tả. Với hồ sơ cũ, từ gợi ý Việt và Anh chỉ giúp tìm ứng viên. Xem lại ảnh, kể cả chi tiết chưa có gợi ý. Dùng `other` nếu quan sát cho thấy loại gốc đã đủ. Chọn lại trong Techniques.json, ghi lý do khi bỏ qua và đối chiếu rủi ro sau khi thay đổi.
+Giữ ID, loại gốc và tọa độ trong Inventory.md. Một vùng có thể có nhiều vai trò. Ví dụ trong MotionPlan.json có thể thêm `"object_traits":{"E4":["steam","edge"],"WB3":["reeds","fixed"],"E1":["walk"]}`. Danh sách này cộng vào loại gốc và các gợi ý từ mô tả. Khi gợi ý sai, dùng `"exclude_traits":{"B1":{"cloud":"Mây là hoa văn in trên lá cờ"}}`. Chỉ bỏ nhãn suy ra, giữ loại gốc và các nhãn khai tay. Nếu bật cùng kỹ thuật cho một số mã và bỏ mã khác, nêu lý do trong hàng của cảnh ở Techniques.json, ví dụ `"omitted":{"matsynth":{"B2":"Vân gỗ quá xa để nhìn rõ ở cỡ xuất"}}`. Nếu bỏ toàn bộ một kỹ thuật thì vẫn ghi lý do ngay trong trường của kỹ thuật đó. Mỗi lý do cần đủ cụ thể, tối thiểu 12 ký tự. Với hồ sơ cũ, từ gợi ý Việt và Anh chỉ giúp tìm ứng viên. Xem lại ảnh, kể cả chi tiết chưa có gợi ý. Dùng `other` nếu quan sát cho thấy loại gốc đã đủ. Chọn lại trong Techniques.json, ghi lý do khi bỏ qua và đối chiếu rủi ro sau khi thay đổi.
 
 | Hình ảnh | Quyết định | Vùng đối chứng |
 |---|---|---|

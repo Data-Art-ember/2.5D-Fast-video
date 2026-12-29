@@ -4,6 +4,7 @@ import json
 import math
 
 from object_traits import CLOUD, MATERIAL, inventory
+from videoart.effects import PHYSIKA
 from story import complete, need
 
 FILE = "MotionChecks.json"
@@ -37,6 +38,8 @@ def risks(root, plan, effects):
             tests.update(roots="rigid", tips="flex")
         if "edge" in tags and "rim" not in tests:
             tests["edge"] = "reference"
+        for tag in sorted(active & PHYSIKA.keys()):
+            tests[tag] = "coverage" if tag in ("incense", "flame") else "flex"
         if key in actors:
             if actors[key].get("walking") or "walk" in tags:
                 tests["gait"] = "appearance"
@@ -189,9 +192,15 @@ def references(root, data):
             yield p
 
 
+def has_physics(effects):
+    return any(
+        isinstance(row.get(tag), list) for row in effects.values() for tag in PHYSIKA
+    )
+
+
 def contract(root, plan, effects):
     path = root / FILE
-    if not path.is_file() and not required(plan):
+    if not path.is_file() and not required(plan) and not has_physics(effects):
         return None
     need(
         path.is_file(), "Generate MotionChecks.json with techniques.py PROJECT --checks"

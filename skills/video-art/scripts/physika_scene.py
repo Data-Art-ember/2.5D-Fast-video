@@ -4,9 +4,9 @@ import physika as pk
 from math import sin, cos
 
 
-def build(k):
+def build(k, fps=24):
     if k == "water":
-        s = pk.Scene(fps=24, substeps=3)
+        s = pk.Scene(fps=fps, substeps=3)
         domain = s.box("Tank", (3, 1.2, 2.6), position=(0, 0, 1.3))
         pool = s.box("Pool", (2.85, 1.05, 0.32), position=(0, 0, 0.2))
         tap = s.box("Tap", (0.26, 0.26, 0.21), position=(-0.9, 0, 2.3))
@@ -35,7 +35,7 @@ def build(k):
             )
         s.box("Step", (0.48, 1, 0.8), position=(-0.32, 0, 0.4), static=True)
         return s
-    s = pk.Scene(fps=24)
+    s = pk.Scene(fps=fps)
     if k == "cloth":
         nx, ny = 10, 38
         pts = [

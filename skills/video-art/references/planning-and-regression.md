@@ -1,29 +1,72 @@
 # Lập lịch trước khi dựng và kiểm thử khi thay đổi quy trình
 
-## Chọn phương án
+## Thứ tự ưu tiên
 
-Bắt đầu bằng [vùng và mục tiêu chuyển động](motion-control.md). Agent chọn phương pháp cho từng vai, bề mặt và lớp thời tiết theo brief. Hai kỹ thuật có thể đi cùng nhau. Giữ các lựa chọn đã đáp ứng chất lượng, quyền dùng nguồn và yêu cầu ngoại tuyến. Không dùng điểm thẩm mỹ tự đặt làm giá của một kỹ thuật.
+Mục tiêu là chuyển động tự nhiên, liên tục và đúng phong cách đã duyệt. Agent tìm đoạn khó nhất có đủ một hành động hoặc một nhịp chuyển động. So hai cách trên cùng khung, cửa sổ thời gian, bố cục, máy quay, kích thước và tốc độ xuất. Xem trọn đoạn ở 1× rồi xem từng khung quanh điểm tiếp xúc. Giữ phim thử ngắn trong dự án. Chỉ chấm sau khi xem.
 
-Một cảnh đơn giản dùng bộ chọn có sẵn. Với nhiều cảnh, nếu chỉ biết số khung, chạy `python S/scripts/work_plan.py P --frames 2` để ước tính hàng đợi chuẩn bị với hai tiến trình. Đây là số khung, không dùng làm số mili giây. Các góc dùng chung một bộ tệp diễn ở cùng hàng đợi.
+| Điểm | Chân thực trong phong cách đã chọn | Độ mượt |
+|---|---|---|
+| 5 | Điểm neo, vật che, lực, quán tính, màu và bóng thuyết phục cả ở đoạn khó | Cử động liên tục, đổi hướng tự nhiên, mép ổn định cả khi xem chậm |
+| 4 | Có chi tiết nhỏ lộ khi soi, bố cục và tiếp xúc đúng khi xem bình thường | Có dao động nhỏ khi soi, chuyển động không vấp ở 1× |
+| 3 | Đạt mức tối thiểu sau khi xem, còn giới hạn nhỏ cần ghi rõ | Nhịp đọc được, chưa mượt bằng phương án khác |
+| 1–2 | Sai điểm tựa, vật xuyên nhau, nguồn sáng hoặc lớp ghép vô lý | Giật, nháy, trượt chân, đứng hình ngoài ý đồ |
 
-Khi có nhiều phương án hoặc tài nguyên phải chia sẻ, đo đoạn ngắn cùng kích thước trước. Tính thời gian dự kiến cho toàn công việc của mỗi cảnh, RAM đỉnh gồm cả thư viện và chi phí nguyên cùng đơn vị. Để dư RAM cho hệ thống. Agent tự chuẩn bị mục `allocation` trong `MotionPlan.json` khi có đủ dữ liệu. Ví dụ dưới đây minh họa cấu trúc cho một cảnh sau khi thử. Số chỉ là ví dụ.
+Lỗi thấy rõ, sai brief hoặc thiếu quyền dùng nguồn đều loại trước khi tính. Đặt quality_ok bằng false và ghi lý do. Nếu mọi cách đều lỗi thì sửa, dựng thử lại. Không gán điểm theo tên công cụ hoặc giá. Điểm là đánh giá có bằng chứng của người hoặc agent xem phim. OR-Tools không tự xem hay chấm phim.
+
+Bộ giải [OR-Tools CP-SAT](https://github.com/google/or-tools) giữ giới hạn RAM, thời gian, lượt và ổ đĩa, sau đó tối ưu lần lượt theo thứ tự sau.
+
+Điểm thấp nhất giữa hai tiêu chí trên các cảnh được chấm --> tổng các điểm yếu hơn của từng cảnh --> tổng điểm hai tiêu chí --> ít lượt tốn phí hơn --> thời gian của hàng đợi dài nhất ngắn hơn.
+
+Ví dụ cùng nằm trong ngân sách, phương án 4/5 và 4/5 thắng phương án 5/5 và 3/5. Cách này bảo vệ cảnh yếu nhất trong phim. Nếu có nguồn khớp dùng lại, vẫn phải xét độ tự nhiên ở cỡ xuất. Giữ các điều kiện riêng của Pencil, code-only, offline, quyền Flow và phê duyệt Director.
+
+## Chọn phương án và giao việc
+
+Đọc [bảng kỹ thuật theo dấu hiệu](ta-xua.md) và [kiểm chuyển động](motion-control.md). Mỗi cảnh là một việc trong hàng đợi chuẩn bị. Mỗi phương án có thể phối hợp nhiều lớp khác nhau, kể cả nhiều nguồn vật lý trong một cảnh. Đo cả tổ hợp vì các lớp có thể tranh RAM hoặc che nhau. OR-Tools xếp việc theo cảnh, không tự chạy mô phỏng hay gọi dịch vụ. Agent thực hiện các việc con theo từng mã trong lựa chọn đã chốt.
+
+Với cảnh đơn giản, dùng bộ chọn cũ. Khi chỉ biết số hình, chạy `python S/scripts/work_plan.py P --frames 2` để ước tính hai hàng đợi. Đây là số hình, chưa đo thời gian và chưa duyệt phương án. Các cảnh dùng chung một bộ clip diễn ở cùng hàng đợi.
+
+Dùng allocation khi có lựa chọn cần so, khi chia tài nguyên hoặc khi có lớp vật lý đang bật. Đo RAM đỉnh kể cả thư viện. Dự tính thời gian của cả cảnh theo mili giây. Đặt giới hạn dựa trên máy hiện tại, chừa bộ nhớ cho hệ thống. Đo dung lượng cả tệp thô tạm thời lẫn dữ liệu giữ lại. Bộ giải cộng RAM đỉnh của từng hàng đợi và cộng bảo thủ disk_mb của các cảnh, đơn vị MiB. Giới hạn credits không cấp quyền chi tiêu.
+
+### Phim thử có bằng chứng
+
+Mỗi phương án dùng một clip riêng. Ví dụ cấu trúc cho clip thử dài một giây của cảnh 01. S là thư mục skill và P là dự án. Gọi từ môi trường dựng thông thường.
+
+```sh
+python S/scripts/pilot_review.py P qa/banner-sim.mp4
+```
+
+Lấy nguyên các trường clip, clip_sha256, size, fps, frames từ kết quả. Bổ sung các trường bên dưới vào cùng tệp qa/banner-sim.json. window tính theo giây tuyệt đối trong phim. Tên option phải trùng lựa chọn. Điểm và nhận xét trong ví dụ chỉ minh họa.
+
+```json
+{"shot":"01","option":"banner-sim","window":[0,1],"realism":4,"smoothness":5,
+ "finding":"Neo cờ đứng yên. Nếp vải phản ứng trễ hợp lý. Mép vải hơi nhạt khi soi."}
+```
+
+Bắt buộc có hồ sơ khi so từ hai lựa chọn khả thi hoặc bật lớp vật lý. Dự án cũ còn một lựa chọn đơn giản có thể giữ pilot dạng mô tả. Kiểm tra thời gian đều, số hình, kích thước, dấu nhận diện nội dung, cửa sổ chung và điểm 3–5. Thay clip, đổi đánh giá hoặc đổi định mức phải lập lịch lại. Không đổi nhãn cùng clip thành hai phương án.
+
+### Ví dụ trong MotionPlan.json
 
 ```json
 {"allocation":{
-  "workers":2,"deadline":18000,"mb":2400,"credits":0,
+  "workers":2,"deadline":18000,"mb":2400,"disk_mb":900,"credits":0,
   "choices":{"01":[
-    {"name":"ridge-local","time":9600,"mb":920,"credits":0,
-     "effects":["wind","reeds","matsynth"],"cast":{"A1":"gnm"},
-     "quality_ok":true,"pilot":"qa/ridge-local.json, 48 frames at 720p"}
+    {"name":"banner-local","time":6200,"mb":640,"disk_mb":5,"credits":0,
+     "effects":["wind","matsynth","cloth"],"cast":{},
+     "physics":{"cloth":{"B1":"local"}},
+     "quality_ok":true,"pilot":"qa/banner-local.json"},
+    {"name":"banner-sim","time":11700,"mb":980,"disk_mb":400,"credits":0,
+     "effects":["wind","matsynth","cloth"],"cast":{},
+     "physics":{"cloth":{"B1":{"physika":"fx/banner.npz"}}},
+     "quality_ok":true,"pilot":"qa/banner-sim.json"}
   ]}
 }}
 ```
 
-Mỗi cảnh cần có lựa chọn riêng. `time` và `deadline` tính bằng mili giây, `mb` tính bằng MiB. `effects` phải khớp các kỹ thuật đã chọn cho cảnh. `cast` ghi cách dựng từng vai trong cảnh. Mã là `code`, `gnm`, `mocap_gnm`, `isolated_take` hoặc `flow_cutout` theo bộ chọn hiện có. Chỉ ghi `flow_authorized` bằng true khi đã được phép. Kế hoạch không thay thế quyền dùng dịch vụ. Các số đo và đánh giá `quality_ok` do agent chịu trách nhiệm đối chiếu với bằng chứng thử.
+Chọn mọi cảnh trong choices. Mỗi lựa chọn giữ đủ effects đang bật theo Techniques.json. cast bao phủ đúng các vai với code, gnm, mocap_gnm, isolated_take hoặc flow_cutout theo quyền và bộ chọn. Khi có lớp vật lý, gắn từng mã với local hoặc tệp Physika riêng trong dự án. Đọc [hướng dẫn gắn nguồn vào khung hình](physika.md). Nếu chỉ có một cách hợp lệ cho B1, giải thích cách còn thiếu trong allocation bằng `"physics_review":{"cloth":{"B1":"Mép cờ bị xuyên trụ trong bản mô phỏng ở giây 0,7"}}`. Mã là duy nhất xuyên suốt phim.
 
-`python S/scripts/techniques.py P` tự tạo `WorkPlan.json` nếu có allocation và chưa có lịch. Khi sửa định mức, chạy `python S/scripts/work_plan.py P` để tính lại trước khi lập trang đối chiếu và duyệt kế hoạch. Thực hiện các lựa chọn trong `queue` theo `worker` và `start` khi chuẩn bị nguyên liệu, kiểm nguồn và dựng từng cảnh. Trình xuất phim vẫn ghi khung theo đúng thứ tự. Không dùng lịch này để tự động gửi dữ liệu, mua lượt hay đổi cảnh đã được duyệt.
+Chạy `python S/scripts/techniques.py P` để tạo WorkPlan.json lần đầu. Khi sửa số liệu chạy `python S/scripts/work_plan.py P`. Đọc queue theo worker và start, chuẩn bị đúng nguồn, cập nhật Doi-chieu.html bằng inspection.py rồi kiểm preflight trước khi duyệt kế hoạch. Khi áp dụng timeline, giữ đúng thứ tự hình trong phim. Sau ghép, xem lại toàn phim ở 1× qua các bước motion, art, final.
 
-Bộ giải [OR-Tools CP-SAT](https://github.com/google/or-tools) ưu tiên ít chi phí trong thời hạn rồi giảm thời gian hàng đợi dài nhất. Tổng đỉnh RAM của các hàng không vượt ngân sách. Giải tối đa 3 giây, một luồng. `OPTIMAL` có nghĩa là tối ưu theo số liệu đầu vào. `FEASIBLE` là phương án hợp lệ. Khi thiếu bộ giải hoặc hết hạn chưa có đáp án, xếp nhóm dài trước và kiểm lại mọi giới hạn. `HEURISTIC` có thể bỏ sót phương án tốt hơn. Nếu chưa tìm được lịch an toàn, dừng trước khi gọi công cụ. Không tự nâng ngân sách.
+Bộ giải chạy một luồng, tối đa ba giây cho các lượt tối ưu. OPTIMAL là tối ưu theo dữ liệu đầu vào. FEASIBLE chưa chứng minh tối ưu. Khi thiếu bộ giải hoặc hết hạn chưa có đáp án, phương án dự phòng xét các tổ hợp nhỏ, ghép nhóm dài trước rồi kiểm các giới hạn. HEURISTIC có thể bỏ sót lịch tốt hơn. Nếu không có lịch an toàn, dừng trước khi gọi công cụ và kiểm lại số đo. Không tự nâng ngân sách.
 
 Cài tùy chọn vào môi trường riêng để tránh xung đột với thư viện đo dáng. Có thể đặt `VIDEOART_PLANNER_PYTHON` trỏ tới trình Python riêng. Nếu không có, công cụ tìm ở đường dẫn dưới đây rồi thử Python hiện hành.
 

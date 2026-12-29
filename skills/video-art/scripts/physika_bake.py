@@ -14,10 +14,18 @@ def main():
     cli.add_argument("preset", choices=["cloth", "lamp", "incense", "water"])
     cli.add_argument("output", type=Path)
     cli.add_argument("--frames", type=int, default=12)
+    cli.add_argument(
+        "--fps", type=int, default=24, help="Use delivery fps, especially for water"
+    )
     a = cli.parse_args()
     p, k, n = a.output, a.preset, a.frames
-    if not 4 <= n <= 192 or p.suffix != ".npz" or p.exists():
-        cli.error("Use 4–192 frames and a new .npz path")
+    if (
+        not 1 <= a.fps <= 120
+        or not 4 <= n <= max(192, 8 * a.fps)
+        or p.suffix != ".npz"
+        or p.exists()
+    ):
+        cli.error("Use 1–120 fps, 4 to max(192, 8*fps) frames and a new .npz path")
     p.parent.mkdir(parents=True, exist_ok=True)
     if (
         shutil.disk_usage(p.parent).free
@@ -25,7 +33,7 @@ def main():
     ):
         cli.error("Insufficient temporary space. Reduce --frames.")
     with tempfile.TemporaryDirectory(dir=p.parent) as d:
-        take = build(k).bake(str(Path(d) / "probe.vsim"), frames=n)
+        take = build(k, fps=a.fps).bake(str(Path(d) / "probe.vsim"), frames=n)
         report = take.inspect().get("report") or {}
         print(k, report.get("warnings", []))
         if report.get("ok") is False or report.get("gas_skipped"):
@@ -52,7 +60,7 @@ def main():
             if np.array_equal(field.min(0), field.max(0)):
                 raise ValueError("Static output. Check backend and duration.")
         tmp = Path(d) / "output.npz"
-        np.savez_compressed(tmp, preset=k, fps=24, frames=n, **data)
+        np.savez_compressed(tmp, preset=k, fps=a.fps, frames=n, **data)
         p.hardlink_to(tmp)
         print(p, p.stat().st_size, "bytes")
 

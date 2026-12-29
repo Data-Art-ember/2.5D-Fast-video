@@ -8,7 +8,7 @@ import movement_plan
 from motion_audit import actor_review
 from object_traits import SUGGEST, inventory
 from story import complete, need, rows
-from videoart.effects import EFFECTS
+from videoart.effects import ALL_EFFECTS, EFFECTS, LOCAL, PHYSIKA
 
 FILE = "Techniques.json"
 
@@ -31,9 +31,11 @@ def draft(root, plan):
         key = shot["id"]
         row = {"probe": [round(begin + (end - begin) * u, 6) for u in (0.29, 0.72)]}
         for name, kinds in SUGGEST.items():
-            row[name] = [
+            ids = [
                 k for k, (s, tags, _) in objects.items() if s == key and tags & kinds
-            ] or ""
+            ]
+            if ids or name in EFFECTS:
+                row[name] = ids or ""
         data[key] = row
         begin = end
     return data
@@ -42,6 +44,14 @@ def draft(root, plan):
 def decisions(root, plan):
     file = root / FILE
     if not file.exists() and not required(plan):
+        if (root / "Inventory.md").is_file():
+            need(
+                not any(
+                    tags & PHYSIKA.keys()
+                    for _, tags, _ in inventory(root, plan).values()
+                ),
+                "Review physical effects with techniques.py PROJECT --init",
+            )
         return {}
     need(
         file.is_file(),
@@ -62,13 +72,17 @@ def decisions(root, plan):
         "Techniques.json must cover exactly the current shots",
     )
     ids = {k: s for k, s, *_ in rows(root / "Inventory.md")}
+    suggested = draft(root, plan)
     begin = 0
     for s in shots:
         key = s["id"]
         row = data[key]
         need(
-            isinstance(row, dict) and set(row) == {"probe", *EFFECTS},
-            "Missing or unexpected techniques for " + key,
+            isinstance(row, dict) and set(row) - {"omitted"} == set(suggested[key]),
+            "Missing or unexpected techniques for "
+            + key
+            + ". Expected "
+            + str(sorted(suggested[key])),
         )
         times = row["probe"]
         need(
@@ -78,7 +92,12 @@ def decisions(root, plan):
             and begin <= times[0] < times[1] < s["end"],
             "Choose two probe times inside " + key,
         )
-        for effect in EFFECTS:
+        omitted = row.get("omitted", {})
+        need(isinstance(omitted, dict), "Map omitted effects to IDs and reasons")
+        missing = {}
+        for effect in ALL_EFFECTS:
+            if effect not in row:
+                continue
             item = row[effect]
             need(
                 complete(item)
@@ -90,6 +109,25 @@ def decisions(root, plan):
                 ),
                 f"{key}/{effect}: list the in-shot inventory IDs or explain why omitted",
             )
+            if isinstance(item, list):
+                candidates = set(suggested[key][effect])
+                if effect in PHYSIKA:
+                    need(
+                        set(item) <= candidates,
+                        "Add the physical trait to each ID for " + effect,
+                    )
+                if candidates - set(item):
+                    missing[effect] = candidates - set(item)
+        need(
+            set(omitted) == set(missing)
+            and all(
+                isinstance(omitted[f], dict)
+                and set(omitted[f]) == names
+                and all(map(complete, omitted[f].values()))
+                for f, names in missing.items()
+            ),
+            f"{key}: review omitted IDs or stale reasons {missing}",
+        )
         begin = s["end"]
     return data
 
@@ -113,8 +151,6 @@ def main():
     for a in plan["actors"]:
         print(json.dumps(actor_review(root, a, plan), ensure_ascii=False))
     if (root / "Inventory.md").is_file():
-        from object_traits import PHYSIKA
-
         for name, (shot, tags, _) in inventory(root, plan).items():
             for tag in sorted(tags & PHYSIKA.keys()):
                 print(
@@ -123,6 +159,7 @@ def main():
                             shot=shot,
                             id=name,
                             physika_probe=PHYSIKA[tag],
+                            local=LOCAL[tag],
                             guide="references/physika.md",
                         )
                     )
@@ -141,7 +178,9 @@ def main():
         data = decisions(root, plan)
         if not data:
             print("No effect plan on this older short. Use --init for a new project.")
-    if args.checks or (args.init and required(plan)):
+    if args.checks or (
+        args.init and (required(plan) or movement_plan.has_physics(data))
+    ):
         checks = root / movement_plan.FILE
         if checks.exists():
             if args.checks:
@@ -166,14 +205,15 @@ def main():
                     if isinstance(row[name], list)
                     else ("skip" if row[name] else "?")
                 )
-                for name in EFFECTS
+                for name in ALL_EFFECTS
+                if name in row
             ),
         )
     if not (args.init or args.checks):
-        if "allocation" in plan:
-            from work_plan import FILE as work_file
-            from work_plan import schedule, specification, verify_work
+        from work_plan import FILE as work_file
+        from work_plan import schedule, specification, verify_work
 
+        if "allocation" in plan:
             path = root / work_file
             if not path.exists():
                 selected = schedule(specification(root, plan, data))
@@ -181,6 +221,8 @@ def main():
                     json.dump(selected, f, indent=2, ensure_ascii=False)
             verify_work(root, plan, data)
             print("Preparation queue:", path)
+        else:
+            verify_work(root, plan, data)
         for name in ("ArtDirection.md", "Prompt.md", "Doi-chieu.html", "scene.py"):
             if not (root / name).is_file():
                 print("Next: complete", name)

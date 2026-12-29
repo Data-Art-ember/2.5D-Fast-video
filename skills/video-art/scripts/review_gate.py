@@ -6,6 +6,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import numpy as np
+
 import cv2 as cv
 import movement_plan
 import work_plan
@@ -41,6 +43,23 @@ def fingerprint(root, d):
         paths.update(movement_plan.references(root, read(checks)))
     if "allocation" in d:
         paths.add(root / work_plan.FILE)
+        from pilot_review import paths as physical_paths
+
+        for job in read(root / work_plan.FILE)["queue"]:
+            for tag, _, file in physical_paths(job):
+                p = (root / file).resolve()
+                need(
+                    p.is_relative_to(root.resolve()) and p.is_file(),
+                    "Missing local Physika file " + file,
+                )
+                if tag == "liquid":
+                    with np.load(p, allow_pickle=False) as take:
+                        need(
+                            str(take["preset"]) == "water"
+                            and int(take["fps"]) >= d["fps"],
+                            "Bake water at delivery fps to avoid repeated frames",
+                        )
+                paths.add(root / file)
     for actor in d["actors"]:
         if "flow" in actor:
             paths.update(flow_inputs(root, actor))

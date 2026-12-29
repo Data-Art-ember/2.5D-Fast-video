@@ -4,12 +4,15 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 
 EFFECTS = ("wind", "reeds", "clouds", "steam", "matsynth", "synth6k")
+PHYSIKA = {"cloth": "cloth", "incense": "incense", "flame": "lamp", "liquid": "water"}
+LOCAL = {"cloth": "cloth.panel", "incense": "smoke", "flame": "fire", "liquid": "Water"}
+ALL_EFFECTS = (*EFFECTS, *PHYSIKA)
 _off = ContextVar("videoart_disabled", default=None)
 
 
 def gain(effect):
     """Read at draw time, never while constructing a cached texture."""
-    if effect not in EFFECTS:
+    if effect not in ALL_EFFECTS:
         raise ValueError("Unknown effect: " + str(effect))
     return float(_off.get() != effect)
 

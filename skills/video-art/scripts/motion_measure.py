@@ -52,7 +52,30 @@ def stabilized(gray, c, t):
 def field(a, b):
     if min(a.shape) < 14 or a.std() < 2 or b.std() < 2:
         return None
-    return cv.calcOpticalFlowFarneback(a, b, None, 0.5, 3, 19, 3, 7, 1.3, 0)[5:-5, 5:-5]
+    # A quarter-second displacement can exceed the local search radius on
+    # textured diagonals. Only seed a coherent translation confirmed by pixels.
+    seed, flags = None, 0
+    (dx, dy), response = cv.phaseCorrelate(a.astype("f"), b.astype("f"))
+    h, w = a.shape
+    if (
+        response > 0.4
+        and math.hypot(dx, dy) > 3
+        and abs(dx) < w / 3
+        and abs(dy) < h / 3
+    ):
+        x, y = round(dx), round(dy)
+        src = a[max(-y, 0) : h - max(y, 0), max(-x, 0) : w - max(x, 0)]
+        dst = b[max(y, 0) : h - max(-y, 0), max(x, 0) : w - max(-x, 0)]
+        if (
+            src.std() > 2
+            and dst.std() > 2
+            and cv.matchTemplate(dst, src, cv.TM_CCOEFF_NORMED)[0, 0] > 0.8
+        ):
+            seed = np.full((h, w, 2), (dx, dy), dtype="f")
+            flags = cv.OPTFLOW_USE_INITIAL_FLOW
+    return cv.calcOpticalFlowFarneback(a, b, seed, 0.5, 3, 19, 3, 7, 1.3, flags)[
+        5:-5, 5:-5
+    ]
 
 
 def tracks(a, b):

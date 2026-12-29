@@ -14,7 +14,7 @@ Animate a landscape from a photograph or draw a story from scratch. [Try eight P
 
 **[Method B for landscape films](skills/video-art/references/composite-b.md)** builds hybrid scenes from stills in code. Keep distant scenery in 2.5D layers and use 3D geometry for nearby objects that need perspective changes, shadows or occlusion. Only clearly visible moving people use isolated Flow footage. Reuse approved takes first. Local GNM or code handles background actions. Fixed people remain in the still. [Optional Matsynth materials and 3D geometry](skills/video-art/references/matsynth.md).
 
-For a complex lead, use a [dedicated Flow chroma take](skills/video-art/references/flow-v10.md). For cloth, incense, flames and flowing water, try [optional local Physika simulations](skills/video-art/references/physika.md).
+[OR-Tools](skills/video-art/references/planning-and-regression.md) ranks reviewed pilots by realism and smoothness before cost and time within hard resource limits. For a complex lead, use a [dedicated Flow chroma take](skills/video-art/references/flow-v10.md). For cloth, incense, flames and flowing water, try [optional local Physika simulations](skills/video-art/references/physika.md).
 
 **[Auto production · Chân Trời V2](skills/video-art/references/ta-xua.md)** lets you ask for a finished film without naming libraries. The agent checks each shot for shared wind, rooted reeds, floating clouds, tracked steam, Matsynth and Synth-6K B5. It checks isolated performances, saved profiles and MoCap with GNM per actor. Each effect is either tested on the actual scene or left out with a reason. The renderer compares enabled and disabled frames before encoding. Visual review still matters.
 

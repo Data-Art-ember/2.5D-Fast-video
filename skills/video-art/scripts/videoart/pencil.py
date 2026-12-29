@@ -9,7 +9,7 @@ import sys
 
 import numpy as np
 
-from .effects import EFFECTS, gain
+from .effects import ALL_EFFECTS, gain
 
 
 def canvas(name="film.cjs"):
@@ -41,7 +41,7 @@ def canvas(name="film.cjs"):
     size = w * h * 3
 
     def frame(t, poses):
-        data = [t, poses, {k: gain(k) for k in EFFECTS}]
+        data = [t, poses, {k: gain(k) for k in ALL_EFFECTS}]
         line = json.dumps(data, default=lambda item: item.tolist(), allow_nan=False)
         process.stdin.write(line.encode() + b"\n")
         process.stdin.flush()

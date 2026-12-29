@@ -94,6 +94,16 @@ def test_signed_motion_and_speed(tmp_path, x, y, status):
         )
 
 
+@pytest.mark.parametrize("sign,expected", [(1, "pass"), (-1, "fail")])
+def test_diagonal_motion_keeps_its_sign(tmp_path, sign, expected):
+    movie = clip(tmp_path / "diagonal.mp4", sign, 1)
+    check_diagonal = check(direction=[1, 1])
+    for mode in ("auto", "director"):
+        report = analyze(tmp_path, movie, [check_diagonal], mode)[0]
+        assert report["status"] == expected
+        assert sign * report["vector"][0] > 0 and report["vector"][1] > 0
+
+
 def test_weak_signal_warp_and_reference_loss(tmp_path):
     blank = clip(tmp_path / "blank.mp4", blank=True)
     with video(blank) as src:

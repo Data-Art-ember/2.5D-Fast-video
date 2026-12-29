@@ -20,3 +20,9 @@ python S/scripts/flow_grid.py prepare P red --size 1280 720 --seconds 8
 python S/scripts/flow_grid.py split P red P/take.mp4
 python S/scripts/flow_key.py P/Flow/red/cells/01.mp4 P/masks/red.mkv green
 ```
+
+## Kiểm tra phụ trên máy
+
+Nếu đã cài [LibreYOLO26l-seg](https://huggingface.co/LibreYOLO/LibreYOLO26l-seg), có thể kiểm người ở cả khung rộng và khung gần. Trên máy này, tìm Python trong ~/.local/share/video-art/libreyolo/bin và tệp trọng số trong weights/LibreYOLO26l-seg.pt của cùng môi trường. Chỉ dùng khi có sẵn, không tự tải. Mở đường dẫn tuyệt đối tới trọng số bằng LibreYOLO rồi gọi trên ảnh RGB dạng PIL với classes=[0], imgsz=640, conf=0.25 và save=False. Kiểm số người, mặt nạ trống, vùng bị che và thay đổi diện tích đột ngột so với chuyển động máy. Xem lại ảnh thật trước khi sửa.
+
+Khi phông trơn sạch, ưu tiên mặt nạ từ màu nền. Mặt nạ phân vùng là bằng chứng phụ. Một khung phát hiện đủ người vẫn có thể mất ngón tay hoặc vạt áo. Với mục tiêu đo khớp, xem [MediaPipe và GNM](measured-motion.md). Trọng số và thư viện tùy chọn nằm ngoài gói skill.

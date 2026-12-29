@@ -1,6 +1,6 @@
 # Physika trong cảnh 2,5D
 
-Khi kiểm kê, tách từng hiệu ứng nhìn thấy thành một mã. Trong MotionPlan.json, bổ sung vào object_traits theo đúng mã của Inventory.md. Giữ các nhãn gió, vật liệu và nhãn cũ còn đúng vì khai báo tay thay thế suy đoán từ lời mô tả.
+Khi kiểm kê, tách từng hiệu ứng nhìn thấy thành một mã. Trong MotionPlan.json, bổ sung vào object_traits theo đúng mã của Inventory.md. Nhãn mới cộng vào các gợi ý từ ảnh và mô tả. Kiểm cả gió, vật liệu và vùng có thể lặp hoa văn. Xử lý gợi ý sai theo [kiểm chuyển động](motion-control.md).
 
 ```json
 {"object_traits":{"banner":["cloth","wind"],"wick":["flame"],"joss":["incense"],"tap":["liquid"]}}
@@ -14,10 +14,10 @@ S là thư mục skill, P là dự án. PK là đường dẫn Python của môi
 
 ```sh
 "$PK" -c 'import physika,numpy'
-"$PK" "$S/scripts/physika_bake.py" lamp "$P/fx/lamp.npz" --frames 12
+"$PK" "$S/scripts/physika_bake.py" lamp "$P/fx/lamp.npz" --frames 24 --fps 48
 ```
 
-Đổi lamp và tên tệp tương ứng. Mẫu chạy 24 hình/giây, từ 4 tới 192 hình. Đo dung lượng trống trước khi tăng thời lượng. Dữ liệu thô của một cảnh lửa lớn có thể chiếm nhiều GB. Lệnh dọn riêng bộ nhớ tạm .vsim sau khi xuất, từ chối ghi đè. Dùng lại tệp đã có khi thông số khớp.
+Đổi lamp và tên tệp tương ứng. Mặc định 24 hình/giây. Đặt --fps theo phim, nhất là cho nước. Thử tối thiểu 4 hình, giới hạn mỗi lượt là số lớn hơn giữa 192 và 8 lần tốc độ hình. Đo trước trên một đoạn ngắn. Đo dung lượng trống trước khi tăng thời lượng. Dữ liệu thô của một cảnh lửa lớn có thể chiếm nhiều GB. Lệnh dọn riêng bộ nhớ tạm .vsim sau khi xuất, từ chối ghi đè. Dùng lại tệp đã có khi thông số khớp.
 
 | Mẫu | Cách dùng trong hàm dựng từng hình |
 |---|---|
@@ -42,3 +42,22 @@ def lamp_at(t):
 ```
 
 Dùng cùng đồng hồ với camera và nhân vật. Ở 48 fps nội suy cường độ giữa hai mẫu. Xem đoạn khó nhất khi bật và tắt lớp, kiểm điểm neo, hướng gió, viền, nhấp nháy và che khuất. Chỉ báo đã dùng Physika khi cảnh đọc dữ liệu thật và kết quả thấy được trên phim. Tệp npz riêng chưa chứng minh điều đó.
+
+## Nối lựa chọn vào phim
+
+Ở Techniques.json giữ sáu kỹ thuật cũ cùng các lớp vật lý mà cảnh có. Khi đã chọn một lớp vật lý, chuẩn bị clip thử theo [lịch và bằng chứng](planning-and-regression.md). So từng lớp với cách cũ tương ứng rồi đo lại cả tổ hợp. Các cặp là cloth.panel và cloth, smoke và incense, fire và lamp, Water và water. Khi không có phương án phù hợp, ghi rõ lý do rồi xử lý các lớp còn lại.
+
+Sau khi có WorkPlan.json, khởi tạo PhysicalLayer một lần cho mỗi mã. Lúc dựng, gọi draw với thời gian tính từ đầu đoạn nguồn, hàm cũ và hàm vẽ từ dữ liệu mô phỏng. Hai hàm vẽ trực tiếp lên hình hiện hành. Ví dụ sau dùng hai hàm vẽ theo cảnh do agent cung cấp.
+
+```python
+from videoart.physics import PhysicalLayer
+
+flag = PhysicalLayer(".", "01", "cloth", "B1")
+
+def draw_flag(rgb, seconds):
+    flag.draw(seconds,
+              local=lambda: draw_panel(rgb, seconds),
+              simulated=lambda sample: draw_mesh(rgb, sample["vertices"]))
+```
+
+Nguồn local chỉ gọi hàm cũ. Nếu chọn Physika, đặt đúng tệp đã khai báo vào dự án trước khi duyệt. Dữ liệu lửa và nhang có field, power. Nước có meshes gồm các cặp đỉnh và mặt. Dùng tốc độ hình gốc ít nhất bằng tốc độ đầu ra cho nước vì lưới có thể đổi số đỉnh. Hàm không tự lặp khi hết đoạn. Khi cần lặp, xử lý và kiểm điểm nối trước. Mỗi lần kiểm, trình dựng tắt từng mã vật lý độc lập và đòi thay đổi thấy được tại vùng đã khai báo. Nếu thiếu ảnh hưởng hoặc kết quả không lặp lại được ở cùng mốc, kiểm tra nguồn, đồng hồ và điểm neo.
