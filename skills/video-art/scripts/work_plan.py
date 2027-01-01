@@ -9,6 +9,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+import composite_plan
+from composite_inputs import validate as composite_inputs
 from story import complete, need, rows
 from videoart.casting import route
 from videoart.effects import ALL_EFFECTS
@@ -23,6 +25,10 @@ def positive(n, minimum=1):
 
 
 def routes(actor, plan):
+    from videoart.casting import drawn_only
+
+    if actor.get("driver") == "plate" and drawn_only(plan):
+        return set()
     method = route(actor, plan)
     if method == "gnm_or_code":
         return {"code", "gnm", "mocap_gnm"}
@@ -39,6 +45,7 @@ def specification(root, plan, effects, frames=None):
     for key, shot, *_ in rows(root / "Inventory.md"):
         if key in actors:
             by_shot[shot].append(actors[key])
+    shared = composite_plan.take_groups(by_shot)
     shots = plan["timeline"]["shots"]
     need(
         {a["id"] for group in by_shot.values() for a in group} == actors.keys(),
@@ -71,14 +78,14 @@ def specification(root, plan, effects, frames=None):
         and positive(spec["credits"], 0),
         "Invalid budget",
     )
+    edits = composite_inputs(root, plan) if frames is None else {}
     jobs = spec["jobs"] = []
     previous = 0
     start = 0
     for s in shots:
         key = s["id"]
         people = by_shot[key]
-        sources = sorted(a["motion_file"] for a in people if a.get("motion_file"))
-        group = json.dumps(sources) if sources else "shot-" + key
+        group = shared.get(key, "shot-" + key)
         options = []
         reasons = {}
         if frames is not None:
@@ -122,6 +129,14 @@ def specification(root, plan, effects, frames=None):
                 root, plan, key, start, s["end"], effects.get(key, {}), options, spec
             )
         job = dict(shot=key, group=group, options=options)
+        if frames is None:
+            options[:] = [composite_plan.charge(opt, key in edits, spec) for opt in options]
+            info = composite_plan.steps(people, edits.get(key, {}).get("settings", {}))
+            if key in edits:
+                info["tracks"] = edits[key]
+                info["rejected"] = composite_plan.screen(root, plan, key, start, options)
+            if info["steps"]:
+                job["composite"] = info
         if reasons:
             job["physics_review"] = reasons
         jobs.append(job)
@@ -176,6 +191,11 @@ def receipt(spec, answer):
         for field in ("quality", "pilot_sha256", "clip_sha256", "physics", "disk_mb"):
             if field in opt:
                 queue[-1][field] = opt[field]
+        if "composite" in job:
+            queue[-1]["composite"] = job["composite"]
+            for name in ("composite_cost", "composite_qc"):
+                if name in opt:
+                    queue[-1][name] = opt[name]
         if "physics_review" in job:
             queue[-1]["physics_review"] = job["physics_review"]
         if "quality" in opt:
@@ -214,7 +234,7 @@ def receipt(spec, answer):
 
 def schedule(spec):
     if (len(spec["jobs"]) == 1 or spec["workers"] == 1) and all(
-        len(j["options"]) == 1 for j in spec["jobs"]
+        len(j["options"]) == 1 and "composite" not in j for j in spec["jobs"]
     ):
         return receipt(spec, greedy(spec))
     default = Path.home() / ".local/share/video-art/planner/bin/python"
@@ -247,6 +267,7 @@ def schedule(spec):
 
 def verify_work(root, plan, effects):
     if "allocation" not in plan:
+        need(not plan.get("composite"), "Supply measured allocation for local edit passes")
         need(
             not any(layers(row) for row in effects.values()),
             "Measure local and Physika pilots, then add allocation for active physical layers",

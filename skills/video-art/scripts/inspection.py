@@ -45,6 +45,9 @@ def build(root):
                 images[key]['art'] = [
                     [name, quote(accepted[name]['file']), accepted[name]['source']] for name in names
                 ]
+        if key in queue and "composite" in queue[key]:
+            from composite_plan import LABELS
+            title += " · " + " → ".join(LABELS[x] for x in queue[key]["composite"]["steps"])
         titles.append([title, f"{s.get('start',start)}–{s['end']} s"])
         start=s['end']
     text = (root / 'Prompt.md').read_text()

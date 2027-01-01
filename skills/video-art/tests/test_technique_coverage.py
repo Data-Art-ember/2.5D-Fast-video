@@ -68,6 +68,7 @@ def test_existing_routes_and_guides():
     skill = (S.parent / "SKILL.md").read_text()
     for name in (
         "planning-and-regression",
+        "compositing",
         "motion-control",
         "efficiency",
         "pencil-hybrid",
@@ -78,6 +79,8 @@ def test_existing_routes_and_guides():
         assert "references/" + name + ".md" in skill
         assert (S.parent / "references" / (name + ".md")).is_file()
     for mod in (
+        "recovery",
+        "seams",
         "matsynth",
         "synth6k",
         "cloth",

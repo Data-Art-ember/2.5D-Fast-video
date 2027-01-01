@@ -151,6 +151,9 @@ def main():
     for a in plan["actors"]:
         print(json.dumps(actor_review(root, a, plan), ensure_ascii=False))
     if (root / "Inventory.md").is_file():
+        from composite_plan import hints
+        for hint in hints(root, plan):
+            print(json.dumps(hint, ensure_ascii=False))
         for name, (shot, tags, _) in inventory(root, plan).items():
             for tag in sorted(tags & PHYSIKA.keys()):
                 print(

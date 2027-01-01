@@ -8,6 +8,7 @@ Nếu người dùng muốn chạy một lần ra phim, agent tự hoàn thành 
 
 | Dấu hiệu | Việc agent làm | Cách phát hiện lỗi |
 |---|---|---|
+| Cần ghép lớp đã tách hoặc sửa một phần bản cũ | Ưu tiên dùng lại lớp. [Chọn cách kiểm ghép](compositing.md) theo mặt nạ, phim chuẩn và phần nền lộ ra. Đo chi phí cộng thêm. | Kiểm viền quanh tóc, tay, đạo cụ và sai khác ngoài vùng sửa sau khi nén. |
 | Mặt đất, gỗ, đá có chiều sâu hoặc đổi sáng | Thử [Matsynth](matsynth.md) trên vùng nhìn rõ. Neo pháp tuyến, độ nổi và độ nhám theo bề mặt, có thể dùng cả ở nền tĩnh khi ánh sáng thay đổi | So cùng khung với bề mặt phẳng. Vân trượt theo màn hình, bóng trên trời hoặc độ bóng như nhựa đều cần sửa |
 | Vân có thể lộ ô lặp, mây phủ rộng | Thử Synth-6K B5 trên mẫu chi tiết sạch. Với vật liệu, trộn các kênh bằng cùng trọng số. Giữ nguyên hạt giống khi máy di chuyển | So với lát lặp thường ở cùng tốc độ, kiểm đường ghép, độ tương phản và dịch đúng một bước ô. B5 xử lý lặp không gian. Gió điều khiển vận tốc |
 | Cành, cỏ, lau, sương, hơi | Dùng một đồng hồ gió theo giây phim. Chiếu hướng gió sang góc máy mới. Cành dùng Branches, lúa dùng Grain. Với bông rõ, tách ảnh bông khỏi nền, bù phần khuất và dùng Reeds bẻ từng lưới | So cùng mốc khi gió tới, mạnh và lắng. Trừ máy, đo đá, gốc, đường và đầu ngọn riêng. Nếu cả bụi dợn cùng lúc, kiểm mặt nạ và neo trước |

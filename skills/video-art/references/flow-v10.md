@@ -2,6 +2,8 @@
 
 Dùng khi người nổi bật diễn động tác phức tạp hoặc máy tiến gần và thiếu clip phù hợp. Kiểm tra cỡ người ở cuối cú máy. Giữ các vật người đó cầm trong cùng hình. Với nhóm vai độc lập nhỏ, xem [lưới nhiều ô](google-flow.md). Giữ quy định về quyền gửi ảnh, lượt tạo, Director, Pencil, offline và code-only. Bộ liên kết hiện chỉ nhận người.
 
+Trước khi tạo lại, tìm đoạn diễn và lớp đã tách có thể dùng lại. Sau khi đặt lớp theo camera, xuất mặt nạ ở cỡ phim để [dò viền và giữ vùng ngoài](compositing.md). Chỉ mượn nền từ hình đã căn khớp trong cùng cảnh.
+
 1. Tách người từ tranh thành PNG RGBA nền trong suốt, phục hồi chi tiết bị che nếu cần. Chuẩn bị nền sạch riêng, xóa người và bóng cũ, vá phần sau cây, đá và chữ. Giữ bản lớn tới cuối.
 2. Trong mục flow của vai dùng mẫu dưới đây. Chọn driver plate và plate_layout matte. Tạo batch riêng. Chọn blue nếu áo có xanh lá. Khung ngang hữu ích khi dang tay. Lệnh prepare tự đặt người cao tối đa 64% và rộng tối đa 76%. Bản thử cao 80% từng chạm mép tay 48/192 hình.
 3. Mở start.png và prompt.txt. Kiểm toàn bộ tầm tay, tóc, chân, vạt áo và đạo cụ. Khi có quyền, đưa ảnh đầu vào Flow, giữ máy đứng yên và cùng phông từ đầu đến cuối. Không tạo nguyên cảnh rồi đổi nền. Không ghép hai bản của một vai trong cùng lượt.

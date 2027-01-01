@@ -29,9 +29,18 @@ def drawn_only(plan):
     )
 
 
+def isolated(actor):
+    return (actor.get("driver") == "plate" and bool(actor.get("motion_file"))
+            and actor.get("plate_layout") in ("packed", "matte"))
+
+
 def route(actor, plan):
     if actor.get("driver") == "pencil":
         return "code"
+    if isolated(actor) and not drawn_only(plan):
+        # An attached take uses local pixels, including permitted non-human footage.
+        # validate() still checks Flow eligibility, the matte and code-only restrictions.
+        return "isolated_take"
     spec = actor.get("flow", actor)
     return choice(
         clear=spec.get("clear") is True and actor.get("clear", True) is True,

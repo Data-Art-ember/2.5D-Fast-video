@@ -16,6 +16,8 @@ Dựng phim phong cảnh từ ảnh hoặc vẽ hoạt hình từ một câu chu
 
 **[Phương án B cho phim phong cảnh](skills/video-art/references/composite-b.md)** dựng cảnh lai bằng code từ ảnh. Nền xa dùng các lớp 2,5D. Chi tiết gần dùng khối 3D khi cần đổi góc, đổ bóng hoặc che khuất. Chỉ người nhìn rõ và có chuyển động mới dùng phần hình đã tách từ Flow. Ưu tiên clip đã có. Người xa dùng GNM hoặc code, người tĩnh giữ trong ảnh. [Vật liệu Matsynth và khối 3D](skills/video-art/references/matsynth.md).
 
+[Ghép và kiểm theo vùng](skills/video-art/references/compositing.md) dùng lại lớp diễn, phục hồi nền từng bị che và giữ nguyên phần ngoài vùng sửa trước khi nén. Bộ lập lịch tính cả phần việc tăng thêm. Skill dò viền và đo sai khác ngoài vùng sửa trên clip thử và MP4 cuối.
+
 [OR-Tools](skills/video-art/references/planning-and-regression.md) so các phương án đã xem ở tốc độ thật. Trong mức tài nguyên cho phép, bộ lập lịch ưu tiên độ chân thực và độ mượt trước chi phí và thời gian. Với vai chính diễn phức tạp, xem [Flow phông trơn V10](skills/video-art/references/flow-v10.md). Với cờ vải, khói nhang, lửa và nước chảy, thử [Physika trên máy](skills/video-art/references/physika.md).
 
 **[Auto · Chân Trời V2](skills/video-art/references/ta-xua.md)** cho phép giao một lần để agent tự dựng và kiểm tra phim. Mỗi góc được xét riêng về gió, cỏ lau, mây, hơi nóng, vật liệu Matsynth và chống lặp Synth-6K B5. Mỗi vai được xét nguồn diễn, mẫu có sẵn, MoCap và GNM. Trước khi nén, bộ dựng bật và tắt từng hiệu ứng đã chọn để kiểm tra vùng ảnh có thay đổi. Agent vẫn cần xem lại chuyển động và ghi lý do loại các kỹ thuật không phù hợp.

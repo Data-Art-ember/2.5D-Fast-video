@@ -25,7 +25,7 @@ Ví dụ cùng nằm trong ngân sách, phương án 4/5 và 4/5 thắng phươn
 
 Với cảnh đơn giản, dùng bộ chọn cũ. Khi chỉ biết số hình, chạy `python S/scripts/work_plan.py P --frames 2` để ước tính hai hàng đợi. Đây là số hình, chưa đo thời gian và chưa duyệt phương án. Các cảnh dùng chung một bộ clip diễn ở cùng hàng đợi.
 
-Dùng allocation khi có lựa chọn cần so, khi chia tài nguyên hoặc khi có lớp vật lý đang bật. Đo RAM đỉnh kể cả thư viện. Dự tính thời gian của cả cảnh theo mili giây. Đặt giới hạn dựa trên máy hiện tại, chừa bộ nhớ cho hệ thống. Đo dung lượng cả tệp thô tạm thời lẫn dữ liệu giữ lại. Bộ giải cộng RAM đỉnh của từng hàng đợi và cộng bảo thủ disk_mb của các cảnh, đơn vị MiB. Giới hạn credits không cấp quyền chi tiêu.
+Dùng allocation khi có lựa chọn cần so, khi chia tài nguyên, khi có lớp vật lý đang bật hoặc khi có `composite`. Với [ghép theo vùng](compositing.md), thêm `composite_cost` riêng trong từng phương án và luôn dùng hồ sơ clip thử JSON. Các bước ghép và kiểm sẽ đi cùng việc của cảnh. Cảnh có chung nguồn diễn được giữ trong cùng nhóm ngay cả khi có thêm vai khác. Trừ phần chi phí đã khai báo riêng ra khỏi số đo cơ sở để tránh tính hai lần. Đo RAM đỉnh kể cả thư viện. Dự tính thời gian của cả cảnh theo mili giây. Đặt giới hạn dựa trên máy hiện tại, chừa bộ nhớ cho hệ thống. Đo dung lượng cả tệp thô tạm thời lẫn dữ liệu giữ lại. Bộ giải cộng RAM đỉnh của từng hàng đợi và cộng bảo thủ disk_mb của các cảnh, đơn vị MiB. Giới hạn credits không cấp quyền chi tiêu.
 
 ### Phim thử có bằng chứng
 

@@ -110,10 +110,17 @@ def _open(path, mtime, size):
     return MotionPlate(path)
 
 
-def footage(path):
+# Canvas tracks must not evict any of the nine performance decoders.
+@lru_cache(4)
+def _canvas(path, mtime, size):
+    return MotionPlate(path)
+
+
+def footage(path, *, canvas=False):
     path = Path(path).resolve(strict=True)
     stat = path.stat()
-    return _open(path, stat.st_mtime_ns, stat.st_size)
+    reader = _canvas if canvas else _open
+    return reader(path, stat.st_mtime_ns, stat.st_size)
 
 
 def blend_plate(background, source, mask, *, affine=None):

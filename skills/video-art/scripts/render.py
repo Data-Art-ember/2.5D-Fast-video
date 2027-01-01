@@ -34,13 +34,24 @@ def cast(data):
     return json.loads(data)
 
 
+def composed(t, poses):
+    from scene import frame
+
+    scene = frame(t, poses)
+    if "VIDEOART_COMPOSITE" in os.environ:
+        from composite_render import apply
+
+        return apply(Path.cwd(), os.environ["VIDEOART_COMPOSITE"], t, scene)
+    return scene
+
+
 def scene_frame(t):
     from scene import frame
 
     if "VIDEOART_TRACKS" in os.environ:
         from pose_input import draw
 
-        return draw(frame, t, cast(os.environ["VIDEOART_TRACKS"]))
+        return draw(composed, t, cast(os.environ["VIDEOART_TRACKS"]))
     return frame(t)
 
 
@@ -75,6 +86,8 @@ def main():
     args = p.parse_args()
     args.project = args.project.resolve()
     os.environ.pop("VIDEOART_TRACKS", None)
+    os.environ.pop("VIDEOART_COMPOSITE", None)
+    report = None
     plan = {}
     key = None
     limit = {"motion": 480, "art": 720, "final": 0}[args.stage]
@@ -135,6 +148,11 @@ def main():
         ]:
             p.error("Add the actual audio mix to dependencies")
         os.environ["VIDEOART_TRACKS"] = json.dumps(plan["actors"])
+        if plan.get("composite"):
+            os.environ["VIDEOART_COMPOSITE"] = json.dumps({
+                "composite": plan["composite"], "fps": plan["fps"],
+                "timeline": {"shots": [{k: s[k] for k in ("id", "end")} for s in plan["timeline"]["shots"]]},
+            })
     elif args.project not in [
         Path(__file__).resolve().parents[1] / "assets" / f for f in ("demo", "lake")
     ]:
@@ -145,6 +163,10 @@ def main():
     with TemporaryDirectory(dir=out.parent, prefix=".videoart-") as work:
         temp = Path(work) / "render.mp4"
         probes, effects = encode(args, audio, count, limit, temp, plan)
+        if key and plan.get("composite") and args.stage == "final":
+            from composite_check import audit
+
+            report = audit(args.project, plan, temp)
         if key and fingerprint(args.project, json.loads(plan_path.read_text())) != key:
             raise ValueError("Inputs changed while rendering")
         # Publish only complete files. A concurrent output must never be replaced.
@@ -152,13 +174,12 @@ def main():
     if key:
         from review_gate import record
 
-        record(args.project, args.stage, out, key, probes, effects)
+        record(args.project, args.stage, out, key, probes, effects, report)
 
 
 def encode(args, audio, count, limit, out, plan):
     os.chdir(args.project)
     sys.path.insert(0, os.getcwd())
-    from scene import frame
 
     probes = {}
     effects = {}
@@ -167,7 +188,7 @@ def encode(args, audio, count, limit, out, plan):
         from effect_probe import measure
         from techniques import decisions
 
-        probes = probe(frame, cast(os.environ["VIDEOART_TRACKS"]), production=True)
+        probes = probe(composed, cast(os.environ["VIDEOART_TRACKS"]), production=True)
         effects = measure(args.project, decisions(args.project, plan), scene_frame)
     (w, h), first = rgb_frame(scene_frame(0), share=True)
     if min(w, h) < 2 or w % 2 or h % 2:

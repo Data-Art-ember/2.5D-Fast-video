@@ -9,8 +9,10 @@ from pathlib import Path
 import numpy as np
 
 import cv2 as cv
+import composite_check
 import movement_plan
 import work_plan
+from composite_inputs import paths as track_paths
 from effect_probe import verify_effects
 from flow_link import inputs as flow_inputs
 from media_digest import digest
@@ -41,6 +43,8 @@ def fingerprint(root, d):
     if checks.is_file():
         paths.add(checks)
         paths.update(movement_plan.references(root, read(checks)))
+    for row in d.get("composite", {}).values():
+        paths.update(root / path.relative_to(root.resolve()) for _, path in track_paths(root, row))
     if "allocation" in d:
         paths.add(root / work_plan.FILE)
         from pilot_review import paths as physical_paths
@@ -193,6 +197,7 @@ def next_step(root, plan):
                 verify_probes(plan["actors"], rec.get("probes", {}))
                 verify_effects(data, rec.get("effects", {}))
                 verify_proof(root, plan, data, stage, rec)
+                composite_check.verify(root, plan, stage, rec)
                 stamp = rec["sha256"]
             except (OSError, ValueError, KeyError, TypeError) as e:
                 return f"Next render or repair: {stage} ({e})"
@@ -231,14 +236,18 @@ def before(root, d, stage):
         verify_probes(d["actors"], rec.get("probes", {}))
         verify_effects(effects, rec.get("effects", {}))
         verify_proof(root, d, effects, prev, rec)
+        composite_check.verify(root, d, prev, rec)
         verify(root, d, prev, rec["sha256"], objects)
     return key
 
 
-def record(root, stage, out, key, probes=None, effects=None):
+def record(root, stage, out, key, probes=None, effects=None, composite=None):
     data = dict(inputs=key, file=str(out), sha256=digest(out), probes=probes or {})
     data["effects"] = effects or {}
     plan = read(root / "MotionPlan.json")
+    if stage == "final" and plan.get("composite"):
+        need(composite and composite["sha256"] == data["sha256"], "Measure the encoded edit")
+        data["composite"] = composite
     if movement_plan.required(plan) or (root / movement_plan.FILE).exists():
         selected = decisions(root, plan)
         data["proof"] = inspect(root, plan, selected, stage, out, key, data["sha256"])
@@ -311,6 +320,8 @@ def finish(root):
     from pencil_probe import targets
     if targets(d):
         receipt["files"]["PencilTests.json"] = digest(root / "PencilTests.json")
+    if "composite" in rec:
+        receipt["files"]["final.render.json"] = digest(root / "final.render.json")
     if "proof" in rec:
         for stage in ("motion", "art", "final"):
             receipt["files"][stage + ".proof.json"] = digest(

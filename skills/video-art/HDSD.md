@@ -25,16 +25,20 @@
             Duyệt tranh, kế hoạch và vai diễn    [Director 1]
                                    │
                                    ▼
+          Kiểm lớp có sẵn · Chốt phần được sửa và phần giữ
                Thử đoạn khó ở cỡ xuất, xem ở tốc độ thật
+              Đo viền và sai khác nếu có đủ hình đối chiếu
                                    │
                                    ▼
-             OR-TOOLS nếu cần so sánh hoặc chia tài nguyên
+          Lọc bản lỗi → OR-TOOLS xếp việc theo từng cảnh
+              Tính cả thời gian, RAM, đĩa và lượt có phí
                Ưu tiên chân thực và mượt trong ngân sách
                                    │
            ┌───────────────────────┼───────────────────────┐
            ▼                       ▼                       ▼
         NHÂN VẬT                 VẬT LÝ              BỀ MẶT & CẢNH
 
+    Dùng lại lớp diễn       Dùng lại mô phỏng        Dùng lại vân
     Google Flow V10         Physika hoặc mã             Matsynth
     MediaPipe → GNM          Gió, cành, lau           Synth-6K B5
     Mẫu động tác NPZ         Vải, khói, lửa        Vân, bóng, ánh hắt
@@ -48,12 +52,17 @@
                   Tối ưu kiểu Nanolize · CPU hoặc GPU
                                    │
                                    ▼
+                Sửa cục bộ nếu cần → Phục hồi phần lộ
+                   Khóa ngoài vùng sửa trước khi nén
+                                   │
+                                   ▼
          Bản chuyển động · kiểm điểm bám và nhịp  [Director 2]
                                    │
                                    ▼
                  Bản mỹ thuật → Bản cuối → Xem MP4 ở 1×
                                    │
                                    ▼
+             Dò viền ghép · Đo PSNR ngoài vùng sửa nếu có
                Đo chuyển động, so lớp, kiểm hình và tiếng
                   LibreYOLO26 hỗ trợ rà người khi cần
                                    │
@@ -71,7 +80,7 @@
 | Một hoặc nhiều tranh | Giữ bản gốc, xác định chân trời, nguồn sáng, vùng bị che và phần nền phải vẽ bù. | [Đọc và kiểm kê tranh](references/motion-inventory.md) |
 | Một ý tưởng | Chia cảnh, chọn góc, chuẩn bị tranh đánh số, giữ đúng người và đạo cụ khi cắt cảnh. | [Bố cục và câu chuyện](references/visual-story.md) · [Chỉ đạo hình](references/direction.md) |
 | Muốn phim vẽ tay | Chọn chất liệu trước. Pencil Hybrid tách nền, lớp nhân vật, khớp, nét, giấy và lớp che. | [Bảng 8 phong cách](references/pencil.md) · [14 bước Pencil Hybrid](references/pencil-hybrid.md) |
-| Đã có phim, chỉ cần sửa | Chỉ rõ bản, giây xảy ra lỗi, điều muốn đổi và phần phải giữ. Khóa các lớp đã tốt rồi so cùng mốc. | [Khóa cảnh và thay nhân vật](references/fansipan.md) |
+| Đã có phim, chỉ cần sửa | Chỉ rõ bản, giây xảy ra lỗi, điều muốn đổi và phần phải giữ. Khóa các lớp đã tốt rồi so cùng mốc. | [Khóa cảnh và thay nhân vật](references/fansipan.md) · [Ghép theo vùng](references/compositing.md) |
 
 **Quy ước hay gặp** — Đầu vào A là ảnh có sẵn, đầu vào B là ý tưởng. [Phương án dựng B](references/composite-b.md) là cách kết hợp lớp ảnh, mã và phần diễn đã tách, dùng được với cả hai loại đầu vào.
 
@@ -135,6 +144,44 @@ Xem [quy tắc chấm và lập lịch](references/planning-and-regression.md). 
 | Kiểm tra | [Motion Proof](references/motion-control.md) đo hướng, độ trôi, biến dạng, độ phủ và sai khác. Xem thêm từng khung cạnh nhau, chuyển động ở 1×, ánh sáng, âm thanh và nháy một khung. |
 | Nâng cấp skill | Phương pháp agent-opt của Agent Lightning so lại ca lỗi và ca sạch trước và sau khi sửa. Kiểm riêng mẫu chưa dùng để điều chỉnh. [Cách kiểm thử](references/planning-and-regression.md) |
 
+### Sửa một phần phim mà vẫn giữ cảnh cũ
+
+Ví dụ anh chàng uống nước ở Tà Xùa. Bạn muốn sửa viền tay và chiếc ly. Nếu đã có đoạn diễn đúng nhịp, agent dùng lại lớp đó. Chỉ vùng cho phép mới được thay đổi.
+
+```text
+     PHIM CHUẨN              LỚP DIỄN ĐÃ TÁCH          PHẠM VI SỬA
+     Cảnh, camera            Người, tay, ly          Cả bóng và mép cũ
+          │                          │                       │
+          ▼                          ▼                       │
+    Tìm phần nền lộ            Dùng lại chuyển động          │
+    ở các hình kề              và độ trong suốt              │
+          │                          │                       │
+          └─────────────┬────────────┘                       │
+                        ▼                                    │
+            Ghép lại trên nền sạch ◀─────────────────────────┘
+                        │
+                        ▼
+           Giữ nguyên bên ngoài vùng sửa → Nén MP4
+                        │
+             ┌──────────┴──────────────────────┐
+             ▼                                 ▼
+       Dò viền sáng, tối               So màu ngoài vùng sửa
+       Quanh tóc, tay, ly              PSNR so với phim chuẩn
+             │                                 │
+             └──────────┬──────────────────────┘
+                        ▼
+            Xem mốc nghi ngờ và cả đoạn ở 1×
+             Đạt → giao  ·  Chưa đạt → sửa lớp lỗi
+```
+
+**Phục hồi nền** lấy màu ở hình kề khi người đã đi qua. Nếu núi, mây hoặc ánh sáng không còn khớp, giữ nền đã chuẩn bị. Cảnh bị che suốt cần vẽ bù. Nếu máy đang di chuyển, căn khớp hình trước khi mượn nền.
+
+**Dò viền** đánh dấu chỗ sáng hoặc tối bất thường. Hãy soi các chi tiết nhỏ trước khi làm mềm. Viền sáng tự nhiên do ngược nắng vẫn có thể bị đánh dấu.
+
+**PSNR ngoài vùng sửa** cho biết màu còn gần phim chuẩn đến đâu sau khi nén. Số dB càng cao thì sai khác càng nhỏ. Nếu có thể, so thêm bản chỉ nén lại. Mức dB cao vẫn có thể đi kèm tay méo hoặc chân trượt trong vùng sửa.
+
+**Khi nào chạy** — Khi có mặt nạ nhân vật, có thể dò viền ngay cả với phim mới. Khi có phim chuẩn và mặt nạ vùng sửa, có thể khóa nền và đo PSNR. OR-Tools nhận các bước phù hợp và chi phí từ [kế hoạch ghép theo cảnh](references/compositing.md). Agent loại bản vượt ngưỡng đã chốt trước khi xếp lịch, rồi kiểm lại phim cuối.
+
 ## 5. Ví dụ ông áo đỏ trong tranh núi
 
 ```text
@@ -159,6 +206,7 @@ Xem [quy tắc chấm và lập lịch](references/planning-and-regression.md). 
           Máy tiến gần · mây đi trước người
                          │
                          ▼
+          Dò viền áo, tóc, chân sau khi nén
          So đầu, giữa, cuối và xem trọn đoạn
 ```
 
@@ -172,6 +220,8 @@ Các tệp dưới đây nằm trong **thư mục phim** sau khi agent tạo. ZI
 
 | Bạn muốn kiểm tra | Mở tệp |
 |---|---|
+| Các bước ghép đã chọn, lớp dùng lại và bản thử bị loại | `WorkPlan.json` → `queue` → `composite`. [Cách đọc kết quả](references/compositing.md) |
+| Sai khác nền và mốc viền cần xem trên phim cuối | `final.render.json` → `composite.shots`. Mốc hình đếm từ 0 trong từng cảnh đã khai báo. |
 | Xem bằng mắt, duyệt từng cảnh và từng vai | **Doi-chieu.html** trong trình duyệt. [Cách xem](references/inspection.md) |
 | Xem ý đồ, bố cục và các hành động | ArtDirection.md, Inventory.md và [Prompt.md đủ 12 tầng](references/prompt-studio.md). Tầng 1–5 lo ý đồ và tranh. Tầng 6–10 lo nhịp, máy, vật thể, ánh sáng và âm thanh. Tầng 11–12 lo kiểm và sửa. |
 | Xem ai làm gì, ở thời điểm nào | MotionPlan.json. Tầng 8 trong Prompt.md ghi điểm bám, đường đi và cách kiểm cho từng mã. |

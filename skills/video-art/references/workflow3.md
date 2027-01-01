@@ -62,6 +62,10 @@ Use `python S/scripts/flow_grid.py prepare P BATCH`, then `split P BATCH DOWNLOA
 
 Humans use capture_body.py VIDEO MODEL OUTPUT --end FRAME. For animals use animal_track.py VIDEO OUTPUT START END X1 Y1 X2 Y2 ... with visible source-pixel landmarks, end exclusive. Check tracking against footage and split at occlusions. These are image tracks, not inferred bones. Do not approve a gait from head motion alone.
 
+## Local edits and reused plates
+
+For both modes follow [shot compositing](compositing.md) before scheduling. Reuse approved layers. Provide aligned canvas masks for edge checks and a frozen reference for protected edits. Include measured incremental costs and reviewed pilots. Check `WorkPlan.json`, then inspect decoded results in `final.render.json`. Keep all existing effect and actor probes active.
+
 ## Independent gates
 
 Use the host's subagent feature explicitly at plan and final. Spawn a fresh, lower-tier visual model such as gpt-6.1-terra at low effort when available, without the author's conclusions. Give it read-only access to the material and criteria. If unavailable, report the blocked independent review. Never impersonate a second reviewer. Require evidence per shot, ID and time, severity and uncertainty. It must inspect imagery and assess story, coverage, lighting, anatomy, cadence, direction, contacts and sound as applicable. Instruct it to flag insufficient evidence. The main agent assesses each criticism against the film, records the decision, fixes confirmed issues and requests fresh review for affected outputs. No reviewer can approve for a user.
